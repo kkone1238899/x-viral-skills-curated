@@ -30,13 +30,37 @@
   5. 输出执行稿 + 过五维质量门：每张图给视觉任务、画面描述、图内文案、设计说明、生图 Prompt、Negative Prompt、证据备注；证据合规/转化逻辑/视觉层级/一致性/可执行性任一 Fail 就返修
 - **安装**：`npx skills add feichanggege/ecommerce-visual-copywriting-skill`（README 官方安装方式）
 - **怎么用它搞钱**：接电商视觉策划单：商家给产品资料，你交付"分镜 + 文案 + 生图 Prompt"全套，设计师或 AI 直接出图；跨境卖家做 Amazon / TikTok Shop 本地化 Listing，一套流程多国复用。
-- **来源**：[feichanggege/ecommerce-visual-copywriting-skill](https://github.com/feichanggege/ecommerce-visual-copywriting-skill) · ⭐1754
+- **来源**：[feichanggege/ecommerce-visual-copywriting-skill](https://github.com/feichanggege/ecommerce-visual-copywriting-skill) · ⭐1773
 
 ---
 
 ## 视频生产
 
 > 用 skill 把视频生成变成可重复的工程：Vidu 文生视频 / 对口型 / 拼片、mediagen 多模型统一 CLI、HeyGen 照片转数字人、Anthropic 官方的视觉设计与生成艺术。
+
+### chengyi-ai/native-subtitle-quote-image（视频字幕长图：原生字幕取自画面像素，不 OCR 重绘）
+- **一句话**：把一段视频做成 3:4 字幕金句长图，两种模式严格分开——原生字幕直接裁切画面里已烧录的字幕像素（不识别、不重绘、不改写），脚本字幕把你审核过的台词/翻译绘制到真实帧上并标明后期字幕——适合做影视/访谈金句图、小红书图文、长视频选题配图的人。
+- **核心用法**：
+  1. 先定模式：关掉播放器 CC 后截图里仍有字幕才走原生模式；没有烧录字幕但要排台词走脚本模式，不许默默切换、不许拿脚本字幕冒充原字幕
+  2. 本地视频或有权处理的在线视频进来，先文字稿定位选题选句，再精确取帧、紧凑裁切、拼图，字幕条之间无空隙、主图约占 70%
+  3. YouTube 等 URL 走 yt-dlp 包装脚本：字幕与视频分两条命令下、按 AV1→VP9→H.264 择优、下载后自检分辨率与解码，403/429 有上限退避并写尝试日志
+  4. 脚本模式台词必须能回到原视频/稿件复核，不编造人名、数据、引语或翻译
+  5. 逐张质检后出 JPG，可按内容布局或指定比例（3:4 或保留原比例）
+- **安装**：`npx skills add chengyi-ai/native-subtitle-quote-image`（Agent 里一句话调用，也可直接跑仓库 Python 脚本）
+- **怎么用它搞钱**：接金句长图/图文号配图单：一条长视频拆多张可发小红书/公众号的长图，原生字幕保真不翻车，批量选题配图边际成本低
+- **来源**：[chengyi-ai/native-subtitle-quote-image](https://github.com/chengyi-ai/native-subtitle-quote-image) · ⭐3044（SKILL.md 312 行已核验；MIT；2026-12-09 推送；GitHub `subtitle skill` 关键词命中）
+
+### doorlessai/explainer-video（100+ 爆款频道风格纯代码复刻：Three.js/Canvas，零生成费）
+- **一句话**：把 Vox、Kurzgesagt、Fern、3Blue1Brown 等 100+ YouTube 讲解频道的视觉风格做成 132 个确定性代码模板（Three.js/WebGL/Canvas），一句话选题出 1080p 成片，文字数字不糊、改一词不用重抽——适合做无脸讲解号、SaaS/开源项目发布视频、Shorts 的人。
+- **核心用法**：
+  1. 按选题匹配模板（8 类：100+ 频道风格 + 32 个开发者发布/CLI/Shorts 模板），读对应 `STYLE.md` 与 demo 当质量标杆，先定 16:9 还是 9:16
+  2. 留存优先写旁白与镜头表：0–3.5 秒先给视觉悖论/硬数字/反直觉对比，不做泛泛开场
+  3. 每场景按双画幅安全区写，一套代码同时出横竖版
+  4. 神经 TTS + 字幕 + Foley 音效 + -14 LUFS 母带，自动双画幅 readcheck QA 查元素重叠
+  5. 零配置捷径：`npx explainer-video <owner/repo>` 直接把 GitHub 仓库做成 3D 发布视频
+- **安装**：`npx skills add doorlessai/explainer-video`（本地渲染，无图片/视频生成 API 费）
+- **怎么用它搞钱**：接开源项目/SaaS 发布视频与无脸讲解号代运营：模板选风格、代码渲染保文字准确，单条成本压到只剩审稿时间
+- **来源**：[doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) · ⭐794（SKILL.md 77 行已核验，132 模板在 styles/；MIT；2026-12-06 建仓、12-14 推送；GitHub `explainer video skill` 关键词命中）
 
 ### Agents365-ai/video-podcast-maker（中文口播讲解片：脚本→配音→Remotion，音频当主时钟）
 - **一句话**：给一个选题出带旁白的讲解片，专为中文口播打磨：分节脚本先过审、Azure TTS 逐节合成、发音层把数字/版本号/缩写转成口语读法而字幕保留原文、画面入场锚定字幕 cue——适合做知识讲解/播客视频号、嫌 TTS 读错数字和画面对不上话的人。
@@ -48,7 +72,7 @@
   5. 每节抽一帧静图审计，Studio 预览过门再渲染 1080p/4K MP4，可附 BGM、封面与发布信息
 - **安装**：`git clone https://github.com/Agents365-ai/video-podcast-maker.git ~/skills-src/video-podcast-maker` 后把 `skills/video-podcast-maker-lite` 软链到 agent 的 skills 目录（需 Azure Speech key、ffmpeg、Node 18+、一个 Remotion 工程；显式调用 `/video-podcast-maker-lite <选题>`）
 - **怎么用它搞钱**：接知识号/企业讲解片单：脚本审稿门+发音层+静图审计三道门把返工压在便宜阶段，批量出片时每条只审脚本和预览
-- **来源**：[Agents365-ai/video-podcast-maker](https://github.com/Agents365-ai/video-podcast-maker) · ⭐1751（2 个 SKILL.md，video-director 171 行已核验；MIT；2026-12-13 推送；GitHub `remotion skill` / `explainer video skill` 关键词命中）
+- **来源**：[Agents365-ai/video-podcast-maker](https://github.com/Agents365-ai/video-podcast-maker) · ⭐1750（2 个 SKILL.md，video-director 171 行已核验；MIT；2026-12-13 推送；GitHub `remotion skill` / `explainer video skill` 关键词命中）
 
 ### 0xsline/OpenChatCut（本地可编辑时间线：Agent 剪的每刀都落在真轨道上）
 - **一句话**：开源本地优先的 Agent 原生剪辑器，区别于“生成一条改不了的视频”：Agent 的每次编辑都写进真实轨道、片段、转场、字幕与特效，你能接着手剪、撤销、存版本或换个 Agent 继续——适合口播/访谈/带货短视频要批量剪又要留可编辑工程的人。
@@ -60,7 +84,7 @@
   5. 导出 MP4/音频/字幕/FCPXML/完整工程数据，工程可交回人工或另一个 Agent
 - **安装**：`npx skills add 0xsline/OpenChatCut --skill openchatcut`（另需装 OpenChatCut 桌面版并启动）
 - **怎么用它搞钱**：接批量口播/带货剪辑单：Agent 出草稿、你只审方案，交付的是可改工程不是一次性成片，客户改一版不用重剪
-- **来源**：[0xsline/OpenChatCut](https://github.com/0xsline/OpenChatCut) · ⭐3609（31 个 SKILL.md，入口 SKILL.md 62 行已核验；⚠️ AGPL-3.0，商用分发注意传染性；2026-12-13 推送；GitHub `ai video skill` 关键词命中）
+- **来源**：[0xsline/OpenChatCut](https://github.com/0xsline/OpenChatCut) · ⭐3622（31 个 SKILL.md，入口 SKILL.md 62 行已核验；⚠️ AGPL-3.0，商用分发注意传染性；2026-12-13 推送；GitHub `ai video skill` 关键词命中）
 
 ### haidrrrry/claude-remotion-skill（治 Remotion 的 AI 味：动效手艺十条铁律）
 - **一句话**：专治代码做视频的“AI 通用感”——线性缓动、纯透明度淡入、同时入场、平色无质感，十条不可协商的动效规则把 Remotion 片子拉到专业水准——适合用代码做 Reel/Short/发布片/Logo 动画、嫌成片太素的人。
@@ -72,7 +96,7 @@
   5. 渲染后抽帧亲眼看、改、再渲染，循环强制——没验过的渲染不许交付
 - **安装**：`npx skills add haidrrrry/claude-remotion-skill`
 - **怎么用它搞钱**：接品牌短片/发布片单：同样的 Remotion 管线，动效质感就是报价差；或给自己的产品做 launch Reel，告别一眼 AI 的廉价感
-- **来源**：[haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) · ⭐1798（SKILL.md 136 行已核验；MIT；2026-12-08 推送；GitHub `video editing skill` 关键词命中）
+- **来源**：[haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) · ⭐1820（SKILL.md 136 行已核验；MIT；2026-12-08 推送；GitHub `video editing skill` 关键词命中）
 
 ### JamesDimachkie/make-the-film（一句话短片的工作法：先做出能看的，再谈好坏）
 - **一句话**：57 行管住 Agent 做短片的方法、把创意全留给创作者：先找到“发生什么”、用最小测试验最大疑问、尽快出带声粗剪、逐处看逐处改、交付前量测+眼测双验——适合接一句话 brief 的发布片/片头/showreel，要成片能看完的人。
@@ -84,7 +108,7 @@
   5. 交付双验：量测（能解码、时长对、声画齐、音量有余量）+ 眼测（从成片解码抽帧看）；连可编辑源文件一起交，说清验了什么、没验什么
 - **安装**：`npx skills add JamesDimachkie/make-the-film`
 - **怎么用它搞钱**：接一句话 brief 的短片单：workprint 先行让客户早看早改，返工成本压在便宜阶段；或给自己的产品做 showreel，一条片子证明手艺
-- **来源**：[JamesDimachkie/make-the-film](https://github.com/JamesDimachkie/make-the-film) · ⭐828（SKILL.md 57 行已核验，作者称由 36,000 词版精简而来、盲测胜出；Apache-2.0；2026-12-06 推送；GitHub `short video skill` 关键词命中）
+- **来源**：[JamesDimachkie/make-the-film](https://github.com/JamesDimachkie/make-the-film) · ⭐848（SKILL.md 57 行已核验，作者称由 36,000 词版精简而来、盲测胜出；Apache-2.0；2026-12-06 推送；GitHub `short video skill` 关键词命中）
 
 ### talsiach/take-one（一句话出片：十二个工种的代码渲染短片工作室）
 - **一句话**：一句话需求变成一条代码渲染的成片：策略/创意总监/编剧/配音指导/美术/分镜/摄影/作曲/音效/剪辑/审片/社媒文案十二个工种轮着干，发布视频、产品讲解、MV、品牌片都能做——适合独立开发者与小团队上线要一条能发的片子、又不想抽卡的人。
@@ -96,7 +120,7 @@
   5. 成片先由一个全新审片员按标准打分，再给你本地审片室：点哪一帧留哪条意见，每轮意见变成下一版
 - **安装**：`npx skills add talsiach/take-one -g -a claude-code`
 - **怎么用它搞钱**：接产品发布/讲解视频单：一句话进、成片出，先报价后开工、审片室收意见，交付像个小工作室；或给自己的产品上线配 launch video，省外包排期
-- **来源**：[talsiach/take-one](https://github.com/talsiach/take-one) · ⭐553（SKILL.md 260 行已核验；MIT；2026-12-08 推送；GitHub `video editing skill` 关键词命中）
+- **来源**：[talsiach/take-one](https://github.com/talsiach/take-one) · ⭐556（SKILL.md 260 行已核验；MIT；2026-12-08 推送；GitHub `video editing skill` 关键词命中）
 
 ### Alisa0808/vox-director（Vox 纸拼贴讲解片：一个选题一条成片）
 - **一句话**：一个选题做成 Vox 式撕纸拼贴讲解/广告片：脚本、拼贴关键帧、动效、配音、音乐、字幕全自动——适合做知识讲解、产品广告、人物致敬短片，要那种大字报式拼贴感的人。
@@ -108,7 +132,7 @@
   5. 配音、音乐、字幕本地 ffmpeg 合成；每阶段一个脚本、共用一份 beats.json，改哪拍重跑哪拍
 - **安装**：`git clone https://github.com/Alisa0808/vox-director.git ~/.claude/skills/vox-director`（需 Atlas Cloud API key，生成费用按该平台计）
 - **怎么用它搞钱**：接 Vox 风讲解/广告单：选题进、成片出，拼贴风自带停留率；或批量做知识号、产品种草号，一套 beats 流程换选题复用
-- **来源**：[Alisa0808/vox-director](https://github.com/Alisa0808/vox-director) · ⭐3574（SKILL.md 331 行已核验；MIT；2026-10-05 推送；GitHub `ai video skill` 关键词命中；注：生成走 Atlas Cloud API，需自备 key）
+- **来源**：[Alisa0808/vox-director](https://github.com/Alisa0808/vox-director) · ⭐3595（SKILL.md 331 行已核验；MIT；2026-10-05 推送；GitHub `ai video skill` 关键词命中；注：生成走 Atlas Cloud API，需自备 key）
 
 ### cclank/lanshu-create-ai-presenter-video（数字人/十二种风格讲解片：配音是主时钟）
 - **一句话**：选题或成稿做成可直接发布的讲解片：授权真人形象领讲的数字人口播，或无真人的十二种讲解风格（留白/科技感/手帐/立体书/波普漫画/黏土小城/黑板报等）——适合做科普、课程、产品讲解，要成片可验收的人。
@@ -120,7 +144,7 @@
   5. 它只做讲解片：宣传片/广告/素材混剪会明说不做，最多 offer 产品讲解版
 - **安装**：`git clone https://github.com/cclank/lanshu-create-ai-presenter-video.git` 后按 README 装进 Codex/Claude（需 Python 3.9+、FFmpeg；远程配音与数字人生成需自备供应商凭证）
 - **怎么用它搞钱**：接科普/课程讲解片单：十二种风格当菜单给客户选，配音主时钟保交付质量；或自己做知识号，风格统一成账号识别度
-- **来源**：[cclank/lanshu-create-ai-presenter-video](https://github.com/cclank/lanshu-create-ai-presenter-video) · ⭐3132（SKILL.md 215 行已核验；MIT；2026-11-26 推送；GitHub `ai video skill` 关键词命中）
+- **来源**：[cclank/lanshu-create-ai-presenter-video](https://github.com/cclank/lanshu-create-ai-presenter-video) · ⭐3133（SKILL.md 215 行已核验；MIT；2026-11-26 推送；GitHub `ai video skill` 关键词命中）
 
 ### threerocks/article2media（一稿多发：文章/视频一键变小红书+公众号+口播）
 - **一句话**：一篇文章或一条视频一键做成中文视觉内容全套：小红书卡片、杂志长图、公众号排版、AI 配音口播短视频、白板论证、漫画，10 个能力可单独用也可组装——适合一稿多发的内容创作者与代运营。
@@ -132,7 +156,7 @@
   5. 口播视频出 1080×1920 竖屏讲解；交付前自动验收，零 npm 依赖
 - **安装**：`npx skills add threerocks/article2media -g -a claude-code -a codex -y`
 - **怎么用它搞钱**：接一稿多发代运营单：一篇长文同时交小红书、公众号、口播视频三份成品，按平台数收费；或把自己的爆款长文/视频批量转成多平台资产
-- **来源**：[threerocks/article2media](https://github.com/threerocks/article2media) · ⭐694（主 SKILL.md 99 行已核验，10 个子 skill；MIT；2026-11-23 推送；X @haoge6699 2026-12-12 推荐引入，GitHub `xiaohongshu skill` 关键词同日命中）
+- **来源**：[threerocks/article2media](https://github.com/threerocks/article2media) · ⭐695（主 SKILL.md 99 行已核验，10 个子 skill；MIT；2026-11-23 推送；X @haoge6699 2026-12-12 推荐引入，GitHub `xiaohongshu skill` 关键词同日命中）
 
 ### lonely-dance-lab/one-person-video-studio（一人工作室防抽卡 SOP：8 道门指挥 ChatCut 出片）
 - **一句话**：一人内容工作室的 AI 视频工程化防抽卡 SOP：让任意 Agent 按 8 道门指挥本机 ChatCut 一步步出片——先报价后生成，问题解决在最便宜的步骤，贵的步骤只跑一次——适合一个人做号、怕抽卡烧积分的人。
@@ -144,7 +168,7 @@
   5. 质检看原图、看完整带声视频；返工只动出问题那一层（主体走样回 Gate 3 改关键帧）；重生之前先诊断原因与这次改了什么
 - **安装**：`npx skills add lonely-dance-lab/one-person-video-studio`（需本机 ChatCut 及生成积分；本 skill 只管顺序/关卡/验收，具体生图/生视频/配音走 ChatCut 自带 skill）
 - **怎么用它搞钱**：接一人工作室出片单：先报价后生成、问题解决在便宜步骤，成本可控就是报价的底气；或自己批量出片，8 道门把抽卡浪费压到最低
-- **来源**：[lonely-dance-lab/one-person-video-studio](https://github.com/lonely-dance-lab/one-person-video-studio) · ⭐80（SKILL.md 161 行已核验；MIT；2026-12-09 推送；X @QCTCH 2026-12-11 转推 @Lonely__MH 12-09《一人自媒体工作室保姆级教程》引入；注：须接 ChatCut 本机应用与生成积分，真人口播/数字人讲解走 ChatCut 另两个 skill，不在本条范围）
+- **来源**：[lonely-dance-lab/one-person-video-studio](https://github.com/lonely-dance-lab/one-person-video-studio) · ⭐87（SKILL.md 161 行已核验；MIT；2026-12-09 推送；X @QCTCH 2026-12-11 转推 @Lonely__MH 12-09《一人自媒体工作室保姆级教程》引入；注：须接 ChatCut 本机应用与生成积分，真人口播/数字人讲解走 ChatCut 另两个 skill，不在本条范围）
 
 ### Frio99/muse-ugc-skills（Muse 真人感 UGC 广告：台词→定妆→分镜→成片）
 - **一句话**：用 Muse 做真人感 AI UGC 视频：台词脚本→参考角色反推→定妆母图→分镜视频脚本→首帧→Muse 生成→剪辑成片，一步一步带你做——适合带货广告、起号内容、App 推广，要的就是“像真人随手拍”的感觉。
@@ -168,7 +192,7 @@
   5. 模型服务自选：推荐 HypiHub 托管，也可用自己的 API 或本地模型；Hypit 本身不收座位费、不按渲染收费、不打水印
 - **安装**：`npx skills add hypit-ai/hypit -g`（首次使用时 agent 帮你准备 Hypit 可执行文件；模型服务走 HypiHub 或自备 API/本地模型，费用按模型服务方计）
 - **怎么用它搞钱**：接 AI 广告/宣传片导演单：Brief→参考拆解→成片一条龙，导演方法是报价的底气；或自己批量做产品演示/种草视频，平台不收渲染费，成本只有模型调用
-- **来源**：[hypit-ai/hypit](https://github.com/hypit-ai/hypit) · ⭐33231（SKILL.md 328 行已核验；⚠️ 改版 Apache-2.0：自家商用可用，多租户/对外托管服务需另购商业许可；2026-12-09 推送；X @bagelunit 2026-12-10 视频 Skill 星数排行第 3 名）
+- **来源**：[hypit-ai/hypit](https://github.com/hypit-ai/hypit) · ⭐33313（SKILL.md 328 行已核验；⚠️ 改版 Apache-2.0：自家商用可用，多租户/对外托管服务需另购商业许可；2026-12-09 推送；X @bagelunit 2026-12-10 视频 Skill 星数排行第 3 名）
 
 ### latent-spaces/brag（/brag：读项目代码直接出产品发布视频）
 - **一句话**：把你正在做的项目代码直接变成一条精致的发布视频：读代码懂产品→想概念→写脚本分镜→交给 Hyperframes 渲染→连推广文案一起出——适合独立开发者/小团队上线时要一条能发的 launch video 的人。
@@ -180,7 +204,7 @@
   5. 模型是 Opus 5.5 / Sonnet 5.5 / Fable 5.2 时自动切到轻量版 brag-slim（自己搭全片）；要完整版加 `--full`
 - **安装**：Claude Code：`/plugin marketplace add latent-spaces/brag` 后 `/plugin install brag@brag`；只装轻量版：`npx skills add https://github.com/latent-spaces/brag --skill brag-slim`
 - **怎么用它搞钱**：接产品发布视频代工：独立开发者/小团队上线缺一条推广片，按条收费；或自己每个产品上线都发一条 launch video，代码直出不用拍素材
-- **来源**：[latent-spaces/brag](https://github.com/latent-spaces/brag) · ⭐24145（SKILL.md 181 行已核验；MIT；2026-11-15 推送；X @sophie_launch 2026-12-10「12 个 Agent Skills」榜单引入；注：与库内 Hyperframes 产品发布视频子 skill 不同——brag 读代码不要网址、另附推广文案与轻量版 brag-slim）
+- **来源**：[latent-spaces/brag](https://github.com/latent-spaces/brag) · ⭐24225（SKILL.md 181 行已核验；MIT；2026-11-15 推送；X @sophie_launch 2026-12-10「12 个 Agent Skills」榜单引入；注：与库内 Hyperframes 产品发布视频子 skill 不同——brag 读代码不要网址、另附推广文案与轻量版 brag-slim）
 
 ### MakeMyClip/editor（本地离线剪辑器：FFmpeg+whisper 剪静音/删词/转竖屏/导出 FCP 工程）
 - **一句话**：本地离线的 agent 剪辑器：FFmpeg + whisper.cpp 驱动，不用 API key、不用生成模型——剪静音、按文稿删词、加字幕、转竖屏、响度归一，最后还能导出 Final Cut / Premiere 工程接着精剪——适合口播/教程/播客剪辑要快、要离线、要可控的人。
@@ -204,7 +228,7 @@
   5. 要分享就发未公开链接；要复用就进资料库建索引，下次直接搜
 - **安装**：`npx skills add kar2phi/video-lens`（需 Python 3.10+；首次使用时询问后自动装 youtube-transcript-api / yt-dlp 到专属 venv；无字幕视频本地转录需 mlx-whisper，仅 Apple Silicon）
 - **怎么用它搞钱**：接爆款拆解/竞品研究单：一条长视频变结构化报告，按份收费；或自己建赛道视频资料库，选题时直接翻旧报告不用重看片
-- **来源**：[kar2phi/video-lens](https://github.com/kar2phi/video-lens) · ⭐158（SKILL.md 290 行已核验；MIT；2026-11-27 推送；X @pielab_ai 2026-12-10 Skill 日报视频·音频·字幕主题引入；注：与库内 video-recap-skills（看片做解说成片）不同，这是看片做研究报告，不生产视频）
+- **来源**：[kar2phi/video-lens](https://github.com/kar2phi/video-lens) · ⭐159（SKILL.md 290 行已核验；MIT；2026-11-27 推送；X @pielab_ai 2026-12-10 Skill 日报视频·音频·字幕主题引入；注：与库内 video-recap-skills（看片做解说成片）不同，这是看片做研究报告，不生产视频）
 
 ### vidu Text-to-Video
 - **一句话**：调 Vidu 官方 API 做文生视频 / 图生视频 / 首尾帧视频，适合想用代码批量产 AI 短片的人
@@ -270,7 +294,7 @@
   4. 最后只做"精修"不做"加法"：第二遍问"怎么让现有构图更像艺术品"，而不是加元素
 - **安装**：`npx skills add anthropics/skills`
 - **怎么用它搞钱**：接品牌概念海报 / 播客封面 / 课程封面单；宣言+成图双交付显得专业，溢价空间大
-- **来源**：[anthropics/skills](https://github.com/anthropics/skills) · ⭐207799
+- **来源**：[anthropics/skills](https://github.com/anthropics/skills) · ⭐208133
 
 ### algorithmic-art
 - **一句话**：Anthropic 官方 skill，用 p5.js 写生成艺术（flow field / 粒子系统），适合要做动态视觉 / NFT 风格藏品的人
@@ -281,7 +305,7 @@
   4. 输出单文件 HTML（含 p5.js CDN + 参数滑杆 + 种子导航），浏览器打开即玩，方便交付和传播
 - **安装**：`npx skills add anthropics/skills`
 - **怎么用它搞钱**：卖"一键生成 100 张不重样"的头像 / 壁纸包；或给品牌做可交互的生成艺术装置
-- **来源**：[anthropics/skills](https://github.com/anthropics/skills) · ⭐207799
+- **来源**：[anthropics/skills](https://github.com/anthropics/skills) · ⭐208133
 
 ---
 
@@ -296,7 +320,7 @@
   5. 需要 Node.js 22+ 和 FFmpeg；先 `npx hyperframes usage --json` 查额度
 - **安装**：`claude plugin marketplace add heygen-com/hyperframes && claude plugin install hyperframes@hyperframes`
 - **怎么用它搞钱**：接"代码视频"定制单（数据可视化/产品演示/动态海报）：改数字就重新渲染，边际成本为零；Fiverr 上 AI 视频 $100/单档，代码驱动是降本利器
-- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐102132
+- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐104524
 
 ### hyperframes-cli（开发循环）
 
@@ -310,7 +334,7 @@
   6. 验片：`ffprobe` 对时长/fps，读 render summary 第二行看 GPU 模式（Linux 上 screenshot+software gpu 是慢路径）
 - **安装**：随 Hyperframes 插件安装，`npx hyperframes` 即用
 - **怎么用它搞钱**：把"10 步循环"变成你的 SOP，接单时"当天出片"就是竞争力；改片用 history 回滚，不返工就是利润
-- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐102132
+- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐104524
 
 ### hyperframes-core（技术契约）
 
@@ -322,7 +346,7 @@
   4. 按需读 references：最小骨架看 minimal-composition、选单体还是模块化看 composition-patterns、剪辑手法抄 creator-editing-recipes
 - **安装**：随 Hyperframes 插件安装
 - **怎么用它搞钱**：吃透这套契约才能做"模板化"：一套 composition 换数据批量出片（百条矩阵号/多语言版本），这是代码视频真正的规模红利
-- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐102132
+- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐104524
 
 ### general-video（通用视频工作流）
 
@@ -334,7 +358,7 @@
   4. 素材要先 `npx hyperframes auth status` 确认登录，离线走可用 provider，卡住就如实报 blocker
 - **安装**：随 Hyperframes 插件安装
 - **怎么用它搞钱**：这是"接单-生产"的主流程跑道；Figma 到成片一条龙，设计师客户给稿你直接出片
-- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐102132
+- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐104524
 
 ### Remotion 最佳实践
 
@@ -346,7 +370,7 @@
   4. 和 Hyperframes 的关系：Remotion 是 React 范式，Hyperframes 是 HTML 范式；已有 Remotion 工程可走 remotion-to-hyperframes 迁移
 - **安装**：`npx skills add remotion-dev/skills`（官方独立 skills 仓，含 create/markup/captions/maps/studio/render 等 12 个 skills）
 - **怎么用它搞钱**：React 开发者做视频零学习成本；接数据视频/播客剪辑单，代码复用率高
-- **来源**：[remotion-dev/skills](https://github.com/remotion-dev/skills) · ⭐9285（2026-10-22 更新；⚠️ 该独立仓暂无 LICENSE 文件，商用前请确认授权）
+- **来源**：[remotion-dev/skills](https://github.com/remotion-dev/skills) · ⭐9396（2026-10-22 更新；⚠️ 该独立仓暂无 LICENSE 文件，商用前请确认授权）
 
 ### qiaomu-anything-to-notebooklm（内容转播客）
 
@@ -358,7 +382,7 @@
   4. 付费墙自动绕过（300+ 站点：UA 伪装 → AMP → archive.today）；小宇宙 / 喜马拉雅 / B 站转写走 Get笔记 API（带时间戳）
 - **安装**：`cd ~/.claude/skills/ && git clone https://github.com/joeseesun/qiaomu-anything-to-notebooklm && cd qiaomu-anything-to-notebooklm && ./install.sh`（需 `notebooklm login`）
 - **怎么用它搞钱**：把爆款文章 / 播客变成自己的播客节目或 PPT 课程素材，一源多用；或接"知识库搭建 / 播客代运营"单
-- **来源**：[joeseesun/qiaomu-anything-to-notebooklm](https://github.com/joeseesun/qiaomu-anything-to-notebooklm) · ⭐6663
+- **来源**：[joeseesun/qiaomu-anything-to-notebooklm](https://github.com/joeseesun/qiaomu-anything-to-notebooklm) · ⭐6664
 
 ### product-launch-video（产品发布视频）
 
@@ -370,7 +394,7 @@
   4. 三处用户门卡：brief（Step 0）、故事板（Step 3）、成片（Step 6）；音频/BGM 先 `npx hyperframes auth status` 看走 HeyGen 还是本地引擎
 - **安装**：随 Hyperframes 插件安装，`npx hyperframes` 即用；`npx hyperframes skills update product-launch-video` 保鲜
 - **怎么用它搞钱**：给 SaaS / 独立开发者做产品发布视频代工——他们缺这个；自己产品上线时一条推广片全渠道分发
-- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐102132
+- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐104524
 
 ### mortiflix-oss（本地动态设计工作室）
 
@@ -405,7 +429,7 @@
   4. 三处用户门卡：brief（Step 0）、故事板（Step 3）、成片（Step 6）；无采集步骤，所有视觉都是下游发明的
 - **安装**：随 Hyperframes 插件安装，`npx hyperframes` 即用
 - **怎么用它搞钱**：批量做"无脸知识视频"矩阵号（读书 / 科普 / 财经解读），一条文本 = 一条视频；或接"文章转视频"代工单。
-- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐102132
+- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐104524
 
 ### talking-head-recut（口播/访谈包装）
 - **一句话**：给现成的口播 / 访谈 / 播客视频加定时设计的图形卡片（动态标题 / 下三分之一 / 数据标注 / 金句卡 / 画中画），按转录文本同步；原片不动，适合做访谈节目 / 播客切片 / 课程包装的人。
@@ -416,7 +440,7 @@
   4. 无固定卡片模板——卡片从转录实际内容里长出来，按需出现
 - **安装**：随 Hyperframes 插件安装；动工前 `npx hyperframes skills update talking-head-recut` 保鲜
 - **怎么用它搞钱**：接"访谈 / 播客视频包装"单（别人给 raw 片子，你交付带图形包装的成片）；自己做口播号时，卡片包装是完播率杠杆。
-- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐102132
+- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐104524
 
 ### motion-graphics（动态图形短片）
 - **一句话**：10 秒内的设计驱动动态图形：动态字体 / 数字滚动 / 图表打击 / Logo 定格 / 动态地图 / 推文卡片动画，motion 本身就是信息——适合做品牌片头 / 数据可视化 / 营销动效的人。
@@ -427,7 +451,7 @@
   4. 输出 MP4 或透明通道 overlay（可叠到别的视频上用）
 - **安装**：随 Hyperframes 插件安装，`npx hyperframes` 即用
 - **怎么用它搞钱**：接"品牌动态设计 / 数据可视化"单（一条 10 秒动效抵十页 PPT）；或打包"社交媒体动效模板"按套卖。
-- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐102132
+- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐104524
 
 ### music-to-video（音乐卡点视频）
 - **一句话**：一首音乐变成卡点同步的视频：歌词视频 / 幻灯片 / 动感宣传片，音乐定全部节奏；零素材也能出完整片子，适合做音乐号 / 卡点视频 / 歌词视频的人。
@@ -437,7 +461,7 @@
   3. 两处门卡：Step 3 计划确认、Step 6 渲染确认；无旁白无网站采集，字体和模板是下限
 - **安装**：随 Hyperframes 插件安装；`npx hyperframes skills update music-to-video` 保鲜
 - **怎么用它搞钱**：批量做卡点 / 歌词视频矩阵号；接"音乐人宣传片 / 品牌 BGM 视频"单，beat 网格是专业卖点。
-- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐102132
+- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐104524
 
 ### embedded-captions（特效字幕）
 - **一句话**：给口播视频加字幕：默认"安静字幕轨 + 高潮处嵌入式大字"，另有纯电影感嵌入和 35 套主题风格（含中文"炸 / 特效 / 酷炫字幕"）；转录和人物抠像全本地跑，适合做口播号 / 知识视频的人。
@@ -448,7 +472,7 @@
   4. 这是字幕不是包装——要图形卡片叠加走 talking-head-recut
 - **安装**：随 Hyperframes 插件安装；`npx hyperframes skills update embedded-captions` 保鲜
 - **怎么用它搞钱**：接"口播视频字幕包装"单（特效字幕是中文口播号标配）；或做"字幕风格包"卖给 MCN / 代运营团队。
-- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐102132
+- **来源**：[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) · ⭐104524
 
 ### stickman-video-director（火柴人动画视频）
 - **一句话**：文案 / 话题变成火柴人线条动画讲解视频（默认 60 秒，10 秒倍数可调），4 套视觉风格（含治愈故事风），走 Gemini Omni Flash 分段生成 prompt 包——适合做职场 / 情感解说类短视频、成本趋近于 0 的人。
@@ -459,7 +483,7 @@
   4. 配剪映热门解说音色 + 口播文案即成片
 - **安装**：`git clone https://github.com/kaomei/stickman-video-director`（`skills/directing-stickman-videos` 为 skill 本体）
 - **怎么用它搞钱**：批量做火柴人解说矩阵号（职场 / 情感 / 故事赛道），"妥妥的爆款预定，成本趋近于 0"；或接"文案转火柴人视频"代工单。
-- **来源**：[kaomei/stickman-video-director](https://github.com/kaomei/stickman-video-director) · ⭐11620（@CrazyKaomei 推荐帖 21K 浏览）
+- **来源**：[kaomei/stickman-video-director](https://github.com/kaomei/stickman-video-director) · ⭐11787（@CrazyKaomei 推荐帖 21K 浏览）
 
 ### mromidev/claude-animated-shorts（卡通 3D 故事短片）
 - **一句话**：不用 AI 视频生成器，用 three.js + Remotion 在本地把代码渲染成 55–70 秒竖屏卡通故事短片：2D 豆头角色站在彩色 3D 世界里，墨线勾边、滑轨镜头、旁白 + 合成音效 + 进行曲配乐——适合想批量做"讲故事"类动画短片（历史/科学冷知识）的人
@@ -471,7 +495,7 @@
   5. 渲染前跑 node scripts/bridge-stills.mjs 出静帧，与 references/ 里的 38 张参考帧并排对比、请 Opus max 验片；过关后 npx remotion render 出 2K 竖屏（1440×2560，--scale 1.3333），再跑 short_qa.py 查黑帧/白帧/冻帧/爆音
 - **安装**：`git clone https://github.com/mromidev/claude-animated-shorts ~/.claude/skills/cartoon-3d-short`（需 Remotion + @remotion/three、Node、Python 3、ffmpeg）
 - **怎么用它搞钱**：批量做"冷知识故事"动画短片发 YouTube Shorts / TikTok / 视频号跑流量分成；或接"动画科普短片代做"单：成片全是代码渲染，零视频模型 API 成本，报价即利润
-- **来源**：[mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) · ⭐6947（参考帧仅供风格学习，故事/角色/配音必须原创；配套 YouTube 视频《How to Make Viral Animated Shorts Using Claude》）
+- **来源**：[mromidev/claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) · ⭐7004（参考帧仅供风格学习，故事/角色/配音必须原创；配套 YouTube 视频《How to Make Viral Animated Shorts Using Claude》）
 
 ### line-art-animation（线条水墨风动画短片）
 - **一句话**：用一行墨线画会走路、会互动的小人 + 日夜循环的整条街：SVG 实时绘制、逐帧可验、能导出 1080p 视频，适合想做线条水墨风动画短片 / 品牌讲解的人。
@@ -483,7 +507,7 @@
   5. 组场景 + 验收：按 references/scenes.md 排分层、日夜调色板、灯光、风与人物日程；按 references/verify.md 逐帧放大检查、60fps 实测；要出片走 references/video.md（capture.ts 定帧抓取 + ffmpeg）
 - **安装**：`git clone https://github.com/JDhruv14/line-art-animation ~/.claude/skills/line-art-animation`（README 官方安装方式，需 Node ≥ 22.18 + ffmpeg）
 - **怎么用它搞钱**：接线条风品牌讲解 / 广告动画单：一句话 brief 出一整条会动的街景，风格独特好报价；或做线条动画短视频号，同一套人物模板换场景批量出片。
-- **来源**：[JDhruv14/line-art-animation](https://github.com/JDhruv14/line-art-animation) · ⭐1659
+- **来源**：[JDhruv14/line-art-animation](https://github.com/JDhruv14/line-art-animation) · ⭐1673
 
 ### youtube-clipper（长视频切短视频）
 - **一句话**：YouTube 长视频智能剪辑：下载 + AI 生成精细章节 → 你选片段 → 自动剪辑 + 中英双语字幕烧录 + 总结文案，适合做二创切片、搬运本地化的人。
@@ -505,7 +529,7 @@
   4. 6 个现成模板直接改：产品广告、短剧、舞蹈、风光卡点、仙侠、科普动画
 - **安装**：`npx skills add dexhunter/seedance2-skill`
 - **怎么用它搞钱**：接 AI 短剧 / 广告片代做单：Seedance 2.0 是当前中文社区最热的视频模型，模板化接单报价透明；或批量产竖屏带货视频跑流量分成
-- **来源**：[dexhunter/seedance2-skill](https://github.com/dexhunter/seedance2-skill) · ⭐4709
+- **来源**：[dexhunter/seedance2-skill](https://github.com/dexhunter/seedance2-skill) · ⭐4713
 
 ### Vincentwei1021/video-shotcraft（镜头配方卡）
 - **一句话**：150+ 镜头配方卡 + 200+ 动效在线预览，每个动效对应确定性 Remotion 组件——让 AI 做视频先给"菜谱"再动手，适合不想让 AI 凭空写 CSS 动画的人
@@ -516,7 +540,7 @@
   4. 中文 README_CN.md 齐全；Ink Press 样片（36 秒、10 镜头、钉好时间点的音效）可照着拆
 - **安装**：`npx skills add Vincentwei1021/video-shotcraft`
 - **怎么用它搞钱**：接"代码视频"定制单（产品演示 / 动态海报 / 数据可视化）：配方卡保证效果下限，改数字重渲染边际成本为零
-- **来源**：[Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) · ⭐26893
+- **来源**：[Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) · ⭐27111
 
 ### liyupi/ai-promo-video-maker（产品宣传片）
 - **一句话**：一句话描述产品，AI 自动调研、两轮提问、画样帧、配音配乐、剪辑校验，最后交付 4K 商业宣传片——适合要给产品做宣传片但没预算请外包的人
@@ -527,7 +551,7 @@
   4. 有 ElevenLabs key 就配 AI 旁白配乐，否则用免费可商用曲库 + 大字幕
 - **安装**：`npx skills add liyupi/ai-promo-video-maker -g`
 - **怎么用它搞钱**：接产品宣传片单：外包一支几千上万，你用 AI 一天交片，成本主要是时间；或给自己的产品批量做宣传片跑获客
-- **来源**：[liyupi/ai-promo-video-maker](https://github.com/liyupi/ai-promo-video-maker) · ⭐542
+- **来源**：[liyupi/ai-promo-video-maker](https://github.com/liyupi/ai-promo-video-maker) · ⭐545
 
 ### Jakeschincariol/youtube-agent-skill（YouTube 频道全链路）
 - **一句话**：11 个 skill 承包一个 YouTube 频道的全部活：按 21 个钩子公式写脚本并打分、标题+缩略图打包质检、剪辑决策清单、评论区分类回帖、周计划、爆款研究、留存分析——适合做 YouTube 广告分成 / 出海获客的人
@@ -539,7 +563,7 @@
   5. `/yt-viral`：找本赛道爆款，按"超出该频道自身均值倍数"排名——抄公式不抄大号
 - **安装**：`git clone https://github.com/Jakeschincariol/youtube-agent-skill.git && cp -r youtube-agent-skill/skills/yt-* ~/.claude/skills/`（或 Claude Code 里 `/plugin marketplace add Jakeschincariol/youtube-agent-skill`）
 - **怎么用它搞钱**：YouTube 广告分成——一个人跑 N 个频道做矩阵；或接"YouTube 频道代运营"单：脚本+封面+剪辑清单一套交付，比请剪辑师便宜一个数量级
-- **来源**：[Jakeschincariol/youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) · ⭐9941
+- **来源**：[Jakeschincariol/youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) · ⭐10095
 
 ### AirsupHQ/machine-skill（工程机械 3D 动画）
 - **一句话**：一句话描述一台机器，Claude 按真实尺寸和物理原理在浏览器里造出一台可交互的 3D 机器（three.js，无需构建），再一键转成可发的短片——适合做工业品演示、产品技术展示的人
@@ -551,7 +575,7 @@
   5. 改参数重跑即可换机器——有多少产品就能产多少演示片
 - **安装**：`npx skills add AirsupHQ/machine-skill -g -a claude-code`
 - **怎么用它搞钱**：工业品/设备商的产品演示片：传统三维外包贵且慢，这个一句话一条片；或做"AI 工业演示"代做单，按产品收费
-- **来源**：[AirsupHQ/machine-skill](https://github.com/AirsupHQ/machine-skill) · ⭐876
+- **来源**：[AirsupHQ/machine-skill](https://github.com/AirsupHQ/machine-skill) · ⭐879
 
 ### lhlGitHub/hand-drawn-storybook-animation-skill（手绘水彩动态绘本）
 - **一句话**：在浏览器里做"会自己画画的"手绘水彩动态绘本：分层场景、设计镜头、翻页/笔刷/撕纸转场、豆包配音+中英双语字幕——适合做儿童故事/治愈系账号起号的人（X 中文社区 48h 互动最高的 skills 帖，32.9K 浏览）
@@ -574,7 +598,7 @@
   5. QA+交付：`qa.py` 逐镜自查"六种做坏方式"，`deliver.py` 红灯不交付、黄灯逐条写理由
 - **安装**：`npx skills add alchaincyf/huashu-art-motion`（需 uv、ffmpeg、Playwright Chromium）
 - **怎么用它搞钱**：接知识科普/教育机构动画定制单：镜头表+lint+逐镜渲染是标准化交付流程，一套模板复用多单；或做"艺术史速览"类账号，36 种风格配方是护城河
-- **来源**：[alchaincyf/huashu-art-motion](https://github.com/alchaincyf/huashu-art-motion) · ⭐8665
+- **来源**：[alchaincyf/huashu-art-motion](https://github.com/alchaincyf/huashu-art-motion) · ⭐8707
 
 ### lemomo-ai/lemo-opuscar（66 种影片风格提示词）
 - **一句话**：66 种影片风格、每种配一支"纯代码做出来"的样片（含 OPUSCAR 98 奥斯卡百年风格库）：不用视频生成模型，agent 写代码逐帧画——适合要风格化短片、想零成本试风格的人
@@ -586,7 +610,7 @@
   5. 一支片子约 30–60 分钟 agent 时间，注意 token 成本；默认 1920×1080@24fps
 - **安装**：`claude plugin marketplace add lemomo-ai/lemo-opuscar && claude plugin install lemo-opuscar@lemolab`（需 Node 20+、ffmpeg、Python 3.11+）
 - **怎么用它搞钱**：风格化短片定制（婚礼/品牌故事/产品发布）：风格库是现成菜单，客户点风格你出片；或做"一镜一世界"系列账号，66 种风格=66 期内容不断更
-- **来源**：[lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) · ⭐29450（注：风格为 Claude Opus 5.5 调优，其他模型效果可能打折）
+- **来源**：[lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) · ⭐29773（注：风格为 Claude Opus 5.5 调优，其他模型效果可能打折）
 
 ### echris6/motion-video-kit（商业级动态影片）
 - **一句话**：商业级 AI 辅助视频 skill kit：从 28 部 SaaS 产品发布片提炼的动效语法＋独立 critic 评审循环＋可测量的质量门，专做"看起来贵"的商业宣传片——适合接 B 端宣传片/发布会视频单的人
@@ -598,7 +622,7 @@
   5. 报价直接套 business-offers.md：垂直行业+购买证据+价格锚点+pilot offer 模板
 - **安装**：`git clone https://github.com/echris6/motion-video-kit.git && cp -r motion-video-kit/business-motion-film ~/.claude/skills/`（脚本需 ffmpeg/ffprobe）
 - **怎么用它搞钱**：接 B 端商业宣传片/产品发布视频：critic loop+质量门是"贵"的证据，报价时把品控流程写进方案；28 部发布片的动效原理是谈单话术
-- **来源**：[echris6/motion-video-kit](https://github.com/echris6/motion-video-kit) · ⭐1521
+- **来源**：[echris6/motion-video-kit](https://github.com/echris6/motion-video-kit) · ⭐1524
 
 ### higgsfield-ai/skills（Higgsfield 官方 8 件套：生成+品牌+爆款预测）
 - **一句话**：Higgsfield 官方 skill 包：30+ 模型（Veo 3.1/Kling 3.0/Seedance 2.5/Nano Banana 2）一键生成图/视频/3D/音频，Marketing Studio 做品牌广告（avatar/产品/钩子/场景），Virality Predictor 给成片打爆款分——适合做产品广告、电商素材、短视频矩阵的人
@@ -610,7 +634,7 @@
   5. 锁脸需求走 `higgsfield-soul-id`：训一个可复用的高保真数字身份，多条视频同一张脸不崩
 - **安装**：`npx skills add higgsfield-ai/skills`（需 Higgsfield 账号，鉴权自动处理）
 - **怎么用它搞钱**：接电商产品图/广告视频单：product-photoshoot 10 种模式（studio/lifestyle/广告包/虚拟试穿）是标准化交付；或做短视频带货矩阵，soul-id 锁脸+爆款预测是"稳定出片"的卖点
-- **来源**：[higgsfield-ai/skills](https://github.com/higgsfield-ai/skills) · ⭐2187
+- **来源**：[higgsfield-ai/skills](https://github.com/higgsfield-ai/skills) · ⭐2194
 
 ### robonuggets/seedance-skill（App/SaaS 液态玻璃宣传片）
 - **一句话**：专做"苹果发布会质感"产品宣传片的 skill：截几张 App/SaaS 界面图，Seedance 2.0 经 Fal 生成液态玻璃动效广告——适合给 App/工具站做推广视频的人
@@ -658,7 +682,7 @@
   5. 转场铁律：克制——同一对象挂镜头运动，禁 PPT 式渐入渐出、禁连续硬切；配乐平稳底乐+人声自动压低
 - **安装**：`git clone https://github.com/HeyChengC/wallstreet-explainer.git ~/.claude/skills/wallstreet-explainer`（再装 requirements.txt/npm 依赖+ffmpeg；抠人需 rembg）
 - **怎么用它搞钱**：做财经/科技解读账号：77 秒样片《AI 到底有多烧钱》是可直接抄的作业；或接"高级感"商业解读视频单，素材+数字表达+转场三件套是报价依据
-- **来源**：[HeyChengC/wallstreet-explainer](https://github.com/HeyChengC/wallstreet-explainer) · ⭐1553（注：仓库未声明 LICENSE，商用前请确认授权）
+- **来源**：[HeyChengC/wallstreet-explainer](https://github.com/HeyChengC/wallstreet-explainer) · ⭐1555（注：仓库未声明 LICENSE，商用前请确认授权）
 
 ### threerocks/sweety-handdraw-video（手绘口播视频）
 - **一句话**：给主题/文章/故事，做出"边画边讲"的有声手绘视频：逐笔描线、填色、手写文字、配音对齐全自动——适合做知识/故事类口播账号的人（@leo_xiaolei 长文 25K 浏览：黄金 5 秒开场钩子+自动配音+v1.4 变现盘点）
@@ -670,7 +694,7 @@
   5. 版本固定：releases 页有 v1.4.1 安装包+SHA256 校验，更新仓库不会自动动已安装副本
 - **安装**：`npx skills add threerocks/sweety-handdraw-video --skill sweety-handdraw-video --agent claude-code codex --global --copy --yes`
 - **怎么用它搞钱**：做手绘故事/知识账号：小红书《AI 替我说》500 亿流量激励、YouTube CPM $3–5、Faceless 频道月入 $5000（@leo_xiaolei 变现盘点）；或接"手绘讲解"定制单，描线+配音是标准化交付
-- **来源**：[threerocks/sweety-handdraw-video](https://github.com/threerocks/sweety-handdraw-video) · ⭐1384
+- **来源**：[threerocks/sweety-handdraw-video](https://github.com/threerocks/sweety-handdraw-video) · ⭐1391
 
 ### Kianzzz/xilo-opus-video（Opus 5.5 写代码做视频：三方案竞标）
 - **一句话**：让 Opus 5.5"竞标式"做视频的 skill：先给三个拉开差别的方案+预览，你挑一个，它再写成 brief.md 逐镜渲染——适合要风格化短片、怕"一句话丢过去靠运气"的人（@growaiskills 8 skills 选型指南收录对比）
@@ -682,7 +706,7 @@
   5. 技术栈：Canvas/HTML·CSS·SVG/WebGL 着色器/Three.js/Remotion/HyperFrames/Manim，配乐代码合成
 - **安装**：`npx skills add Kianzzz/xilo-opus-video`（skills/ 目录，Claude Code skill）
 - **怎么用它搞钱**：接产品宣传片/知识讲解/数据故事单：三方案竞标是"专业感"的谈单流程，brief.md 可复用=边际成本递减；或照着参考视频的结构手法做同款（README 明确支持）
-- **来源**：[Kianzzz/xilo-opus-video](https://github.com/Kianzzz/xilo-opus-video) · ⭐489
+- **来源**：[Kianzzz/xilo-opus-video](https://github.com/Kianzzz/xilo-opus-video) · ⭐490
 
 ### chuspeeism/dashi-animationstyle（7 套风格中文知识口播动画）
 - **一句话**：把 15–60 秒中文知识口播做成 7 种画风讲解动画的 skill：1920×1080/30fps，画面全由 Claude 写 HTML/Canvas 代码画、不用生图模型——适合做中文知识口播账号的人（@growaiskills 选型指南收录）
@@ -694,7 +718,7 @@
   5. 先跑自检：装好后说"检查一下风格动画的环境"，Claude 会渲一段 21 秒例子验环境
 - **安装**：`git clone https://github.com/chuspeeism/dashi-animationstyle.git ~/.claude/skills/dashi-animationstyle`（需 Node 22+/ffmpeg/Chrome；macOS）
 - **怎么用它搞钱**：做中文知识口播矩阵号：7 套风格=7 个账号定位，一套口播多风格复用；或接"讲解动画"单，风格卡是现成菜单
-- **来源**：[chuspeeism/dashi-animationstyle](https://github.com/chuspeeism/dashi-animationstyle) · ⭐517（注：仓库未声明 LICENSE，商用前请确认授权）
+- **来源**：[chuspeeism/dashi-animationstyle](https://github.com/chuspeeism/dashi-animationstyle) · ⭐521（注：仓库未声明 LICENSE，商用前请确认授权）
 
 ### op7418/guizang-product-video-skill（软件更新宣传片：复用真实产品组件）
 - **一句话**：给 AI 你的产品代码库，它整理卖点、写文案、接入你原来的组件做动画、写配乐配音效，输出"看起来像你产品"的更新宣传片——适合独立开发者/小团队发版时用（@YuGuo936066 早报视频 skill 栈实战验证）
@@ -718,7 +742,7 @@
   6. MCP 优先：每个 skill 的 Tool Selection 表列了 MCP 工具和 curl 兜底，有 MCP 就走 MCP，不用手拼请求
 - **安装**：`git clone https://github.com/OpenMontageInc/OpenMontage.git && cd OpenMontage && make setup`
 - **怎么用它搞钱**：批量产 AI 短视频跑流量分成（多流水线=多账号多风格不重复）；接"AI 视频代做"单：选题→成片一条龙，按条收费
-- **来源**：[OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) · ⭐87425
+- **来源**：[OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) · ⭐87751
 
 ### openfilm/openfilm（OpenFilm：视频当网页写，边剪边改）
 - **一句话**：把 coding agent 变成视频 agent：整部片就是一个 film.html 网页（标题/画面/音乐各是一条轨道），agent 写代码出片，你在自带 Studio 时间线编辑器里随时改任意一处——适合想"AI 出片 + 人工精修"一条龙做 launch film / 讲解片 / MV 的人
@@ -730,7 +754,7 @@
   5. 在 Studio 里打开 film.html 精修：时间线可视化，锁定的轨道不动、隐藏/静音随手切，改完立即看效果
 - **安装**：`npx -y openfilm@latest`
 - **怎么用它搞钱**：接产品发布片/讲解片/MV 代做单：agent 出初版、Studio 里精修，改稿成本比纯 AI 生成低得多；或把"一支视频 agent"打包卖给小团队，按片/按月收费
-- **来源**：[openfilm/openfilm](https://github.com/openfilm/openfilm) · ⭐10726
+- **来源**：[openfilm/openfilm](https://github.com/openfilm/openfilm) · ⭐10786
 
 ### rossark-motion-skill
 - **一句话**：把任意 SVG 变成 60 帧专业动画的方法论+小引擎：人物微动、身体表演、植物火焰水光天气全覆盖，React Native/SwiftUI 双模板，离线渲染成视频——适合要做 App 开屏、吉祥物、产品演示动画的人。
@@ -741,7 +765,7 @@
   4. 一镜一主角+两三个待机循环；`tools/` 里有逐帧量参考视频的工具，离线渲染直接出视频（含手机框版）
 - **安装**：`git clone https://github.com/rossark0/rossark-motion-skill.git`（按需取 templates/ + MOTION.md）
 - **怎么用它搞钱**：接 App 开屏/吉祥物动效单：设计稿→代码动效→渲染视频，一套方法论多单复用；或做知识类 MG 动画账号，动效质感是涨粉杠杆
-- **来源**：[rossark0/rossark-motion-skill](https://github.com/rossark0/rossark-motion-skill) · ⭐1044（2026-10-23，MIT；X @agentskillshub 每日榜推荐，日增速 236+）
+- **来源**：[rossark0/rossark-motion-skill](https://github.com/rossark0/rossark-motion-skill) · ⭐1049（2026-10-23，MIT；X @agentskillshub 每日榜推荐，日增速 236+）
 
 ### anything2explainer
 - **一句话**：给一个主题，约 2 小时产出一条黑底 MG 风、有配音字幕章节进度条的科普讲解视频：Remotion 代码逐帧绘制、4 个确认点、多组并行构建+三轮 QC，附《RAG 与知识库》完整样片当质量标尺——适合做知识/科普/教程视频的人。
@@ -752,7 +776,7 @@
   4. 质检硬指标：`motion_check.py`（最长静止≤3s、末拍稳定期≥30 帧）；样片档两轮 QC 后高 0/中 0/低≤5
 - **安装**：`git clone https://github.com/Vincentwei1021/anything2explainer.git`（需 Node + Remotion；同作者 video-shotcraft 已入库）
 - **怎么用它搞钱**：接知识付费/企业培训的科普视频单：一个主题=一条成片，2 小时交付；或批量做"一本书一支视频"账号，黑底 MG 风是低成本高辨识度的路线
-- **来源**：[Vincentwei1021/anything2explainer](https://github.com/Vincentwei1021/anything2explainer) · ⭐4080（2026-10-23；⚠️ 暂无 LICENSE 文件，商用前请联系作者确认授权）
+- **来源**：[Vincentwei1021/anything2explainer](https://github.com/Vincentwei1021/anything2explainer) · ⭐4094（2026-10-23；⚠️ 暂无 LICENSE 文件，商用前请联系作者确认授权）
 
 ### pixel-diary
 - **一句话**：复刻"像素角色+对话框"类爆款视频（B 站"AI 接管账号"系列 3 天 100 万播放的方法论开源版）：分集 JSON → HyperFrames 代码渲染，改一句台词重出一条约 1 分钟、不花视频模型钱——适合做剧情/养成系账号的人。
@@ -774,7 +798,7 @@
   4. 看图确认：`look.py OUTPUT --tiles 3x2` 抽帧看，探针看不见字幕压没压上
 - **安装**：`npx ffmpeg-skill doctor`（需 Python 3.10+、本地 FFmpeg；MCP 接入见仓库）
 - **怎么用它搞钱**：做"AI 剪辑代工"：口播/知识视频的批量剪辑按条收费，本地 FFmpeg 零边际成本
-- **来源**：[kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) · ⭐16488（2026-10-23；MIT）
+- **来源**：[kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) · ⭐16758（2026-10-23；MIT）
 
 ### sugarforever/boring-video-studio（视频策划全链路：选题到成片）
 - **一句话**：一套视频策划 Agent Skill 组合：boring-video 把选题变成可执行方案（选题研究→成文→节拍→口播稿→分镜→故事板），再交给 HyperFrames 做生产渲染；另含 verysmallwoods-video 完整发布工作流（封面/平台文案/博客/社媒）——适合做知识/口播类视频、想把"选题到发布"装进终端的人。
@@ -798,7 +822,7 @@
   5. 交付前冷观众验收+抽帧实查：没实际看过听过抽帧检查过的素材不算通过
 - **安装**：`npx skills add xixihhhh/ai-short-drama-skill --skill dramake`
 - **怎么用它搞钱**：接 AI 短剧代制单（抖音/红果短剧按集收费，剧本+分镜+成片一条龙比单卖提示词好报价）；或自己跑短剧矩阵号，同一套母版换故事批量出集吃流量/分账
-- **来源**：[xixihhhh/ai-short-drama-skill](https://github.com/xixihhhh/ai-short-drama-skill) · ⭐144
+- **来源**：[xixihhhh/ai-short-drama-skill](https://github.com/xixihhhh/ai-short-drama-skill) · ⭐146
 
 ### muxia0396/novel-to-ai-short-drama-skill（小说改编导演台本）
 - **一句话**：把小说/网文/故事片段改编成按秒闭合的 AI 短剧导演分镜台本：分场节拍、表演调度、镜头语言、声音设计、连续性锚点全齐，适合做网文改编短剧的人
@@ -832,7 +856,7 @@
   4. 从 30 种内置风格里选/推荐/扩展配方，输出成片 MP4
 - **安装**：`python3 -m pip install "git+https://github.com/gnipbao/whiteboard-video-engine.git"` + `git clone https://github.com/gnipbao/codex-whiteboard-video-skill.git ~/.codex/skills/whiteboard-video`
 - **怎么用它搞钱**：接白板讲解视频单（知识付费/企业培训/科普号按条收费，本地渲染无模型按量成本）；或自己做白板知识号，图片转视频批量产
-- **来源**：[gnipbao/codex-whiteboard-video-skill](https://github.com/gnipbao/codex-whiteboard-video-skill) · ⭐354
+- **来源**：[gnipbao/codex-whiteboard-video-skill](https://github.com/gnipbao/codex-whiteboard-video-skill) · ⭐355
 
 ### tuzhechen2005/opus-video-skills（Opus 5.5 纯代码做视频：水彩动画+动态字体）
 - **一句话**：Claude Opus 5.5 纯代码做视频的两个风格 skill：手绘水彩动画与动态字体 showreel，全程零视频生成模型、每帧都是时间的纯函数，适合要零模型成本出片的人
@@ -843,7 +867,7 @@
   4. 渲染：无头 Chrome 渲染 + ffmpeg 编码成片，不依赖任何生图/生视频模型
 - **安装**：`/plugin marketplace add tuzhechen2005/opus-video-skills` 后 `/plugin install painted-animation@opus-video-skills` / `/plugin install kinetic-reel@opus-video-skills`（README 官方插件方式）
 - **怎么用它搞钱**：接纯代码动画单（歌词视频/作品集 showreel/品牌短片，零模型成本=报价全是利润）；或把水彩/字体两套风格做成模板包按套卖
-- **来源**：[tuzhechen2005/opus-video-skills](https://github.com/tuzhechen2005/opus-video-skills) · ⭐642
+- **来源**：[tuzhechen2005/opus-video-skills](https://github.com/tuzhechen2005/opus-video-skills) · ⭐645
 
 ### makevoid/motion-graphics-music-video-skill（Opus 5.5 音乐 MV 全流程）
 - **一句话**：一首歌+一句创意提示词，Opus 5.5 出完整音乐 MV：角色/画面用 GPT 生图、MiniMax H3 做动画、p5.js 做动效，适合做音乐人 MV/翻唱视频的人
@@ -854,7 +878,7 @@
   4. 成片 MP4 落 output 目录；成本先算清：约 $30 Fal 额度 + 约 3M Opus tokens / 3 分钟歌
 - **安装**：`claude plugin marketplace add makevoid/motion-graphics-music-video-skill` 后 `claude plugin install motion-graphics-music-video@makevoid-music-video --scope user`（需 Fal API key）
 - **怎么用它搞钱**：接音乐人 MV 代工单（独立音乐人/翻唱号按支收费，成本透明好报价）；或自己做 MV 矩阵号吃音乐流量
-- **来源**：[makevoid/motion-graphics-music-video-skill](https://github.com/makevoid/motion-graphics-music-video-skill) · ⭐244
+- **来源**：[makevoid/motion-graphics-music-video-skill](https://github.com/makevoid/motion-graphics-music-video-skill) · ⭐245
 
 ### video-use（对话剪片：素材丢进去，聊着剪出成片）
 - **一句话**：把原始素材丢给 Claude Code，用对话剪片：去口头禅/死区、自动调色、烧字幕、并行动画叠加，剪完自检才交片——适合有口播/教程/访谈素材但不想自己剪的人
@@ -866,7 +890,7 @@
   5. 交片前自检：每个切点边界都渲染自查一遍，会话记忆存 project.md，下周接着剪不用重讲
 - **安装**：把仓库 setup prompt 粘贴给 Claude Code（按 install.md 装 ffmpeg、注册 skill、配 ElevenLabs key）
 - **怎么用它搞钱**：接口播/课程/播客切片剪辑单：按条收费；或给客户做周更剪辑包，project.md 记忆让续单零磨合
-- **来源**：[browser-use/video-use](https://github.com/browser-use/video-use) · ⭐32325（2026-10-08 更新，MIT；X 8 视频 Skill 合集推荐）
+- **来源**：[browser-use/video-use](https://github.com/browser-use/video-use) · ⭐32365（2026-10-08 更新，MIT；X 8 视频 Skill 合集推荐）
 
 ### BaoCut（可编辑视频：转录/双语字幕/翻译配音/剪辑一条龙）
 - **一句话**：以“可编辑视频”为中心的剪辑 Agent：转录、字幕、翻译、配音、剪口播、切短视频都在同一条时间线上改，改完再导出——适合做双语视频、翻译视频、口播剪辑的人
@@ -890,7 +914,7 @@
   5. 可选 AI 配乐：AI 音乐 + 旁白，成片直接导出
 - **安装**：`git clone https://github.com/nexu-io/html-video.git && pnpm install && pnpm -r build` 后 `node packages/cli/dist/bin.js studio`（README 官方方式；需先 `npx playwright install chromium`）
 - **怎么用它搞钱**：接知识视频/产品介绍批量单：文章转视频、仓库转演示视频，改字就重渲染，边际成本为零；或卖“链接→视频”月包
-- **来源**：[nexu-io/html-video](https://github.com/nexu-io/html-video) · ⭐5023（2026-06-21 更新，Apache-2.0）
+- **来源**：[nexu-io/html-video](https://github.com/nexu-io/html-video) · ⭐5027（2026-06-21 更新，Apache-2.0）
 
 ### classical-poem-silk-video（古诗国风竖屏：逐句一景+毛笔字逐字题写）
 - **一句话**：把整首古诗做成 1080×1920 国风动态竖屏：逐句或两句一景分镜、中国画风格分化、画中物象真实运动、毛笔字逐字题写、原环境声+BGM、成片质检——适合做国风/古诗短视频账号的人
@@ -902,7 +926,7 @@
   5. 题写与质检：毛笔字逐字出现、本地 BGM 混音可选、最后整片质检后交付 MP4
 - **安装**：把 README 的一句话安装提示粘贴给 Agent（自动装 skill 并校验 SKILL.md/agents/references/scripts/字体资产）
 - **怎么用它搞钱**：做国风古诗账号：逐诗成片、系列化更新跑流量分成；或接“一首诗一条片”定制单，按诗收费
-- **来源**：[Mr-funny/hbg-classical-poem-silk-video](https://github.com/Mr-funny/hbg-classical-poem-silk-video) · ⭐394（2026-08-03 更新，MIT；需 Docker + Gemini I2V 前置）
+- **来源**：[Mr-funny/hbg-classical-poem-silk-video](https://github.com/Mr-funny/hbg-classical-poem-silk-video) · ⭐395（2026-08-03 更新，MIT；需 Docker + Gemini I2V 前置）
 
 ### andyhuo520/digital-human-koubo（数字人口播：一张照片+一句话出片）
 - **一句话**：一张照片加一句话出数字人口播成片：写稿、分段、对口型生成、包装剪辑全包，适合做口播、带货、解读号、真人不出镜的人
@@ -914,7 +938,7 @@
   5. 红线：成片标“内容由 AI 数字人演绎”；用户本人形象只用在自己的片子；不冒充真人、不学真实创作者的脸和声音
 - **安装**：`git clone https://github.com/andyhuo520/digital-human-koubo.git` 后把 skills/digital-human-koubo 拷进 ~/.claude/skills/，再按 README 接 Renoise MCP（需 Renoise 账号，credits 按量付）
 - **怎么用它搞钱**：接“数字人口播代做”单：一张客户照片加一句话卖点出 30-120 秒带货/解读片，按条收费；或自己起矩阵号，同一数字人多风格复用，边际成本只剩 credits
-- **来源**：[andyhuo520/digital-human-koubo](https://github.com/andyhuo520/digital-human-koubo) · ⭐2346
+- **来源**：[andyhuo520/digital-human-koubo](https://github.com/andyhuo520/digital-human-koubo) · ⭐2355
 
 ### eternityspring/shuohao-skills（AI 短剧制作 7 件套：小说到分镜）
 - **一句话**：小说到可拍摄物料的短剧全链路 skill 组：大纲、角色、美术、剧本、开场走位、分镜，适合做 AI 短剧、小说改编的人
@@ -925,7 +949,7 @@
   4. 零 API 依赖：脚本只用 Node 18 标准库，不装 npm 包；不走 API key，用当前会话额度；只有 character-refs 需要出图通道（自建 ComfyUI / Codex 出图 / OpenAI API / 自定义命令四选一）
 - **安装**：`git clone https://github.com/eternityspring/shuohao-skills.git && cd shuohao-skills && ./scripts/install.sh`（需 Node 18+）
 - **怎么用它搞钱**：接“小说改短剧”代制单：大纲到分镜一套交付，按集/按本收费；或自己跑短剧矩阵号，7 件套是可复用的生产管线不是一次性 prompt
-- **来源**：[eternityspring/shuohao-skills](https://github.com/eternityspring/shuohao-skills) · ⭐7691
+- **来源**：[eternityspring/shuohao-skills](https://github.com/eternityspring/shuohao-skills) · ⭐7717
 
 ### konlu/story-studio（故事工坊：历史/人物故事视频号一条龙）
 - **一句话**：历史与真实人物故事的中文视频号内容一条龙 skill：选题核实 → 3 秒钩子 → 爆款正文 → 豆包配音 → 本地毫秒级字音对齐 → 三套画风分镜生图 → pyJianYingDraft 导出带推拉运镜的剪映草稿，适合做视频号历史/人物故事带货的人
@@ -937,7 +961,7 @@
   5. 只出分镜/提示词时不授权生图，缺图交付已完成部分和缺口；不把创作产物写进技能目录
 - **安装**：`git clone https://github.com/konlu/story-studio.git ~/.codex/skills/story-studio`（或 Release.zip + install.bat/install.sh）
 - **怎么用它搞钱**：视频号历史/人物故事挂车带货（图书、滋补健康品）或接同类账号代运营：一条龙省掉选题/写稿/配音/分镜/剪辑多道人工，同一管线多账号复用
-- **来源**：[konlu/story-studio](https://github.com/konlu/story-studio) · ⭐1469（⚠️ 带货与播放数据为作者自述未核验；克隆音色须自备授权音频，勿用他人音频克隆）
+- **来源**：[konlu/story-studio](https://github.com/konlu/story-studio) · ⭐1505（⚠️ 带货与播放数据为作者自述未核验；克隆音色须自备授权音频，勿用他人音频克隆）
 
 ### maxazure/video-editing-skill（小红书/抖音/视频号三平台剪辑流水线）
 - **一句话**：为小红书/抖音/微信视频号调过参的中文剪辑大流水线：素材导入→口播重组→平台守门→渲染→三平台导出一条龙，80+ 条平台雷区 lint + 全程 approval gate——适合做口播/教程/访谈/播客短视频、要稳定过审出片的人。
@@ -949,7 +973,7 @@
   5. 发布只出上传包不直传：`publish_package.py` 只合成平台视频/封面/字幕/文案 + gate 状态，不调用平台 API，手工上传或交外部 connector
 - **安装**：`git clone https://github.com/maxazure/video-editing-skill ~/projects/video-editing-skill`（需 FFmpeg + Python，⚠️ 该仓暂无 LICENSE）
 - **怎么用它搞钱**：接口播/教程类剪辑代做单：平台 lint + 审批收据就是“一次过审”的谈单证据；或自己跑三平台矩阵号，同一管线换平台参数即复用
-- **来源**：[maxazure/video-editing-skill](https://github.com/maxazure/video-editing-skill) · ⭐223
+- **来源**：[maxazure/video-editing-skill](https://github.com/maxazure/video-editing-skill) · ⭐224
 
 ### pycodebr/heditor（风格化创意剪辑：每条片子单独设计）
 - **一句话**：把口播/课程/播客录像剪成竖屏短视频或长片的创意剪辑 CLI：30+ 命名风格（电影/游戏/预告片/纪录片…）+ 逐词字幕 + 声音设计 + 钩子换头测试，HyperFrames/GSAP 本地渲染——适合不满足于模板剪辑、要“每条都不一样”的创作者。
@@ -961,7 +985,7 @@
   5. 可选 HeyGen 数字人分身当素材源（需自有账号与授权），或 Mixkit 免费 B-roll（已核 license 并记录来源）
 - **安装**：`npx skills add pycodebr/heditor -g` 后按 README 跑 setup.sh（需 FFmpeg/Node/Python + Chrome；⚠️ LICENSE 文件存在但 SPDX 未识别）
 - **怎么用它搞钱**：接高单价创意剪辑单：风格库 + 钩子换头测试是“不像模板”的溢价点；或给课程/播客客户做长片 + 竖屏切片打包收费
-- **来源**：[pycodebr/heditor](https://github.com/pycodebr/heditor) · ⭐125
+- **来源**：[pycodebr/heditor](https://github.com/pycodebr/heditor) · ⭐126
 
 ### chang416/cutcraft（对话式剪片：字幕先看图再开剪）
 - **一句话**：用对话把 raw 素材剪成成片的中文剪辑 skill：先检查环境、先看片、先出三套字幕预览图让你选、改逐字稿可逆、成品与过程分开交付——适合怕“剪完不满意返工”、要逐句改稿的口播/短影音作者。
@@ -997,7 +1021,7 @@
   5. 检查成片、改单个情节、记录已拍、拼合集：脚本负责拼宫格、抽帧检查、两段拼接、换段、拼合集
 - **安装**：`git clone https://github.com/10291124jcjc-dotcom/ai-anime-series.git ~/.claude/skills/ai-anime-series`（需即梦会员 + Python 3.9+、ffmpeg、pillow；⚠️ LICENSE 文件存在但 SPDX 未识别）
 - **怎么用它搞钱**：做 AI 动画单元剧账号：固定角色 + 一句话一集是可复制的连载模式，涨粉后接商单 / 带货；或给客户做系列动画外包，角色设定与故事板方法论就是交付物。
-- **来源**：[10291124jcjc-dotcom/ai-anime-series](https://github.com/10291124jcjc-dotcom/ai-anime-series) · ⭐606（X 原帖 @DDJCXX 2026-10-29 12:51 北京；“不到两个月百万粉”为帖内引用的抖音案例说法，未独立核验；仓内实证为汤圆和油条第 1 集 30 秒成片）
+- **来源**：[10291124jcjc-dotcom/ai-anime-series](https://github.com/10291124jcjc-dotcom/ai-anime-series) · ⭐610（X 原帖 @DDJCXX 2026-10-29 12:51 北京；“不到两个月百万粉”为帖内引用的抖音案例说法，未独立核验；仓内实证为汤圆和油条第 1 集 30 秒成片）
 
 ### topo-ai/ai-video-skills（AI 资讯快报 + 音效 + 简笔画：HyperFrames 垂类工作流 5 件套）
 - **一句话**：基于 HyperFrames 的垂类视频工作流合集：AI 资讯快报、产品介绍、音效方案、简笔画动画、Anime.js 适配——适合想把“想法→脚本→画面→音频→成片”沉淀成固定流程的创作者与小团队
@@ -1021,7 +1045,7 @@
   5. 交付可选续审 ≤3 轮；数字人生成不在本 skill 内，人物素材需自备
 - **安装**：`git clone https://github.com/Vincentwei1021/video-talkcraft.git ~/.claude/skills/video-talkcraft`（SKILL.md 在仓根）
 - **怎么用它搞钱**：接口播 / 解说 / 科普视频外包：稿 + 配音进、成片出，配方卡与验收闸是“一次过”的谈单证据；或做自己的口播号，同一管线换稿即出新片
-- **来源**：[Vincentwei1021/video-talkcraft](https://github.com/Vincentwei1021/video-talkcraft) · ⭐2827（2026-10-12 推送；⚠️ PolyForm Noncommercial 1.0.0：非商用免费、商用需作者授权；X 原帖 @ganfanren_ai 2026-10-30 21:07 北京合集帖）
+- **来源**：[Vincentwei1021/video-talkcraft](https://github.com/Vincentwei1021/video-talkcraft) · ⭐2838（2026-10-12 推送；⚠️ PolyForm Noncommercial 1.0.0：非商用免费、商用需作者授权；X 原帖 @ganfanren_ai 2026-10-30 21:07 北京合集帖）
 
 ### YeJe-cpu/SeeCut（网感口播精剪：粗剪→动效样片→剪映分层草稿）
 - **一句话**：把口播粗剪 + B-roll / 截图 / 录屏，自动剪成“网感口播精剪风格”动效样片：真实证据 + chip / 卡 / 大字 + 手作质感 + 弹簧动效，人像按“对你说露、给你看藏”调度——适合已有口播粗剪、想快速出网感成片的人
@@ -1032,7 +1056,7 @@
   4. 长任务每 15 分钟写一行 runlog；不做纯字幕 / 纯配音 / 纯生图 / BGM
 - **安装**：`git clone https://github.com/YeJe-cpu/SeeCut.git && cp -r SeeCut/skill/seecut ~/.claude/skills/`（另装 HyperFrames CLI、Node 22+、ffmpeg、Python 3、faster-whisper）
 - **怎么用它搞钱**：接口播精剪单：粗剪进、网感成片 + 可回剪的分层草稿出，剪映草稿是客户复改的交付物；或给自己的口播号批量做动效样片
-- **来源**：[YeJe-cpu/SeeCut](https://github.com/YeJe-cpu/SeeCut) · ⭐600（2026-10-30 推送；⚠️ PolyForm Noncommercial 1.0.0：非商用免费、商用需作者授权；X 原帖 @ganfanren_ai 2026-10-30 21:07 北京合集帖）
+- **来源**：[YeJe-cpu/SeeCut](https://github.com/YeJe-cpu/SeeCut) · ⭐604（2026-10-30 推送；⚠️ PolyForm Noncommercial 1.0.0：非商用免费、商用需作者授权；X 原帖 @ganfanren_ai 2026-10-30 21:07 北京合集帖）
 
 ### mileson/chaojifeng-video-design（超级峰视频设计方法论：音乐 + 仓库出片）
 - **一句话**：把“怎么做视频”写成 AI agent 能照着执行的导演手册：先定观众要理解或感受到什么，再组织镜头、素材、文字与声音，从导演意图到可编辑计划、制作、审片、成片——适合给一段音乐、一个主题或一堆素材就要出片的人
@@ -1057,7 +1081,7 @@
   5. `music` 只在已登记音轨不适用时调 ElevenLabs 生成可循环 BGM（默认短、纯音乐、不抢人声）；`douyin-cover` 在标题与发布方向锁定后出封面
 - **安装**：`git clone https://github.com/bozhouDev/video-skills-toolkit.git && cp -R skills/* ~/.agents/skills/`（须整目录复制，脚本/references/测试夹具是包的一部分；另需 MiniMax/火山 ASR/ElevenLabs 等 key，二创依赖个人设定库）
 - **怎么用它搞钱**：接"对标拆解+二创成片"代做单：给客户账号做爆款证据包→迁移脚本→口播成片全套；或自己起矩阵号，同一套流程多账号复用
-- **来源**：[bozhouDev/video-skills-toolkit](https://github.com/bozhouDev/video-skills-toolkit) · ⭐174 MIT
+- **来源**：[bozhouDev/video-skills-toolkit](https://github.com/bozhouDev/video-skills-toolkit) · ⭐173 MIT
 
 ### unclejobs-ai/motion-video-skill（动态图形宣传片：参考片量化 + 七阶段门禁验收）
 
@@ -1070,7 +1094,7 @@
   5. 演示 5 秒排版片约 30 秒渲染：Remotion 引擎 probe 通过再正式渲染
 - **安装**：`npx skills add unclejobs-ai/motion-video-skill --skill motion-video-production`（需 Node 24+、ffmpeg、Python 3；Remotion 与 HyperFrames 双引擎）
 - **怎么用它搞钱**：接"产品宣传片/动态海报"定制单：参考片量化+门禁验收让报价有验收标准；同一套门禁多客户复用，返工率低
-- **来源**：[unclejobs-ai/motion-video-skill](https://github.com/unclejobs-ai/motion-video-skill) · ⭐186 MIT
+- **来源**：[unclejobs-ai/motion-video-skill](https://github.com/unclejobs-ai/motion-video-skill) · ⭐187 MIT
 
 ### nopefallacy/vertical-video-editing-skills（竖屏短视频编辑标准：钩子语法 + 渲染验证门禁）
 - **一句话**：把脚本 + 口播/旁白素材剪成创作者级竖屏短片的编辑标准：钩子语法、A-roll/B-roll 主线、0.2 秒级非节拍剪辑、编辑设计系统 + 渲染前必过的验证门禁——适合已有脚本和素材、要“剪出来不像模板”的人。
@@ -1082,7 +1106,7 @@
   5. 出片前必过验证门：预览截图 + ffprobe + 抽帧点检 + 渲染门禁脚本，任一不过不交付
 - **安装**：`npx vertical-video-editing-skill`（需 Node 16+、HyperFrames、ffmpeg/ffprobe）
 - **怎么用它搞钱**：接口播/知识类竖屏剪辑单：钩子语法 + 验证门禁就是“成片质量可验收”的谈单证据；同一风格包多客户复用，返工率低
-- **来源**：[nopefallacy/vertical-video-editing-skills](https://github.com/nopefallacy/vertical-video-editing-skills) · ⭐82 MIT
+- **来源**：[nopefallacy/vertical-video-editing-skills](https://github.com/nopefallacy/vertical-video-editing-skills) · ⭐83 MIT
 
 ### Emily2040/seedance-2.0（Seedance 2.0 提示词操作系统：28 个子 skill + 门禁）
 - **一句话**：Seedance 2.0 的全套提示词操作系统：根 skill 路由 + 28 个子 skill（镜头/运镜/光线/角色锁定/续接/排障/版权/反 AI 味），覆盖 Dreamina/即梦/CapCut/豆包/fal 等全平台，适合要系统化做 Seedance 短片的人
@@ -1094,7 +1118,7 @@
   5. 提示词不等于付费生成：每次生成前先确认供应商、素材与花费上限；不确定的平台参数先查 api-status/source-registry，不猜数字
 - **安装**：`git clone https://github.com/Emily2040/seedance-2.0.git && cd seedance-2.0 && python scripts/install_codex_skill.py --client codex --scope user`（README 官方安装方式）
 - **怎么用它搞钱**：接 Seedance 短片代制单：28 个子 skill 就是报价单上的分项能力（导演解读/分镜/续接/排障），同一套流程多客户复用；或自己跑 Seedance 矩阵号，Fast Lane 批量出单镜头
-- **来源**：[Emily2040/seedance-2.0](https://github.com/Emily2040/seedance-2.0) · ⭐8618 MIT
+- **来源**：[Emily2040/seedance-2.0](https://github.com/Emily2040/seedance-2.0) · ⭐8629 MIT
 
 ### zenstory-ai/drama-skills（短剧+漫剧 12 技能全流程：点子到成片）
 - **一句话**：漫剧工作室上千个项目蒸馏出的 12 技能短剧/漫剧全流程：原著分析→分集剧本→视觉设定→分镜→图片/视频提示词→确认后生产→剪辑成片→审查，适合要"从小说到成片"一条龙的人
@@ -1106,7 +1130,7 @@
   5. 成片也在套件里：剪辑 skill 逐段写入点出点依据，字幕逐字取自剧本，统一响度后渲染
 - **安装**：`npx skills add zenstory-ai/drama-skills -y -g`（需 Python 3.9+、ffmpeg）
 - **怎么用它搞钱**：接小说改编短剧/漫剧代制单：12 技能就是 12 个交付节点，按阶段收费；样片实证 68 秒竖屏成本约 40 元，成本透明好报价；或自己跑短剧矩阵号
-- **来源**：[zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills) · ⭐5731 MIT
+- **来源**：[zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills) · ⭐5795 MIT
 
 ### liangdabiao/Seedance2-Storyboard-Generator（Seedance 分镜生成器：文-资-视-剪）
 - **一句话**：小说/故事→多集 Seedance 2.0 短剧：剧本创作套路（冲突前置+情绪拉扯+阶段打脸+结尾留钩）→资产提示词→逐镜分镜脚本，适合已有故事、缺"剧本怎么写才像短剧"的人
@@ -1130,7 +1154,7 @@
   5. 出海直接换格式：国内格式（△镜头+♪配乐）切海外格式（INT./EXT.+WIDE SHOT），同一剧本双版交付
 - **安装**：`git clone https://github.com/0xsline/short-drama.git ~/.claude/skills/short-drama`（README 官方安装方式）
 - **怎么用它搞钱**：接付费短剧剧本代写单：题材模板+付费卡点就是可承诺的交付结构，按集收费；或自己写剧本投抖音/红果分账，合规审查降低下架风险
-- **来源**：[0xsline/short-drama](https://github.com/0xsline/short-drama) · ⭐1749 MIT
+- **来源**：[0xsline/short-drama](https://github.com/0xsline/short-drama) · ⭐1755 MIT
 
 ### zenstory-ai/video-recap-skills（视频解说成片：看片→写稿→配音→剪辑→剪映草稿）
 - **一句话**：把一段或几段视频做成中文解说成片：看画面写解说词、配音合成、剪辑混音加字幕，成片一键导成剪映草稿接着改，适合做影视解说/盘点号的人
@@ -1142,7 +1166,7 @@
   5. 创作产物全留档：故事计划/声音分工/旁白/时间线/QC 报告/看片修改记录可查
 - **安装**：`git clone https://github.com/zenstory-ai/video-recap-skills.git`（需 ffmpeg + 小米 MiMo key）
 - **怎么用它搞钱**：接影视解说/盘点视频代做单：原片→解说成片一条龙，按条收费；或自己起解说号，同一套流程批量做合集吃流量
-- **来源**：[zenstory-ai/video-recap-skills](https://github.com/zenstory-ai/video-recap-skills) · ⭐692 MIT
+- **来源**：[zenstory-ai/video-recap-skills](https://github.com/zenstory-ai/video-recap-skills) · ⭐695 MIT
 
 ### phileiny/h3-storyboard-skill（MiniMax H3 分镜与表演：实测规则）
 - **一句话**：把剧本拆成 H3 拍得出来的分镜表：每颗镜头最多 2–3 个表情节拍、构图先于内容、尺寸讲裁切关系、验收看 PSNR 数字——适合用 MiniMax H3 拍短剧/漫剧、总被"面瘫脸"卡住的人。
@@ -1166,7 +1190,7 @@
   5. 风格有现成锚点：契诃夫 dramaturgy、小津 screenplay style、日/韩/法编剧、中式戏曲（板腔/曲牌）各有专属 skill，写对应风格直接调、不用从零描述
 - **安装**：`git clone https://github.com/jtydhr88/screenwriting-skills.git && cp -r screenwriting-skills/plugins/screenwriting/skills/* ~/.claude/skills/`（插件市场安装见核心用法第 1 步）
 - **怎么用它搞钱**：接短剧/剧集剧本单：26 个 skill 就是"人物/对白/场景/季播引擎"的交付清单，按阶段报价；或自己写短剧剧本投红果/抖音，盲测三轮全赢对照组是谈单证据（UnderleveledBuilder 短剧 skill 盲测第一轮 2026-10-18，Opus 与 GPT 双评审三次全赢）。
-- **来源**：[jtydhr88/screenwriting-skills](https://github.com/jtydhr88/screenwriting-skills) · ⭐2338 MIT（2026-10-03 推送；26 个 SKILL.md，169–326 行/个）
+- **来源**：[jtydhr88/screenwriting-skills](https://github.com/jtydhr88/screenwriting-skills) · ⭐2347 MIT（2026-10-03 推送；26 个 SKILL.md，169–326 行/个）
 
 ### digitalsamba/claude-code-video-toolkit（一句话成片：开源模型几分钱出片）
 - **一句话**：给一句话 brief 就出成片：脚本、AI 配音、配乐、画面、剪辑、质检全包，走开源模型、按云成本几分钱——适合接产品宣传片/讲解视频单、不想为每个镜头付 API 钱的人。
@@ -1178,7 +1202,7 @@
   5. 先零成本试渲染：examples/hello-world 里 npm install && npm run render，不用任何 key 直接出 MP4，确认链路通了再配云
 - **安装**：`npx skills add digitalsamba/claude-code-video-toolkit`（需 Node 22+、uv；进 Claude Code 后跑 `/setup` 配云 GPU/存储/配音，约 5 分钟）
 - **怎么用它搞钱**：接"一句话出成片"单：产品宣传片/讲解短片/发布视频按条报价，成本是云 GPU 的几分钱、不是按秒计的 API 账；或自己批量做产品演示号，模板复用摊薄成本。
-- **来源**：[digitalsamba/claude-code-video-toolkit](https://github.com/digitalsamba/claude-code-video-toolkit) · ⭐3028 MIT（2026-11-09 推送；SKILL.md 32.8KB 已核验，Agent Skills Hub 16 仓端到端实测 4/4 通过）
+- **来源**：[digitalsamba/claude-code-video-toolkit](https://github.com/digitalsamba/claude-code-video-toolkit) · ⭐3034 MIT（2026-11-09 推送；SKILL.md 32.8KB 已核验，Agent Skills Hub 16 仓端到端实测 4/4 通过）
 
 ### vincentsch/explainroo（零成本讲解视频：本地配音+画布渲染）
 - **一句话**：写两份文件就出带旁白的讲解视频：本地 Kokoro 配音、Whisper 逐词对时、Chrome 画布渲染，不用任何 API key——适合做知识讲解/产品演示/教程短视频、想零成本起号的人。
@@ -1190,7 +1214,7 @@
   5. 发出去也包了：publish 能推 YouTube（自己的 Google 账号登录）、Buffer（免费档）、Blotato（需 key，走付费计划）；先用 `publish --dry-run` 验一遍再真发
 - **安装**：`npx --yes explainroo`（免安装；需 Chrome + ffmpeg；中文配音另需 Python 3 + misaki）
 - **怎么用它搞钱**：接知识讲解/产品演示视频单：零 API 成本就是利润，同一套 script.md + scenes.js 换主题批量出；或自己做讲解号，YouTube/短视频平台跑广告与商单。注意与库内 anything2explainer 的区别：那个是 Remotion 黑底 MG 路线，这个是画布渲染+本地配音、零 key 成本，Agent Skills Hub 实测出片最快（2.0 分钟）。
-- **来源**：[vincentsch/explainroo](https://github.com/vincentsch/explainroo) · ⭐1649 MIT（2026-11-09 推送；SKILL.md 12.2KB 已核验，0.5 版支持 npx 直跑）
+- **来源**：[vincentsch/explainroo](https://github.com/vincentsch/explainroo) · ⭐1658 MIT（2026-11-09 推送；SKILL.md 12.2KB 已核验，0.5 版支持 npx 直跑）
 
 ### RoverEva/eva-video-style（口播 22 套模板：代码渲染定稿）
 - **一句话**：把口播原片+双语字幕丢进去，22 套现成动态设计模板任选，代码逐帧渲染、结果确定可改——适合做双语口播/知识分享号、想要"一眼认得出是你"的固定视觉风格的人。
@@ -1202,7 +1226,7 @@
   5. 先验 layout 再全渲：`node scripts/render.mjs template/section/index.html --stills check --times 1,4,8` 看 1/4/8 秒静帧，没问题再整段渲染
 - **安装**：`npx skills add RoverEva/eva-video-style`（另需 `npm install && npx playwright install chromium` + `pip install numpy opencv-python onnxruntime`）
 - **怎么用它搞钱**：接双语口播包装单：22 套模板就是 22 种"风格菜单"，客户点单、你按模板出片；或自己做口播号，固定模板=固定人设，更新成本只剩录口播。注意：模板全是 16:9 横屏，竖屏需重新排版；T07 卡通版需作者本人的卡通素材。
-- **来源**：[RoverEva/eva-video-style](https://github.com/RoverEva/eva-video-style) · ⭐128 MIT（2026-11-10 推送；SKILL.md 已核验，22 套模板各有成片 demo）
+- **来源**：[RoverEva/eva-video-style](https://github.com/RoverEva/eva-video-style) · ⭐129 MIT（2026-11-10 推送；SKILL.md 已核验，22 套模板各有成片 demo）
 
 ### artemnovitckii/claude-animation-skills（无素材动画 Reels：6 套代码动画）
 - **一句话**：不用任何素材，6 个 skill 直接代码画出 Reels 动画：3D 卡通讲解、火柴人、极简线条、3D 地图路线……30–45 秒竖屏成片——适合做知识类 Reels/Shorts、没空拍素材又想有画面的人。
@@ -1214,7 +1238,7 @@
   5. 音乐音效全合成：audio.py 现场合成配乐和卡通音效，不用找版权音乐
 - **安装**：`git clone https://github.com/artemnovitckii/claude-animation-skills.git ~/claude-animation-skills && cd ~/claude-animation-skills && ./install.sh`（需 macOS/Linux + ffmpeg + Node 18+ + Python 3.9+；或 Claude Code 插件市场 `/plugin install animation-skills@claude-animation-skills`）
 - **怎么用它搞钱**：接知识类竖屏动画单：无素材=零拍摄成本，6 套风格就是 6 条产品线；或自己做"冷知识"Reels 号，火柴人那套与库内 stickman-video-director 同赛道但这是 6 风格打包、各有现成引擎。注意：同作者还有 claude-editing-skills（口播剪成 Reels，64★），与本轮新收 eva-video-style 角度重叠，本轮暂不收、记观察。
-- **来源**：[artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) · ⭐2656 MIT（2026-10-30 推送；SKILL.md 已核验，LICENSE 文件为 MIT 文本）
+- **来源**：[artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) · ⭐2768 MIT（2026-10-30 推送；SKILL.md 已核验，LICENSE 文件为 MIT 文本）
 
 ### alchaincyf/huashu-motion（商业级产品宣传片：说一句出片，指着画面改）
 - **一句话**：给产品一句话，Agent 先给三个方向挑、自己写谱配乐、代码做片，成片后指着画面点一下就能只改那一处——适合做产品发布片、品牌宣传片、解说视频的人
@@ -1226,7 +1250,7 @@
   5. 三关自测：是不是这个产品（遮 logo 还认得出吗）、能量有没有形状（3 秒内钩子、有爆发有停顿有峰值）、有没有哪段是"带字幕的幻灯片"
 - **安装**：`npx skills add alchaincyf/huashu-motion`（需 Chrome + ffmpeg；配音可选 ElevenLabs）
 - **怎么用它搞钱**：接产品发布片/品牌宣传片单：一句话出片 + 指着画面改，客户改稿成本极低；或自己做产品测评号，同一套流程批量出片。
-- **来源**：[alchaincyf/huashu-motion](https://github.com/alchaincyf/huashu-motion) · ⭐3658 MIT（2026-11-11 推送；SKILL.md 27.2KB 已核验）
+- **来源**：[alchaincyf/huashu-motion](https://github.com/alchaincyf/huashu-motion) · ⭐3689 MIT（2026-11-11 推送；SKILL.md 27.2KB 已核验）
 
 ### HeyChengC/vibe-knowledge-film（抖音 Vibe 知识大赏：无旁白知识短片）
 - **一句话**：复刻抖音爆款"Vibe 知识大赏"：无旁白知识短片，观众读底部一行字幕、看屏上把这句话演出来，全片代码逐帧画——适合做科普/知识类短视频的人
@@ -1238,7 +1262,7 @@
   5. 交付 storyboard.md + film.js + renders/final.mp4；只做 16:9 横屏、无人声，口播讲解片不用这个
 - **安装**：把目录拷到 `~/.claude/skills/vibe-knowledge-film`，`pip install -r requirements.txt && python -m playwright install`（需本机 Chrome + ffmpeg）
 - **怎么用它搞钱**：接知识科普短片单：无拍摄无配音成本，一套流程多题材复用；或自己做知识号，Vibe 大赏画风在抖音已有验证过的流量。
-- **来源**：[HeyChengC/vibe-knowledge-film](https://github.com/HeyChengC/vibe-knowledge-film) · ⭐1971（2026-11-11 推送；SKILL.md 16.1KB 已核验，LICENSE 文件为 MIT 文本）
+- **来源**：[HeyChengC/vibe-knowledge-film](https://github.com/HeyChengC/vibe-knowledge-film) · ⭐1981（2026-11-11 推送；SKILL.md 16.1KB 已核验，LICENSE 文件为 MIT 文本）
 
 ### cth9191/animate（代码做动画短片：7 套风格 + 故事语法）
 - **一句话**：用代码做程序化动画短片：7 套内置风格（剪纸/交叉排线/riso/素描本/数学/像素/等距）或按你的参考图定制画风，故事、配乐、卡点全包——适合做讲解、历史、小故事动画的人
@@ -1250,7 +1274,7 @@
   5. 交付带实测验收：切点落在节拍网格上、故事弧线响度、主角锚定、最响时刻在静默之后，逐项量过才交片
 - **安装**：Claude Code 插件市场 `/plugin marketplace add cth9191/animate`，`/plugin install animate@animate`（需 Node 18+、Playwright + Chromium、ffmpeg）
 - **怎么用它搞钱**：接讲解/历史/品牌故事动画单：纯代码出片零拍摄成本，7 套风格就是 7 条产品线；或自己做知识动画号，风格帧先确认再开工、返工少。
-- **来源**：[cth9191/animate](https://github.com/cth9191/animate) · ⭐2959 MIT（2026-11-11 推送；SKILL.md 18.2KB 已核验）
+- **来源**：[cth9191/animate](https://github.com/cth9191/animate) · ⭐2973 MIT（2026-11-11 推送；SKILL.md 18.2KB 已核验）
 
 ### oil-oil/oil-cover（视频封面：真实选帧 + 三画幅一次出）
 - **一句话**：从真实视频里选帧做封面：本地筛高清候选帧、多模态模型按语义选帧，一次并行出小红书 3:4、B 站 4:3、个人空间 16:9 三画幅——适合发小红书/B 站、封面决定点击率的人
@@ -1262,7 +1286,7 @@
   5. 创作者头像可选合成右下角；已验收的版本直接复用，缺哪版只补哪版
 - **安装**：`npx skills add oil-oil/oil-cover`（脚本模式需 Python 3.9+、ffmpeg 与 ZenMux key；自主模式零外部依赖）
 - **怎么用它搞钱**：接账号封面代做/封面优化单：三平台三画幅一次交付；或自己做号，封面点击率是小红书/B 站最便宜的流量杠杆。
-- **来源**：[oil-oil/oil-cover](https://github.com/oil-oil/oil-cover) · ⭐345（2026-11-09 推送；SKILL.md 17.3KB 已核验，LICENSE 文件为 MIT 文本）
+- **来源**：[oil-oil/oil-cover](https://github.com/oil-oil/oil-cover) · ⭐347（2026-11-09 推送；SKILL.md 17.3KB 已核验，LICENSE 文件为 MIT 文本）
 
 ### Yari-tuber/mv-director（音乐 MV：听懂歌词、卡准节拍）
 - **一句话**：给一首歌和歌词，AI 先分轨听懂音乐、逐句写分镜，再用代码画一支卡准节拍的音乐 MV——适合做 MV、音乐宣发、翻唱视频的人
@@ -1286,7 +1310,7 @@
   5. 条件：Node 22+、Python 3、ffmpeg、Chrome 即可，零付费服务；旁白可选自己的 Gemini key（免费额度）或 ElevenLabs
 - **安装**：`git clone https://github.com/sarpstar/cinecode.git ~/.claude/skills/cinecode`（Cursor 改 `~/.cursor/skills/cinecode`）
 - **怎么用它搞钱**：接"一句话出片"定制单（短片/广告/产品片/MV/讲解视频）：零拍摄零模型费，改文案改数字就重渲；或自己开无脸频道，Quick 模式当天出片。
-- **来源**：[sarpstar/cinecode](https://github.com/sarpstar/cinecode) · ⭐3477 MIT（2026-11-03 创建；SKILL.md 32.8KB 已核验；中文 README 自带）
+- **来源**：[sarpstar/cinecode](https://github.com/sarpstar/cinecode) · ⭐3486 MIT（2026-11-03 创建；SKILL.md 32.8KB 已核验；中文 README 自带）
 
 ### motionmaxxing（动效导演：把 AI 味视频做成设计师手笔）
 - **一句话**：按 53 个专业作品逐帧量出的节拍规律做动效宣传片（发布片/产品推广/功能揭示/品牌片头）：先定"只有这个品牌能拍的点子"，再用实测曲线做动画，最后拿脚本门验收——适合觉得 AI 视频"一眼假"、要拿去给客户看的人
@@ -1298,7 +1322,7 @@
   5. 给官网 URL 就自动抓品牌（配色/字体/官方 Logo/文案/截图）；有 ElevenLabs key 就写稿配音、打分、音画合剪
 - **安装**：`git clone https://github.com/Tejashmakwana/motionmaxxing ~/.claude/skills/motionmaxxing && bash ~/.claude/skills/motionmaxxing/install.sh`（需 Node/Python 3/ffmpeg；HyperFrames 或纯 HTML 出片）
 - **怎么用它搞钱**：接品牌发布片/产品宣传片单：代码出片、改稿便宜，"像资深动效设计师做的"就是溢价理由；或给自己的产品做 launch 视频，hero 时刻直接当封面。
-- **来源**：[Tejashmakwana/motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) · ⭐2210 Apache-2.0（2026-10-06 推送；SKILL.md 20.6KB 已核验）
+- **来源**：[Tejashmakwana/motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) · ⭐2241 Apache-2.0（2026-10-06 推送；SKILL.md 20.6KB 已核验）
 
 ### watch（claude-video：让 Claude 看懂任何视频）
 - **一句话**：一句 `/watch` 让 Claude 看完一条视频再回答：yt-dlp 下载、ffmpeg 按场景抽帧、字幕抓 transcript，或直接让 Gemini 整条看完——适合拆爆款、做拉片、把长视频变成拆解报告的人
@@ -1310,7 +1334,7 @@
   5. 只凭证据回答：纯 transcript 定不了视觉事实；先看帧再下结论
 - **安装**：`npx skills add bradautomates/claude-video -g --skill watch`（或 `claude plugin marketplace add bradautomates/claude-video && claude plugin install watch@claude-video`）
 - **怎么用它搞钱**：拉片/拆爆款的"看片"环节自动化：批量看对标视频出拆解（钩子/结构/转场/话术），按条收费；或接"长视频变拆解报告"单。
-- **来源**：[bradautomates/claude-video](https://github.com/bradautomates/claude-video) · ⭐23556 MIT（2026-09-25 推送；skills/watch/SKILL.md 17.2KB 已核验）
+- **来源**：[bradautomates/claude-video](https://github.com/bradautomates/claude-video) · ⭐23655 MIT（2026-09-25 推送；skills/watch/SKILL.md 17.2KB 已核验）
 
 ### herk-edit-kit（口播剪辑全套：让 Agent 按你的风格剪完一条 Reel）
 
@@ -1323,7 +1347,7 @@
   5. 剪辑动作走专用 skills：cut-silences 去静音、cut-mistakes 去口误、short-form-edit 出 1080x1920 成片（可另出 16:9 版，各自独立验开口与 CTA），406 张动效卡片直接套
 - **安装**：`git clone https://github.com/nateherkai/herk-edit-kit.git && cd herk-edit-kit && npm ci && npm run setup`（需 Node 22+/Git/FFmpeg/Chrome；转写可选 ElevenLabs key，本地 Whisper 也行）
 - **怎么用它搞钱**：接"口播剪辑代行"单：客户给 raw 录像，你按这套流程出成片 + 字幕 + B-roll，一条龙按条收费；或自己日更口播号，剪辑时间从小时级压到分钟级
-- **来源**：[nateherkai/herk-edit-kit](https://github.com/nateherkai/herk-edit-kit) · ⭐3567 MIT（2026-11-13 推送；15 个 skills，SKILL.md 1.6–21.7KB 已核验）
+- **来源**：[nateherkai/herk-edit-kit](https://github.com/nateherkai/herk-edit-kit) · ⭐3594 MIT（2026-11-13 推送；15 个 skills，SKILL.md 1.6–21.7KB 已核验）
 
 ### elevenlabs-skills（官方配音/音效/音乐/翻译全家桶）
 
@@ -1336,7 +1360,7 @@
   5. 别用错包：JS 只用 @elevenlabs/*，`npm install elevenlabs` 是旧 v1 别装
 - **安装**：`npx skills add elevenlabs/skills`（需 ELEVENLABS_API_KEY，按量计费）
 - **怎么用它搞钱**：接"AI 配音/多语言翻译"单：一条口播翻 3 个语言版本，或给客户成片批量加配音 + 音效 + 音乐，按条/按语言收费；无脸频道用它做全套声音
-- **来源**：[elevenlabs/skills](https://github.com/elevenlabs/skills) · ⭐623 MIT（2026-11-12 推送；12 个 skills，SKILL.md 4.5–14.2KB 已核验）
+- **来源**：[elevenlabs/skills](https://github.com/elevenlabs/skills) · ⭐626 MIT（2026-11-12 推送；12 个 skills，SKILL.md 4.5–14.2KB 已核验）
 
 ### claude-motion-skill（案例辅助代码动画：照着开源实现改编新短片）
 
@@ -1362,7 +1386,7 @@
   5. 渲染成片：无头 Chrome 逐帧渲染 + 动态模糊 + 配乐，输出 MP4（16:9 或 9:16）
 - **安装**：`npx skills add Barty-Bart/motion-graphics`（README 官方安装方式；Claude Code 及其他读 skills 的 agent 可用，或把 skills/ 下对应文件夹拷进 .claude/skills/）
 - **怎么用它搞钱**：接 SaaS/产品官网演示片单：客户给一句 brief + 官网链接，你交付 60 秒演示片，按片收费；或给自家产品批量做功能讲解片，同一套流程换产品复用
-- **来源**：[Barty-Bart/motion-graphics](https://github.com/Barty-Bart/motion-graphics) · ⭐1810 MIT（LICENSE 文件为 MIT 文本；6 个 SKILL.md 已核验，explainer-default 21.7KB；2026-10-13 推送）
+- **来源**：[Barty-Bart/motion-graphics](https://github.com/Barty-Bart/motion-graphics) · ⭐1825 MIT（LICENSE 文件为 MIT 文本；6 个 SKILL.md 已核验，explainer-default 21.7KB；2026-10-13 推送）
 
 ### motion-graphics-skills（Mort1d：Showreel 级宣传片，每条片子原创配乐）
 
@@ -1375,7 +1399,7 @@
   5. 审片到 8 分以上再渲染：多轮 critique + verify 验收，出母版 MP4 + 轻量网络版 + 封面图，9:16 与 15 秒剪辑版按需另出
 - **安装**：`npx skills add Mort1d/motion-graphics-skills`（README 官方安装方式；或作 Claude Code 插件装；零 npm 依赖、零 API key，需 Node 22.4+、ffmpeg、Chrome）
 - **怎么用它搞钱**：接品牌宣传片/发布片单：一个链接就能开工、成片自带原创配乐，按片收费；或做系列短片号，同一套流程换 brief 批量出
-- **来源**：[Mort1d/motion-graphics-skills](https://github.com/Mort1d/motion-graphics-skills) · ⭐91 MIT（LICENSE 文件为 MIT 文本，GitHub 未识别 SPDX；SKILL.md 35.3KB 已核验；2026-09-30 推送）
+- **来源**：[Mort1d/motion-graphics-skills](https://github.com/Mort1d/motion-graphics-skills) · ⭐92 MIT（LICENSE 文件为 MIT 文本，GitHub 未识别 SPDX；SKILL.md 35.3KB 已核验；2026-09-30 推送）
 
 ### motion-video-director（mattypark：导演全流程，口播剪辑+代码动效+音效设计）
 
@@ -1388,7 +1412,7 @@
   5. 素材自己找：Playwright MCP 自己上 Pinterest/Behance/品牌站抓参考图，字体/音乐/音效走 Firecrawl、Pexels/Pixabay、Freesound、LottieFiles，密钥只放 .env 不贴聊天记录
 - **安装**：`npx skills add mattypark/Motion-graphics-skill`（⚠️ 仓库 README 内安装命令仍写旧 owner 名 Miftahul-Islam-Efaz，该路径已 404，以上按现 owner 修正；或作 Claude Code 插件装）
 - **怎么用它搞钱**：接"口播代做"单：客户给 raw 口播 + 参考，你交付剪好字幕配好音的成片，按条收费；或做讲解/产品片号，一条流程从配音稿走到成片
-- **来源**：[mattypark/Motion-graphics-skill](https://github.com/mattypark/Motion-graphics-skill) · ⭐278（⚠️ 暂无 LICENSE；SKILL.md 53.6KB 已核验，skills/motion-video-director/SKILL.md；2026-10-08 推送）
+- **来源**：[mattypark/Motion-graphics-skill](https://github.com/mattypark/Motion-graphics-skill) · ⭐295（⚠️ 暂无 LICENSE；SKILL.md 53.6KB 已核验，skills/motion-video-director/SKILL.md；2026-10-08 推送）
 
 ### moluyao/ai-talking-head-edit（口播剪辑全套 SOP：脚本表→剪气口→反馈循环→剪映交付）
 
@@ -1414,7 +1438,7 @@
   5. 交付：嵌 `<blueprint-scene>` 或 `build.mjs` 出单页；去 README/X/Notion 等跑不了 JS 的地方用 `export.mjs --format gif|mp4|png`（MP4 需 ffmpeg 或 Chromium 编码）
 - **安装**：`npx skills add intincrab/blueprint`（导出 GIF/MP4 另需 `npm i && npx playwright install chromium`，MP4 建议再装 ffmpeg）
 - **怎么用它搞钱**：接"原理解释动画"单：科技博主、课程、SaaS 产品机制演示都缺这种"一眼看懂"的东西，一张专利图纸风动图可作课程配套、公众号技术讲解、产品发布演示；或自己做 How X Works 科普账号（同品类 Anatomy 已 28K★，需求已被验证）
-- **来源**：[intincrab/blueprint](https://github.com/intincrab/blueprint) · ⭐155（2026-11-17 新库；SKILL.md 10.4KB + craft.md 14.4KB + 21 个示例 + lint/导出脚本已核验；MIT；2026-11-19 推送；三日 22→50★）
+- **来源**：[intincrab/blueprint](https://github.com/intincrab/blueprint) · ⭐154（2026-11-17 新库；SKILL.md 10.4KB + craft.md 14.4KB + 21 个示例 + lint/导出脚本已核验；MIT；2026-11-19 推送；三日 22→50★）
 
 ### lixiaoxiao9888-create/manju-laoli-skill（漫剧老李：短剧/漫剧工业化全流程）
 - **一句话**：抖音/红果爆款短剧与漫剧的工业化编剧＋视听导演系统：1 总控 + 10 子技能走通剧本开发 → 分镜 → 资产提示词 → 打戏 → 投喂稿 → 出稿质检全链路，产出可直接投喂 Seedance 2.5/2.0 的七段式提示词组；适合做 AI 短剧/漫剧、想工业化量产的人。
@@ -1426,7 +1450,7 @@
   5. 交付只出提示词不出图：图由用户在外部平台自己跑，图不回传也不阻塞流程
 - **安装**：`git clone https://github.com/lixiaoxiao9888-create/manju-laoli-skill.git`（README 官方为 OpenClaw 安装：`openclaw skills install ./short-drama-director`；Claude Code 按通用方式把 short-drama-director 文件夹放进 skills 目录）
 - **怎么用它搞钱**：接 AI 短剧代做单：按集收费，一套流程从剧本到投喂稿全包；或自己量产短剧发红果/抖音跑流量分成——X 原帖称作者同事今年用它做了 20 多部 AI 短剧，其中一部红果播放量破 5,000 万（作者说法）。
-- **来源**：[lixiaoxiao9888-create/manju-laoli-skill](https://github.com/lixiaoxiao9888-create/manju-laoli-skill) · ⭐3849（SKILL.md 137KB + 10 个子技能 + 48 份规则库 + 机检脚本已核验；MIT；2026-11-19 推送；X @Chenfacai0 2026-11-26 推荐）
+- **来源**：[lixiaoxiao9888-create/manju-laoli-skill](https://github.com/lixiaoxiao9888-create/manju-laoli-skill) · ⭐3867（SKILL.md 137KB + 10 个子技能 + 48 份规则库 + 机检脚本已核验；MIT；2026-11-19 推送；X @Chenfacai0 2026-11-26 推荐）
 
 ### masonmosen/muse-video-prompt-skill（Muse 内置视频：六段式提示词 → 成片闭环）
 - **一句话**：Muse 内置视频（Muse Video）从提示词到成片的完整闭环：六段式提示词 → 生成 → 多段拼接长片 → 抽帧验证；适合直接用 Muse 做视频、不想换第三方模型的人。
@@ -1438,7 +1462,7 @@
   5. 每个实验写一张案例卡进 `references/cases/`（提示词要点、结果、偏差、教训），沉淀可复用
 - **安装**：`git clone https://github.com/masonmosen/muse-video-prompt-skill.git`（把文件夹放进 Muse 的 skills 目录；README 官方安装方式）
 - **怎么用它搞钱**：接「Muse 视频代做」单：六段式提示词 + 抽帧验证是可交付的品控，客户看得见；或自己批量做竖屏短片发抖音/视频号，10 秒一段拼长片，成本只有 Muse 订阅额度。
-- **来源**：[masonmosen/muse-video-prompt-skill](https://github.com/masonmosen/muse-video-prompt-skill) · ⭐814（SKILL.md 3.3KB + prompt-template/stitch-workflow/consistency 等 6 份 references + 案例库已核验；MIT；2026-11-05 推送；X @ddny09、@Chenfacai0 2026-11-26 推荐）
+- **来源**：[masonmosen/muse-video-prompt-skill](https://github.com/masonmosen/muse-video-prompt-skill) · ⭐829（SKILL.md 3.3KB + prompt-template/stitch-workflow/consistency 等 6 份 references + 案例库已核验；MIT；2026-11-05 推送；X @ddny09、@Chenfacai0 2026-11-26 推荐）
 
 ### sonlovinbot-team/Muse-animated-short-film（2D 动画短片全流程：从创意到 MP4）
 - **一句话**：2D 动画短片从创意到 MP4 的端到端管线：角色表 → 故事圣经 → 关键帧 → 每镜 mega prompt → 生成 → VO → ffmpeg 成片；适合想在 Muse 上做动画短片、绘本改编的人。
@@ -1450,7 +1474,7 @@
   5. 对照 10+ 条血泪教训清单自查；仓库里有真实项目「The Last Lantern」8 场全套文件可对照
 - **安装**：`git clone https://github.com/sonlovinbot-team/Muse-animated-short-film.git`（把文件夹拷进 Muse 的 skills 目录，如 `~/workspace/skills/animated-short-film/`；README 官方安装方式）
 - **怎么用它搞钱**：接动画短片/绘本改编代做单：角色表 + 故事圣经 + 关键帧是看得见的交付物，按集收费；或自己做动画短片号，8 场一集的管线已验证，复制成本低。
-- **来源**：[sonlovinbot-team/Muse-animated-short-film](https://github.com/sonlovinbot-team/Muse-animated-short-film) · ⭐319（SKILL.md 7.9KB + 「The Last Lantern」8 场真实项目文件已核验；MIT；2026-10-31 推送；⚠️ SKILL.md 为越南语撰写，流程本身与语言无关，使用时先定 VO 语言；X @ddny09、@Chenfacai0 2026-11-26 推荐）
+- **来源**：[sonlovinbot-team/Muse-animated-short-film](https://github.com/sonlovinbot-team/Muse-animated-short-film) · ⭐330（SKILL.md 7.9KB + 「The Last Lantern」8 场真实项目文件已核验；MIT；2026-10-31 推送；⚠️ SKILL.md 为越南语撰写，流程本身与语言无关，使用时先定 VO 语言；X @ddny09、@Chenfacai0 2026-11-26 推荐）
 
 ### LuoJiangYong/muse-video-skill（视频前期策划引擎：六角色虚拟剧组）
 - **一句话**：视频前期策划引擎：导演 / 编剧 / 摄影 / 美术 / 特效 / 声音六角色虚拟剧组，产出剧本 + 分镜 + 美术 + 提示词的 Creative Package；适合要策划广告、产品演示、科幻短片、不想先烧渲染成本的人。
@@ -1462,7 +1486,7 @@
   5. 交付直连下游：产出供 HyperFrames/ComfyUI 等下游工具制作，或直接当策划案手动执行
 - **安装**：`git clone https://github.com/LuoJiangYong/muse-video-skill.git`（另可用 `hermes skills install muse-video-skill`；README 官方安装方式）
 - **怎么用它搞钱**：接广告/短片前期策划单：客户给产品，你交付剧本 + 分镜 + 美术 + 提示词全套 Creative Package，按项目收费；或自己策划爆款短片，38 个案例技法库是选题弹药。
-- **来源**：[LuoJiangYong/muse-video-skill](https://github.com/LuoJiangYong/muse-video-skill) · ⭐464（SKILL.md 6.0KB + CONSTITUTION.md + 科幻短片/影棚广告两套完整示例已核验；MIT；2026-09-30 推送；X @ddny09、@Chenfacai0 2026-11-26 推荐）
+- **来源**：[LuoJiangYong/muse-video-skill](https://github.com/LuoJiangYong/muse-video-skill) · ⭐473（SKILL.md 6.0KB + CONSTITUTION.md + 科幻短片/影棚广告两套完整示例已核验；MIT；2026-09-30 推送；X @ddny09、@Chenfacai0 2026-11-26 推荐）
 
 ### harry0703/MoneyPrinterTurbo（一键出片：给主题就出带配音字幕的短视频）
 - **一句话**：给个主题或关键词，一键生成带脚本、配音、字幕、背景音乐的高清短视频（默认中文 9:16 竖屏）；适合要批量出片做矩阵号、给客户做口播/营销短视频的人。
@@ -1474,7 +1498,7 @@
   5. 配好即复用：config.toml 配一次留着，下次同配置直接出片；想改用桌面版或 WebUI（`mpt webui`）也行
 - **安装**：`python -m pip install mpt && mpt webui`（或 `git clone https://github.com/harry0703/MoneyPrinterTurbo.git` 后 `uv sync --frozen`；skill 在 docs/skill/SKILL.md，README 官方安装方式；需配 LLM 等 API key）
 - **怎么用它搞钱**：批量做短视频矩阵号：一个主题一条片，配音字幕全包，边际成本只剩 API 调用；或接「口播/营销短视频代做」单，按条收费，出片快就是竞争力。
-- **来源**：[harry0703/MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) · ⭐149069（SKILL.md 9.6KB 已核验；MIT；2026-11-25 推送；X @Chenfacai0 2026-11-26 推荐）
+- **来源**：[harry0703/MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) · ⭐149207（SKILL.md 9.6KB 已核验；MIT；2026-11-25 推送；X @Chenfacai0 2026-11-26 推荐）
 
 ### Remocn/remocn（Remotion 现成组件库：动画/转场/背景/字幕即插即用）
 - **一句话**：935 个 MIT 开源的 Remotion 现成组件（动画、转场、背景、字幕、UI 元素、视频模板），shadcn 式安装、agent 照着故事板拼视频；适合用 Remotion 做产品演示、发布视频、社交短片的人。
@@ -1486,7 +1510,7 @@
   5. 也可走 Claude Code 插件（`/plugin install remocn`）或 MCP（remocn.dev/mcp）接入
 - **安装**：`npx skills add Remocn/remocn`（README 官方安装方式；Claude Code 插件：`/plugin install remocn --marketplace Remocn/remocn`）
 - **怎么用它搞钱**：接 Remotion 代码视频单：935 个现成组件拼产品演示/发布视频，改数字就重新渲染，边际成本为零；或自己批量做产品更新视频，一套模板多客户复用。
-- **来源**：[Remocn/remocn](https://github.com/Remocn/remocn) · ⭐2187（remocn/video/setup/add/changelog 5 个 SKILL.md 已核验，主 skill 16.1KB；MIT；2026-11-25 推送；X @ChantoziQ 2026-11-26 转 Reddit 推荐；注：原帖称「AI 规划分镜」为转述口径，仓库本身是 Remotion 组件库 + agent skills）
+- **来源**：[Remocn/remocn](https://github.com/Remocn/remocn) · ⭐2194（remocn/video/setup/add/changelog 5 个 SKILL.md 已核验，主 skill 16.1KB；MIT；2026-11-25 推送；X @ChantoziQ 2026-11-26 转 Reddit 推荐；注：原帖称「AI 规划分镜」为转述口径，仓库本身是 Remotion 组件库 + agent skills）
 
 ### zhouxiaoka/autoclip（本地长视频拆短片：成片+封面+文案+发布包一条龙）
 - **一句话**：把一条 YouTube / B 站链接或本地长视频（讲座、访谈、播客、课程）在本机做成各平台成片、封面、发布文案和 ZIP 发布包——适合批量把长内容拆成短视频矩阵的人。
@@ -1497,7 +1521,7 @@
   4. 另含 product-board 与 template-cloner 两个配套 skill；本地优先，10 条切片约 2 毛（X 帖说法）
 - **安装**：`npx skills add zhouxiaoka/autoclip`（另需 autoclip CLI / MCP，密钥放环境变量 AUTOCLIP_API_KEY）
 - **怎么用它搞钱**：接长视频切片代运营：讲座/播客/课程客户给一条长视频，你按平台出成片+封面+文案包，按条收费；或自己做矩阵号，旧长内容反复拆新短视频跑流量。
-- **来源**：[zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) · ⭐24085 MIT（skills/ 下 3 个 SKILL.md 已核验；2026-11-27 推送；X @lengqie 2026-11-27 推荐；注：帖内称开源项目 + MCP Server，仓库内确有 skills/ 目录）
+- **来源**：[zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) · ⭐24181 MIT（skills/ 下 3 个 SKILL.md 已核验；2026-11-27 推送；X @lengqie 2026-11-27 推荐；注：帖内称开源项目 + MCP Server，仓库内确有 skills/ 目录）
 
 ### adithya-s-k/manim_skill（3B1B 风数学推演动画：先规划再写代码）
 - **一句话**：做 3Blue1Brown 风格数学/科普推演动画——先由 manim-composer 把模糊想法拆成逐场分镜表，再按 manimce / manimgl 最佳实践写代码——适合做数学科普、知识动画的人。
@@ -1507,7 +1531,7 @@
   3. 叙事钩子先行：每条视频先定一个反直觉问题，再展开推演，不堆公式
 - **安装**：`npx skills add adithya-s-k/manim_skill`（另需 pip install manim）
 - **怎么用它搞钱**：接数学/理科科普动画单：3B1B 风是知识区高价品类，一条成片按分钟报价；或自己做科普号，Manim 代码渲染零边际成本。
-- **来源**：[adithya-s-k/manim_skill](https://github.com/adithya-s-k/manim_skill) · ⭐1439 MIT（skills/ 下 3 个 SKILL.md 已核验；2026-01-23 推送；X @momocon_ai 2026-11-27 科普动画 10 选）
+- **来源**：[adithya-s-k/manim_skill](https://github.com/adithya-s-k/manim_skill) · ⭐1444 MIT（skills/ 下 3 个 SKILL.md 已核验；2026-01-23 推送；X @momocon_ai 2026-11-27 科普动画 10 选）
 
 ### znyupup/knowledge-explainer-skill（Markdown 文档变 Remotion 讲解动画）
 - **一句话**：把一份 Markdown / 笔记文档自动生成讲解动画视频，Remotion 本地渲染、不依赖云 API——适合把课程、研报、手册变成科普视频的人。
@@ -1527,7 +1551,7 @@
   3. 图表动效按表取机制：柱子生长用 scaleY、折线用描边动画、数字用缓动累加
 - **安装**：`npx skills add iart-ai/explainer-video-skills`
 - **怎么用它搞钱**：接科普/产品讲解动画单：图表与流程揭示是 B 端客户常买的品类；或做知识动画号，同一套方法换主题批量出片。
-- **来源**：[iart-ai/explainer-video-skills](https://github.com/iart-ai/explainer-video-skills) · ⭐237 MIT（skills/ 下 5 个 SKILL.md 已核验；2026-11-11 推送；X @momocon_ai 2026-11-27 科普动画 10 选；注：同作者 iart-ai/motion-skills 为 11-22 暂缓 5 候选之一，仍待 kk 确认，本条为不同仓库）
+- **来源**：[iart-ai/explainer-video-skills](https://github.com/iart-ai/explainer-video-skills) · ⭐245 MIT（skills/ 下 5 个 SKILL.md 已核验；2026-11-11 推送；X @momocon_ai 2026-11-27 科普动画 10 选；注：同作者 iart-ai/motion-skills 为 11-22 暂缓 5 候选之一，仍待 kk 确认，本条为不同仓库）
 
 ### CK42BB/vox-explainer-skill（Vox 风纪录短片：一个主题出完整成片）
 - **一句话**：一个主题进、完整 Vox 风讲解片出：写稿→配音→关键帧→动画→配乐→ffmpeg 合成六段流水线——适合做纪录短片、视频论文、教育长视频的人。
@@ -1537,7 +1561,7 @@
   3. 关键帧走 Seedream 5.0 Pro、动画走 Gemini Omni Flash、配乐走 MiniMax Music 2.6，最后 ffmpeg 本地合成烧字幕
 - **安装**：`git clone https://github.com/CK42BB/vox-explainer-skill ~/.claude/skills/vox-explainer`（需 ATLASCLOUD_API_KEY 与 ffmpeg；约 $3–8/60 秒成片）
 - **怎么用它搞钱**：接纪录/教育短片单：Vox 风是 YouTube 知识区高价品类，一条 3 分钟片子按项目报价；或自己做视频论文号，六段流水线跑通后边际成本只剩 API 费。
-- **来源**：[CK42BB/vox-explainer-skill](https://github.com/CK42BB/vox-explainer-skill) · ⭐446 MIT（SKILL.md 10.6KB 已核验；2026-07-11 推送；X @momocon_ai 2026-11-27 科普动画 10 选；注：README 安装命令为 YOURUSER 占位写法，已按实际仓库路径改写）
+- **来源**：[CK42BB/vox-explainer-skill](https://github.com/CK42BB/vox-explainer-skill) · ⭐454 MIT（SKILL.md 10.6KB 已核验；2026-07-11 推送；X @momocon_ai 2026-11-27 科普动画 10 选；注：README 安装命令为 YOURUSER 占位写法，已按实际仓库路径改写）
 
 ### BusyBee3333/animated-explainer-skills（Kurzgesagt 风 HTML 动画：资产+工作室+留存三件套）
 - **一句话**：做 Kurzgesagt 风 HTML 讲解动画：资产生成（SVG 道具/角色/场景）+ 工作室编排 + 留存检查——适合做前端动画讲解、交互式科普的人。
@@ -1547,7 +1571,7 @@
   3. 最后过 retention-pass：检查每段是否留人，砍掉拖沓段落
 - **安装**：`git clone https://github.com/BusyBee3333/animated-explainer-skills.git`（skills/ 下 4 个 skill 按需装）
 - **怎么用它搞钱**：接交互式科普/产品讲解页单：HTML 动画可直接嵌官网与社媒，比视频更易复用；或做前端动画讲解号，录屏即成片。
-- **来源**：[BusyBee3333/animated-explainer-skills](https://github.com/BusyBee3333/animated-explainer-skills) · ⭐49 MIT（skills/ 下 4 个 SKILL.md 已核验；2026-07-13 推送；X @momocon_ai 2026-11-27 科普动画 10 选）
+- **来源**：[BusyBee3333/animated-explainer-skills](https://github.com/BusyBee3333/animated-explainer-skills) · ⭐50 MIT（skills/ 下 4 个 SKILL.md 已核验；2026-07-13 推送；X @momocon_ai 2026-11-27 科普动画 10 选）
 
 ### Unclecheng-li/AI-Animation-Skill（科普文本变 PPT 轮播动画网页：录屏即成片）
 - **一句话**：把科普文本变成仿 PPT 轮播的单页 HTML 动画网页（另有流程图模式），录屏就是演示视频——适合做科普口播、教学演示、AI 动画录屏的人。
@@ -1579,7 +1603,7 @@
   5. `review.py` 起浏览器审阅页，改完再渲染终版 MP4（1920×1080 30fps，9:16/1:1 可选）
 - **安装**：`npx skills add petergyang/video-explainer --skill video-explainer --global --yes`（首次运行自动检查依赖，约 400MB 磁盘，本地配音约 1.4GB；或把 README 的 Install 指令原样贴给 agent）
 - **怎么用它搞钱**：接项目讲解视频单：代码仓库/产品文档变 1 分钟讲解片，按条收费；或自己做技术科普号，代码仓库直接变视频，不用录屏配音。
-- **来源**：[petergyang/video-explainer](https://github.com/petergyang/video-explainer) · ⭐851（skills/video-explainer/SKILL.md 已核验；MIT；2026-11-15 建仓、11-25 推送；X @xqliu 2026-11-28 推荐，fxtwitter API 核验）
+- **来源**：[petergyang/video-explainer](https://github.com/petergyang/video-explainer) · ⭐854（skills/video-explainer/SKILL.md 已核验；MIT；2026-11-15 建仓、11-25 推送；X @xqliu 2026-11-28 推荐，fxtwitter API 核验）
 
 ### zmskill/zmcutskill（AI 宣传片一句话出片：238 镜头零件 + 277 音效）
 - **一句话**：不用学剪辑和 AE，给产品做电影感宣传片（zm-promo-freedom）+ 口播逐句自动配画面（zm-talk-visual）：120+ 国外顶级商业镜头拆成 238 个可拼装小零件、277 个本地商业音效，Remotion 代码渲染、踩音乐节拍卡点、做完自己质检——适合给软件/Web/AI 产品做宣传片、不想学 AE 的人。
@@ -1590,7 +1614,7 @@
   4. 口播用 zm-talk-visual：逐句自动配画面
 - **安装**：`npx -y skills add zmskill/zmcutskill -g --all`（X @AmbitiousXU 2026-11-28 原帖安装指令；需 Node.js/Python3/Remotion 依赖，首次跑 doctor.py 体检）
 - **怎么用它搞钱**：接产品宣传片单：产品+一首歌丢进来就出电影感成片，按条收费；或做口播号批量配画面代运营。
-- **来源**：[zmskill/zmcutskill](https://github.com/zmskill/zmcutskill) · ⭐128（skills/zm-promo-freedom 与 zm-talk-visual 两个 SKILL.md 已核验，238 镜头零件 + 277 音效 + 质检回路；自定义许可：可免费安装、自用出片赚钱、接客户单，不得转载/再分发/出售 Skill 文件本身；2026-11-14 建仓、11-30 推送；X @AmbitiousXU 2026-11-28 推荐，486 赞/22,141 查看/679 收藏，fxtwitter API 核验；原帖"百亿 Token"为作者自述未核验）
+- **来源**：[zmskill/zmcutskill](https://github.com/zmskill/zmcutskill) · ⭐130（skills/zm-promo-freedom 与 zm-talk-visual 两个 SKILL.md 已核验，238 镜头零件 + 277 音效 + 质检回路；自定义许可：可免费安装、自用出片赚钱、接客户单，不得转载/再分发/出售 Skill 文件本身；2026-11-14 建仓、11-30 推送；X @AmbitiousXU 2026-11-28 推荐，486 赞/22,141 查看/679 收藏，fxtwitter API 核验；原帖"百亿 Token"为作者自述未核验）
 
 ### kaomei/kid-papercraft（萌宝纸艺生日祝福：30 秒折纸定格动画）
 - **一句话**：给孩子做 30 秒折纸定格风生日祝福视频：5 大热门 IP（汪汪队/小猪佩奇/奥特曼/海绵宝宝/哆啦A梦）三段式（创意出场→生日祝福→暖心叮嘱），Gemini Omni Flash 出分镜提示词 + 中文配音脚本——适合做儿童生日定制视频、亲子号的人。
@@ -1601,7 +1625,7 @@
   4. 分镜提示词复制到视频生成平台制作，配中文配音话术与字幕，剪映一键对齐
 - **安装**：`git clone https://github.com/kaomei/kid-papercraft.git` 后把 `skills/kid-papercraft` 复制到对应 skills 目录（Antigravity/Gemini CLI：`~/.gemini/config/skills/kid_papercraft`；Codex：`~/.codex/skills/kid_papercraft`；README 官方装法）
 - **怎么用它搞钱**：接儿童生日祝福定制单：网上同类视频卖二三十块一条，名字+年龄+照片就能批量出片；或做亲子号/儿童祝福视频引流。
-- **来源**：[kaomei/kid-papercraft](https://github.com/kaomei/kid-papercraft) · ⭐297（SKILL.md 已核验；MIT；2026-08-17 建仓、11-29 推送；X @CrazyKaomei 2026-11-29 推荐，视频教程第二期，44 赞/3,978 查看，fxtwitter API 核验；⚠️ 卡通形象仅限家庭私人非商用祝福，商用接单须避开 IP 形象或获授权）
+- **来源**：[kaomei/kid-papercraft](https://github.com/kaomei/kid-papercraft) · ⭐299（SKILL.md 已核验；MIT；2026-08-17 建仓、11-29 推送；X @CrazyKaomei 2026-11-29 推荐，视频教程第二期，44 赞/3,978 查看，fxtwitter API 核验；⚠️ 卡通形象仅限家庭私人非商用祝福，商用接单须避开 IP 形象或获授权）
 
 ### elvarofficial/teardown（机器拆解 3D 模拟器：V8 发动机/起落架/风行兽，交互 + 60fps 成片）
 - **一句话**：把一台真实机器做成可拆解的交互 3D 模拟器（离线单页 HTML，点按钮拆部件、看实时仪表），再逐帧录成 60fps 科普视频 + 程序化配乐——适合做机械科普、产品爆炸拆解、How-it-works 动画的人。
@@ -1612,7 +1636,7 @@
   4. 录片：film.js 写运镜 / 拆解 / 油门脚本，逐帧渲染出 60fps 视频，score.py 按同一时间线生成配乐（-14 LUFS）
 - **安装**：`npx skills add elvarofficial/teardown -g -a claude-code`（README 官方装法；Node.js 20+；视频需 ffmpeg，配乐需 Python 3）
 - **怎么用它搞钱**：接机械科普 / 产品拆解视频单：一个交互页 + 一条成片两种交付物，B 站 / YouTube 科普号按条收费；或把模拟器嵌进课程、产品页当卖点。
-- **来源**：[elvarofficial/teardown](https://github.com/elvarofficial/teardown) · ⭐5114（SKILL.md 已核验；MIT；2026-10-30 建仓、11-25 推送；X @shaojiu1212 2026-11-30 推荐，fxtwitter API 核验；首轮浏览器任务误报账号为 @shaojiuAI，已按 fxtwitter 直读纠正；帖称 4500★ 与 API 4510★ 基本一致，以 API 为准）
+- **来源**：[elvarofficial/teardown](https://github.com/elvarofficial/teardown) · ⭐5153（SKILL.md 已核验；MIT；2026-10-30 建仓、11-25 推送；X @shaojiu1212 2026-11-30 推荐，fxtwitter API 核验；首轮浏览器任务误报账号为 @shaojiuAI，已按 fxtwitter 直读纠正；帖称 4500★ 与 API 4510★ 基本一致，以 API 为准）
 
 ### memoryoffish/film-director-skill-plugin（导演合订版：分镜 + 白模预演 + 声音分层，照剧本拍 AI 短片）
 - **一句话**：照剧本当导演的合订版 skill：分镜/定妆/关键帧/生成检查/剪辑全流程 + Blender 白模预演 + Freesound 音效分层，做法与具体模型无关、默认电影感——适合想用 AI 视频模型拍有电影感的短片、短剧、品牌片的人。
@@ -1634,7 +1658,7 @@
   4. 出报告：shots.json + Markdown 镜头表 + 单页交互拉片报告（内嵌播放器同步高亮镜头、镜头节奏带、可搜索筛选排序的镜头表），单文件离线双击能开
 - **安装**：见上（README 官方装法；另有 video-scrub/video-sync 两个配套 skill）
 - **怎么用它搞钱**：接爆款视频拉片复刻单：镜头表 + 节奏分析 + 复刻方案三件套收费；或做拉片拆解内容（视频号/小红书/抖音），把拆解方法论做成课或咨询。
-- **来源**：[eternityspring/reelbench-skills](https://github.com/eternityspring/reelbench-skills) · ⭐1284（skills/video-shots/SKILL.md 已核验；Apache-2.0；2026-11-09 推送；作者 X @eternityspring 2026-12-01 长文谈 AI 短剧 skill 经验，4573 查看；帖称 7k★ 指作者早期项目、非本仓，以 API 为准）
+- **来源**：[eternityspring/reelbench-skills](https://github.com/eternityspring/reelbench-skills) · ⭐1285（skills/video-shots/SKILL.md 已核验；Apache-2.0；2026-11-09 推送；作者 X @eternityspring 2026-12-01 长文谈 AI 短剧 skill 经验，4573 查看；帖称 7k★ 指作者早期项目、非本仓，以 API 为准）
 
 ### WhiteTowerAI/cut-as-code（代码级剪辑：先审片再渲染，全程本地）
 - **一句话**：把剪辑变成“代码 + 审片”：AI 先出可读的剪辑决策文件，你在浏览器时间线里逐项审、点头后再渲染——适合剪口播/访谈/播客长视频、再切竖屏短视频的人。
@@ -1667,7 +1691,7 @@
   4. 渲染交付：按各 skill 指引用 Remotion/Three.js 等本地渲染出片（fisheye-motion 指引 clone 同名单独项目改参数渲染）
 - **安装**：见上（README 官方装法）
 - **怎么用它搞钱**：接品牌/产品发布片与 logo 动效单：一个配方就是一个可报价的交付件（透视错觉循环片、鱼眼屏摄、logo 动效）；或做动效教程内容引流。
-- **来源**：[vibe-motion/skills](https://github.com/vibe-motion/skills) · ⭐2760（⚠️ 暂无 LICENSE；17 个 SKILL.md 已核验；2026-11-11 推送；X @KinGao476942 2026-12-02 推荐“Vibe Motion Skills 约 2.3k star”，帖称 owner unjambbed 经 API 核验不存在，实仓为 vibe-motion/skills，星数 2327 与帖称一致；@SheeranWong 同日 16 仓清单亦含此仓）
+- **来源**：[vibe-motion/skills](https://github.com/vibe-motion/skills) · ⭐2800（⚠️ 暂无 LICENSE；17 个 SKILL.md 已核验；2026-11-11 推送；X @KinGao476942 2026-12-02 推荐“Vibe Motion Skills 约 2.3k star”，帖称 owner unjambbed 经 API 核验不存在，实仓为 vibe-motion/skills，星数 2327 与帖称一致；@SheeranWong 同日 16 仓清单亦含此仓）
 
 ### alexgreensh/anidoodle（手绘墨水风解说片：32 种风格代码逐帧画，配乐旁白字幕全套）
 - **一句话**：代码手绘的墨水/线稿风解说片与动画：32 种风格、2D/3D 通吃，配乐、旁白、字幕全套，同一源码处处同像素——适合做知识科普解说、产品发布片、想接"动画讲解"单的人。
@@ -1678,7 +1702,7 @@
   4. 交付前过 ship 门：确定性校验（同一源码同像素）、死空检查（每秒都有变化）、文字帧检，导出 MP4/GIF/WebP 或离线播放器
 - **安装**：Claude Code 插件：`/plugin marketplace add alexgreensh/anidoodle` 再 `/plugin install anidoodle@alexgreensh-anidoodle`（Codex/Grok 亦可；需 Node + Playwright Chromium；配乐真乐器音源包 373MB 可选下载）
 - **怎么用它搞钱**：接知识科普/产品发布动画单：32 种风格 + 确定性渲染是"改稿不翻车"的谈单证据，一套画风模板复用多单；或做"手绘解说"类账号，风格画廊本身就是护城河。
-- **来源**：[alexgreensh/anidoodle](https://github.com/alexgreensh/anidoodle) · ⭐3126（skills/anidoodle/SKILL.md 14.0KB 已核验；Apache-2.0；2026-11-05 推送；thetoolnerd 2026-12-03 实测 9 款之首：40 秒墨水风解说片、"九款里最好看的手绘结果"，星数以 API 为准）
+- **来源**：[alexgreensh/anidoodle](https://github.com/alexgreensh/anidoodle) · ⭐3171（skills/anidoodle/SKILL.md 14.0KB 已核验；Apache-2.0；2026-11-05 推送；thetoolnerd 2026-12-03 实测 9 款之首：40 秒墨水风解说片、"九款里最好看的手绘结果"，星数以 API 为准）
 
 ### Moh4696/cinematic-skill（电影感纪录片：一镜滑过证据板，落点卡在旁白词上）
 - **一句话**：纯代码拍电影感纪录片：一台摄影机滑过一张证据板（照片/档案/地图/大数字），每处落点都卡在旁白说出的那个词上——适合做历史、真实罪案、品牌故事、Vox 风格解说片的人。
@@ -1689,7 +1713,7 @@
   4. 布景开拍：scene.py 按段落摆证据板（墙面/石板/蓝图/黑夜四种观感），每镜一主角、聚光灯只打当前画面；先看静帧再整片渲染，成片烧字幕 + 出 SRT
 - **安装**：`npx skills add Moh4696/cinematic-skill`（Node 22.20+；另需 Python 3.9+、skia-python、ffmpeg；Linux/Windows 先跑 get_fonts.py 取开源字体）
 - **怎么用它搞钱**：接纪录片/品牌故事/产品发布片单：证据板 + 旁白卡点是"一看就贵"的交付形态，按片收费；或做历史/罪案解说账号，同一套板式换主题复用。
-- **来源**：[Moh4696/cinematic-skill](https://github.com/Moh4696/cinematic-skill) · ⭐1862（skills/cinematic-film/SKILL.md 9.6KB 已核验；MIT；2026-11-09 推送；thetoolnerd 2026-12-03 实测：60 秒莱特兄弟首飞纪录片、"九款里最像电影的结果"，星数以 API 为准）
+- **来源**：[Moh4696/cinematic-skill](https://github.com/Moh4696/cinematic-skill) · ⭐1903（skills/cinematic-film/SKILL.md 9.6KB 已核验；MIT；2026-11-09 推送；thetoolnerd 2026-12-03 实测：60 秒莱特兄弟首飞纪录片、"九款里最像电影的结果"，星数以 API 为准）
 
 ### laolaoshiren/claude-code-skills-zh（中文 AI 视频流水线：一句话选题到可发成片，八阶段门禁）
 - **一句话**：中文优先的 AI 视频制作流水线：一句话选题或一段文案 → 调研 → 提案 → 脚本分镜 → 素材 → 剪辑合成 → 中文逐字字幕 → 多平台导出，每阶段有验收门禁——适合零基础做抖音/视频号/小红书、B 站，或手里有素材想成片的人。
@@ -1700,7 +1724,7 @@
   4. 素材剪辑合成：生成类先出低清预览确认构图再出成品；全片锁同一 TTS voice id 防跨段变声；字幕每行 ≤14 字、按语义断句、放底部 15% 安全区；按平台导出（抖音/视频号 9:16、B 站 16:9、小红书 3:4/9:16）+ 封面 + 标题 + 字幕文件
 - **安装**：`npx -y skills add laolaoshiren/claude-code-skills-zh --skill ai-video-producer --agent claude-code`（只装这一个 skill；同仓另有 21 个中文 skills + 452 项资源目录）
 - **怎么用它搞钱**：接中文口播/解说/产品演示视频单：八阶段门禁 + 成本账是"按阶段收费"的谈单依据，一套流程接多单；或自己做抖音/视频号/小红书账号，同一条流水线换选题复用。
-- **来源**：[laolaoshiren/claude-code-skills-zh](https://github.com/laolaoshiren/claude-code-skills-zh) · ⭐940（skills/ai-video-producer/SKILL.md 10.6KB 已核验；MIT；2026-12-01 推送；skillsdirectory.com 安全评级 A）
+- **来源**：[laolaoshiren/claude-code-skills-zh](https://github.com/laolaoshiren/claude-code-skills-zh) · ⭐942（skills/ai-video-producer/SKILL.md 10.6KB 已核验；MIT；2026-12-01 推送；skillsdirectory.com 安全评级 A）
 
 ### vargHQ/skills（UGC 广告流水线：83 个视频 skills，一句话出 9:16 带货片）
 - **一句话**：83 个 AI 视频 skills 的大包：一句话把产品图变成 9:16 UGC 广告、音乐视频、口播剪辑、字幕条、动效字，付费模型走单一 key、免费路径不用 key——适合接 UGC 广告、电商视频、TikTok Shop 带货片的人。
@@ -1711,7 +1735,7 @@
   4. 变现款式：同一条片子换 varg-ad-variants 出多版测素材、varg-ad-localize 翻译配音 8+ 市场、tiktok-shop-video 按平台规则出带货片
 - **安装**：`npx skills add vargHQ/skills --skill ai-ugc-ad-video`（按 skill 单装；付费模型 Seedance 2.5/Kling 4/Veo 3.1/ElevenLabs 走 varg.ai 单一 key，调用前报估价；免费路径 HyperFrames/Remotion/FFmpeg 不用 key）
 - **怎么用它搞钱**：接 UGC 广告/电商视频单：产品图 → 15 秒成片是标准化交付，按条收费；或做 TikTok Shop 带货视频 + 多版本测素材，同一套流程服务多商家。
-- **来源**：[vargHQ/skills](https://github.com/vargHQ/skills) · ⭐87（ai-ugc-ad-video/SKILL.md 8.2KB、caption-styles 11.8KB、edit-footage-with-code 14.7KB 已核验；MIT；2026-11-18 推送；GitHub `ai video skill` 关键词核验）
+- **来源**：[vargHQ/skills](https://github.com/vargHQ/skills) · ⭐92（ai-ugc-ad-video/SKILL.md 8.2KB、caption-styles 11.8KB、edit-footage-with-code 14.7KB 已核验；MIT；2026-11-18 推送；GitHub `ai video skill` 关键词核验）
 
 ### digitalsamba/agent-video-toolkit（视频工作台：脚本→配音→配图→渲染一站式）
 - **一句话**：视频工作台：脚本、配音、配图、配乐、渲染、发布全在一只文件夹里，AI 配音/生图/配乐走自己云 GPU 上的开源模型、按量付费，90 秒成片实测 $0.33——适合想一条龙出产品演示/发布说明/解说短片、又不想被订阅绑住的人。
@@ -1723,7 +1747,7 @@
   5. 发布与复盘：成片进 YouTube，youtube-stats skill 看数据；方法沉淀进 docs，下个 agent 直接复用
 - **安装**：`git clone https://github.com/digitalsamba/agent-video-toolkit.git` 后 `uv sync` + `claude` 打开（需 Node 22+、Claude Code；AI 功能需自备云 GPU 账号，基础渲染不用 API key；原名 claude-code-video-toolkit）
 - **怎么用它搞钱**：接产品演示/发布说明/解说片单：模板化出片 + 按量成本是"一条多少钱"谈单的底气；或自己做频道，90 秒 $0.33 的成本账本身就是卖点。
-- **来源**：[digitalsamba/agent-video-toolkit](https://github.com/digitalsamba/agent-video-toolkit) · ⭐3028（.claude/skills/ 下 15 个 SKILL.md 已核验，video-design 9.6KB、ffmpeg 13.2KB、elevenlabs 17.8KB、parody-short 10.1KB；MIT；2026-12-03 推送；ReelStyles 2026-12-02 榜单引入）
+- **来源**：[digitalsamba/agent-video-toolkit](https://github.com/digitalsamba/agent-video-toolkit) · ⭐3034（.claude/skills/ 下 15 个 SKILL.md 已核验，video-design 9.6KB、ffmpeg 13.2KB、elevenlabs 17.8KB、parody-short 10.1KB；MIT；2026-12-03 推送；ReelStyles 2026-12-02 榜单引入）
 
 ### deenukhan/animation-styles（39 种动画风格菜单：同一故事 39 种画风对照）
 - **一句话**：39 种动画风格菜单：同一段 5 秒小故事（水壶倒茶）用 39 种画风各画一遍，白板/粉笔/水彩/浮世绘/黏土/像素/默片全是 Remotion 代码画的——适合要"先看风格再定片子"、或做系列短片换画风的人。
@@ -1734,7 +1758,7 @@
   4. 先看帧再成片：逐帧检查通过才渲染最终 MP4；换风格一句话（"now make it pixel art"），故事与节拍不变
 - **安装**：`git clone --depth 1 https://github.com/deenukhan/animation-styles.git ~/.claude/skills/animation-styles` 后 `npm install`（需 Node 18+；首次渲染下载 headless Chrome 约 100MB；5 秒无声片、4:5 竖屏）
 - **怎么用它搞钱**：接风格化短片/解说片单：39 种风格画廊是"先看样再下单"的谈单工具，同一套形状换风格复用多单；或做系列账号，每集换画风不断更。
-- **来源**：[deenukhan/animation-styles](https://github.com/deenukhan/animation-styles) · ⭐404（SKILL.md 14.0KB 已核验；MIT；2026-11-10 推送；ReelStyles 2026-12-02 榜单引入）
+- **来源**：[deenukhan/animation-styles](https://github.com/deenukhan/animation-styles) · ⭐418（SKILL.md 14.0KB 已核验；MIT；2026-11-10 推送；ReelStyles 2026-12-02 榜单引入）
 
 ### Melvynx/video-agent-skills（实拍口播全链路：拍一条→剪成片→翻译→对标→点头后才发）
 - **一句话**：实拍口播全链路 15 skills：自己拍一条 → 剪成 Shorts/长视频 → 翻译配音 → 对标爆款 → 点头后才发，本地渲染引擎（Node + Chrome + ffmpeg + whisper.cpp）——适合真人出镜做 Shorts/Reels/TikTok 的创作者。
@@ -1746,7 +1770,7 @@
   5. `/publish` 发前先给方案、点头后才经 Treg 发 YouTube/Instagram/TikTok（不用 Treg 就给待发包，不直发）
 - **安装**：`npx skills add Melvynx/video-agent-skills -a claude-code`（本地渲染需 Node + Chrome + ffmpeg；翻译需 ElevenLabs key 可选；发布经 Treg 可选；另有付费版 Editing IA Pro 推广 skill，不装也能用）
 - **怎么用它搞钱**：接真人口播剪辑单：一套固定风格 + 本地渲染是"批量出片"的交付能力；或自己做 Shorts/Reels/TikTok 账号，对标 + 翻译两条线放大流量。
-- **来源**：[Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills) · ⭐304（skills/ 下 15 个 SKILL.md 已核验，short-editing 15.7KB、youtube-editing 14.7KB、studio-script 11.5KB、steal 12.3KB、publish 9.8KB；MIT；2026-12-03 推送；ReelStyles 2026-12-02 榜单引入）
+- **来源**：[Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills) · ⭐309（skills/ 下 15 个 SKILL.md 已核验，short-editing 15.7KB、youtube-editing 14.7KB、studio-script 11.5KB、steal 12.3KB、publish 9.8KB；MIT；2026-12-03 推送；ReelStyles 2026-12-02 榜单引入）
 
 ### iart-ai/kinetic-typography-skills（动态字体：歌词视频/字幕揭示/标题卡）
 - **一句话**：动态字体 skill：歌词视频、字幕揭示、标题卡——按行/词/字拆分 + 遮罩/模糊/擦除 4 种揭示手法，CSS/GSAP/Remotion 都能出——适合做歌词视频、动态标题、播客字幕片的人。
@@ -1757,7 +1781,7 @@
   4. 无障碍兜底：容器加 aria-label 全文、拆分片段 aria-hidden，否则读屏与复制全坏
 - **安装**：`npx skills add iart-ai/kinetic-typography-skills`（skills.sh 安装 7,082 次佐证有人在用；Remotion 渲染另需 Remotion 环境；也覆盖网页标题动效）
 - **怎么用它搞钱**：接歌词视频/动态标题/播客字幕单：逐字卡点是"一看就贵"的交付点；或做音乐/播客类账号，同一套动效模板换歌复用。
-- **来源**：[iart-ai/kinetic-typography-skills](https://github.com/iart-ai/kinetic-typography-skills) · ⭐55（skills/kinetic-typography/SKILL.md 7.8KB 已核验；MIT；2026-11-11 推送；ReelStyles 2026-12-02 榜单引入）
+- **来源**：[iart-ai/kinetic-typography-skills](https://github.com/iart-ai/kinetic-typography-skills) · ⭐56（skills/kinetic-typography/SKILL.md 7.8KB 已核验；MIT；2026-11-11 推送；ReelStyles 2026-12-02 榜单引入）
 
 ### TheMattBerman/scrollclaw（AI UGC 广告流水线：反精致、像真人随手拍）
 - **一句话**：AI UGC 视频全套流水线：反精致是核心——挖真实评论偷顾客原话、Nano Banana 出 iPhone 感首帧、Sora 2/Kling 3 拍口播 + B-roll、后期加颗粒不去颗粒，七项打分 70+ 才发——适合接品牌 UGC 广告单、或自己做带货账号的人。
@@ -1781,7 +1805,7 @@
   5. `publish-and-analyze` 批准后才发：排期 + 真帧封面 + 钩子变体防判重，发完比数据、定下一个选题
 - **安装**：`npx skills add https://github.com/alisadiq-ai/favstash-ai-video-editing-skills`（17 个 skills；剪辑本体本地 FFmpeg 免费跑；Radar/排期/Auto DM 走 FavStash 应用，需账号，可选不用）
 - **怎么用它搞钱**：接短视频剪辑/代运营单：选题→脚本→成片→复盘一条龙按条收费；或自己做带货/口播账号，99 种风格换头快、批量出片测爆款。
-- **来源**：[alisadiq-ai/favstash-ai-video-editing-skills](https://github.com/alisadiq-ai/favstash-ai-video-editing-skills) · ⭐175（find-ideas 5.0KB、write-script 10.1KB、edit-video 14.6KB、publish-and-analyze 7.4KB，4 个 SKILL.md 已核验；Apache-2.0；2026-12-04 推送；`video editing skill` 关键词命中）
+- **来源**：[alisadiq-ai/favstash-ai-video-editing-skills](https://github.com/alisadiq-ai/favstash-ai-video-editing-skills) · ⭐182（find-ideas 5.0KB、write-script 10.1KB、edit-video 14.6KB、publish-and-analyze 7.4KB，4 个 SKILL.md 已核验；Apache-2.0；2026-12-04 推送；`video editing skill` 关键词命中）
 
 ### tomatoparkdao/omniailab-ai-director（影视级 AI 导演：剧本→分镜→成片 P0→P6 决策系统）
 - **一句话**：影视级全流程 AI 导演 skill：先定作品形态（剧情/短剧/动画/纪录片/宣传片），再按影视工业标准走 P0 项目接收→剧本解析→摄影色彩声音基准→角色/场景母板→分镜首帧→视频提示词→剪辑成片，20 位导演风格预设、五维机位坐标、33 套布光——适合想用 AI 拍剧情短片、短剧、品牌片的人。
@@ -1793,7 +1817,7 @@
   5. 长片走长片工程层：镜头表卡片 + 主镜空间图 + 压力测试 + 法条式锁定
 - **安装**：`git clone https://github.com/tomatoparkdao/omniailab-ai-director.git ~/.claude/skills/omniailab-ai-director`（整个文件夹一起拷，不可只拷 SKILL.md；Claude Code 调 `/omniailab-ai-director`；完整 P0→P6 生成走 OmniAiLab 画布 + MiniMax H3）
 - **怎么用它搞钱**：接 AI 短片/短剧/品牌片导演单：剧本进、成片出，按片收费；或自己做剧情号，20 位导演预设换风格、一次跑通全流程。
-- **来源**：[tomatoparkdao/omniailab-ai-director](https://github.com/tomatoparkdao/omniailab-ai-director) · ⭐380（SKILL.md 123.1KB 已核验，含导演视界/机位布光/美学配方/提示词教义等 20+ 子层 + references/examples；MIT；2026-10-16 推送；X @amiaomiao_ai/@kal_zzz2 2026-12-06/07 推荐）
+- **来源**：[tomatoparkdao/omniailab-ai-director](https://github.com/tomatoparkdao/omniailab-ai-director) · ⭐393（SKILL.md 123.1KB 已核验，含导演视界/机位布光/美学配方/提示词教义等 20+ 子层 + references/examples；MIT；2026-10-16 推送；X @amiaomiao_ai/@kal_zzz2 2026-12-06/07 推荐）
 
 ### howznguyen/shorts-kit（竖屏解说短视频：口播脚本→配音→Remotion 代码渲染→推广）
 - **一句话**：给 TikTok / Shorts / Reels 做竖屏解说短视频的整套流水线：10 个 skills 从选题 brief、事实核查、场景分镜、风格、口播脚本、配音、渲染到推广全包，事实账本防 AI 瞎编——适合做知识 / 资讯类竖屏号、想批量出解说短视频的人。
@@ -1805,9 +1829,21 @@
   5. `sk-promo` 跑推广：按 agency 质检门走一遍再发
 - **安装**：`git clone https://github.com/howznguyen/shorts-kit.git`（再装 bun + ffmpeg，见 README；配音默认免费无需 key）
 - **怎么用它搞钱**：接竖屏解说 / 知识号代运营：选题→出片一条龙按条收费；或自己做资讯解说号，事实账本 + 代码渲染保证日更不断供；广告片走 sk-promo 直接接商单。
-- **来源**：[howznguyen/shorts-kit](https://github.com/howznguyen/shorts-kit) · ⭐241（10 个 SKILL.md 已核验，sk-pipeline 7.1KB、sk-improve 7.7KB、sk-promo 6.6KB、sk-render 3.9KB 等；MIT；2026-11-26 推送；X @symphonyice 2026-12-04 remotion-shorts-skill 实测帖同日佐证竖屏 Remotion 需求，shorts-kit 补齐了其无配音 / 无 B-roll 的短板）
+- **来源**：[howznguyen/shorts-kit](https://github.com/howznguyen/shorts-kit) · ⭐242（10 个 SKILL.md 已核验，sk-pipeline 7.1KB、sk-improve 7.7KB、sk-promo 6.6KB、sk-render 3.9KB 等；MIT；2026-11-26 推送；X @symphonyice 2026-12-04 remotion-shorts-skill 实测帖同日佐证竖屏 Remotion 需求，shorts-kit 补齐了其无配音 / 无 B-roll 的短板）
 
-## 文案钩子（13 个）
+## 文案钩子（14 个）
+
+### yaxeen/storytelling-skills（六杠杆讲故事：一套心理学引擎套所有格式）
+- **一句话**：9 个 skill 共用同一套六杠杆引擎（好奇缺口、情绪镜像、冲突引擎、代入感、模式+意外、三幕），分别套短视频、长 YouTube、标题封面、轮播图、邮件与落地页线框，还带发布后留存诊断——适合文案总靠感觉、想把钩子写成可复用检查表的人。
+- **核心用法**：
+  1. 先读 `storytelling-hooks` 学六杠杆本体，其余 skill 只 recap 并链回，不重复造轮子
+  2. 按格式选 skill：轮播图一页一意、首图当封面钩子、末页收尾+CTA；标题封面、邮件钩子、长视频各有对应件
+  3. 生成前先定受众、目标指标（收藏/分享/评论/关注）、平台与语气，缺了先问或明说假设
+  4. 产出带逐页/逐段视觉方向与检查清单，平台差异（比例、语气、CTA）单独适配层
+  5. 发布后用 retention-audit 诊断留存、channel-formula 从自己数据里提炼频道公式
+- **安装**：`npx skills add yaxeen/storytelling-skills`
+- **怎么用它搞钱**：接文案/钩子优化单：六杠杆当审稿标尺，交付的不只是改好的稿，还有每处钩子为什么这么写的依据
+- **来源**：[yaxeen/storytelling-skills](https://github.com/yaxeen/storytelling-skills) · ⭐52（9 个 SKILL.md，carousel-narratives 115 行已核验；MIT；2026-07-16 推送；GitHub `thumbnail skill` 关键词命中）
 
 ### liuhaisi2026212-maker/taishang-laojun（把别人的爆款炼成你自己的视频）
 - **一句话**：抖音/小红书短视频创作总控台：找对标拆爆款、选题、系列策划、口播稿、标题、复盘、去 AI 味、变现承接八件兵器——适合不知道拍啥、不会写稿、替老板或客户做号的人。
@@ -1819,7 +1855,7 @@
   5. 按这一次要交什么倒推调哪几件兵器：访谈、拆爆款、选题、系列、开头、成稿、合规排雷、标题、复盘、变现，没有必须走完的固定流程
 - **安装**：`npx -y skills add liuhaisi2026212-maker/taishang-laojun -g --all`
 - **怎么用它搞钱**：替商家/老板做号：对标拆解→选题→口播稿→标题→复盘一条龙交付；或给自己账号做系列策划，变现承接模块把流量接到产品
-- **来源**：[liuhaisi2026212-maker/taishang-laojun](https://github.com/liuhaisi2026212-maker/taishang-laojun) · ⭐804（总控 SKILL.md 139 行已核验，8 个子 skill；LICENSE 为自定义条款非标准开源协议，商用前先读仓库 LICENSE；2026-11-26 推送；GitHub `copywriting skill`/`xiaohongshu skill` 关键词命中）
+- **来源**：[liuhaisi2026212-maker/taishang-laojun](https://github.com/liuhaisi2026212-maker/taishang-laojun) · ⭐810（总控 SKILL.md 139 行已核验，8 个子 skill；LICENSE 为自定义条款非标准开源协议，商用前先读仓库 LICENSE；2026-11-26 推送；GitHub `copywriting skill`/`xiaohongshu skill` 关键词命中）
 
 ### shangdan-post-skill
 - **一句话**：给接商单的创作者的"商单前置质检员"：新单先调历史经验拆 Brief、给 3 组策划方向+写好的开篇钩子、发布前自检、复盘归档——解决商单博主"每单从零起步"的重复劳动。
@@ -1878,7 +1914,7 @@
   5. 误杀保护：看的是"特征簇"不是孤立证据（单个破折号、一处 however 不算病）；有作者真实样稿时，样稿的风格优先级高于去 AI 规则。
 - **安装**：npx skills add mikiarlo3/ai-copywriter --global
 - **怎么用它搞钱**：接英文跨境文案单——给独立站/SaaS 写落地页和 LinkedIn 帖，卖点是"读起来像真人写的转化文案"，可打包卖"文案 + 去 AI 味审核"两道工序。
-- **来源**：[mikiarlo3/ai-copywriter](https://github.com/mikiarlo3/ai-copywriter) · ⭐1210
+- **来源**：[mikiarlo3/ai-copywriter](https://github.com/mikiarlo3/ai-copywriter) · ⭐1209
 
 ### tt-hook-scripter
 - **一句话**：给 TikTok/短视频写前 1–3 秒钩子——口播台词 + 屏幕文案 + 首帧画面三层一起定，目标就是让人刷不走；钩子是全平台最大留存杠杆。
@@ -1890,7 +1926,7 @@
   5. 硬规避："嘿 guys/这期视频"开场、屏幕文案抄口播、承诺视频里没展示的东西、为节奏硬插"结果是？"式揭秘。
 - **安装**：npx skills add sergebulaev/tiktok-skills
 - **怎么用它搞钱**：做短视频代运营的"钩子外包"——按条收钩子脚本费，或给带货账号做钩子诊断（"你的视频死在第一秒"），诊断话术直接来自 skill 的触发场景。
-- **来源**：[sergebulaev/tiktok-skills](https://github.com/sergebulaev/tiktok-skills) · ⭐175
+- **来源**：[sergebulaev/tiktok-skills](https://github.com/sergebulaev/tiktok-skills) · ⭐177
 
 ### dontbesilent2025/dbskill（选题与 Hook 诊断）
 - **一句话**：从 16152 条公开推文筛选的 4176 个知识原子，35 个中文 skills 覆盖商业判断 / 选题 Hook / 内容创作——适合做中文内容不知写什么、标题没点击的人
@@ -1901,7 +1937,7 @@
   4. 按任务查 skill：商业诊断 / 对标分析 / 执行力诊断 / 概念拆解 / 好问题，各有专精
 - **安装**：`npx skills add dontbesilent2025/dbskill`
 - **怎么用它搞钱**：注意 CC BY-NC 4.0 仅限非商业用途——自用做账号选题诊断提效，等于请了个免费选题军师；拿它接单前先确认授权
-- **来源**：[dontbesilent2025/dbskill](https://github.com/dontbesilent2025/dbskill) · ⭐11739
+- **来源**：[dontbesilent2025/dbskill](https://github.com/dontbesilent2025/dbskill) · ⭐11744
 
 ---
 
@@ -1915,7 +1951,7 @@
   5. 每条附类别标签和一句“适合什么”，最后给一句“先用哪条、为什么”，方便 A/B 测
 - **安装**：`npx skills add rediumvex/viral-hooks-skill`
 - **怎么用它搞钱**：接短视频脚本/钩子代写单：100 公式 × 10 触发是可量化的交付物；或自己做账号时每条配 3 钩子轮测，留存数据反哺选题
-- **来源**：[rediumvex/viral-hooks-skill](https://github.com/rediumvex/viral-hooks-skill) · ⭐174
+- **来源**：[rediumvex/viral-hooks-skill](https://github.com/rediumvex/viral-hooks-skill) · ⭐175
 
 ### hongfamonvAI/hook-lab（短视频爆款拆解：前 3 秒 Hook + 脚本结构 + 改写方向）
 - **一句话**：丢一条 TikTok / Reels / Shorts 链接，它先抓数据和字幕，再拆前 3 秒 Hook、脚本结构、爆款原因，最后给 3 个适配小红书 / 视频号的改写方向并自动归档成对标库——适合做短视频对标拆解、给账号找爆款公式的人。
@@ -1937,7 +1973,7 @@
   4. funnel-teardown 复盘整个漏斗：哪一环掉人就改哪一环，不只改一句话
 - **安装**：`git clone https://github.com/robpalmer99/claude-code-copywriting-skills.git && for s in ad-copy angle-finder compliance-checker copychief direct-response-copy funnel-teardown landing-page-copy static-ad; do cp -r claude-code-copywriting-skills/$s ~/.claude/skills/; done`
 - **怎么用它搞钱**：接落地页/广告文案单：标题公式 + 框架是可复用的交付方法论；或给自己的产品写转化文案，A/B 测标题（一条标题可差 19.5 倍效果）
-- **来源**：[robpalmer99/claude-code-copywriting-skills](https://github.com/robpalmer99/claude-code-copywriting-skills) · ⭐66（8 个 SKILL.md 已核验；CC-BY-4.0，转载需署名；作者 Rob Palmer 自述 $523M+ tracked）
+- **来源**：[robpalmer99/claude-code-copywriting-skills](https://github.com/robpalmer99/claude-code-copywriting-skills) · ⭐67（8 个 SKILL.md 已核验；CC-BY-4.0，转载需署名；作者 Rob Palmer 自述 $523M+ tracked）
 
 ### nashsu/Viral_Writer_Skill（自媒体爆款写作：11 维洞见 + 三平台适配）
 - **一句话**：写公众号/小红书/抖音文案：先过 11 个内容洞见维度（核心观点、说服策略、情绪触发、金句、情感曲线、互动钩子…）再动笔，三平台各有规范——适合做自媒体内容、代写爆款的人。
@@ -1947,7 +1983,7 @@
   3. 每篇必出 5 个备选标题（各标策略：好奇心缺口/数据冲击/痛点共鸣/反常识/社交货币）+ 封面与配图 prompt
 - **安装**：`git clone https://github.com/nashsu/Viral_Writer_Skill.git`
 - **怎么用它搞钱**：接自媒体代写单：公众号/小红书/抖音三平台一套流程，按篇收费；或自己做号，11 维框架就是选题会 SOP。
-- **来源**：[nashsu/Viral_Writer_Skill](https://github.com/nashsu/Viral_Writer_Skill) · ⭐864（SKILL.md 10.6KB 已核验；2026-03-24 推送；暂无 LICENSE 文件；X @wuan2026 2026-11-28 自媒体 14 技能流水线）
+- **来源**：[nashsu/Viral_Writer_Skill](https://github.com/nashsu/Viral_Writer_Skill) · ⭐865（SKILL.md 10.6KB 已核验；2026-03-24 推送；暂无 LICENSE 文件；X @wuan2026 2026-11-28 自媒体 14 技能流水线）
 
 ### wengzige/WeChat-Official-Account-content-studio（公众号内容工作室：选题→审稿→发布全链路）
 - **一句话**：微信公众号内容工作室：选题、素材核验、任务书、写作、编辑审稿、本地预览一条龙，发布只在用户本轮明确要求时执行——适合做公众号/内容 IP 的人。
@@ -1963,6 +1999,42 @@
 
 > 40 个 skill：X/Twitter 增长、广告拆解、文案生产、YouTube 研究、TikTok 热点、小红书运营、SEO/GEO 获客、封面配图全覆盖。每个条目不点源链接也能拿走 80% 价值。
 
+### ReScienceLab/opc-skills（一人公司全套：域名、SEO/GEO、Product Hunt、Reddit、X）
+- **一句话**：给独立开发者/一人公司的 13 个 skill 包：domain-hunter 找域名、seo-geo 做搜索与 AI 引用优化、producthunt/reddit/twitter 做冷启动分发、banner/logo/nanobanana 出视觉——适合一个人做产品、获客杂活全要自己扛的人。
+- **核心用法**：
+  1. `npx skills add ReScienceLab/opc-skills` 全装，或 `--skill reddit --skill twitter --skill domain-hunter` 只装要用的
+  2. seo-geo 先审计站点（title/meta/robots/sitemap）并确认 AI 爬虫（GPTBot/ClaudeBot/PerplexityBot）放行，再做关键词与 schema
+  3. 核心理念写进 skill：AI 搜索不排名、只引用来源，被引用就是新的第一名
+  4. 冷启动三件套按渠道拆：Product Hunt 发布、Reddit 社区、X 运营各一个 skill，不混着发
+  5. Claude Code 也可走插件市场逐个装（requesthunt/domain-hunter/seo-geo）
+- **安装**：`npx skills add ReScienceLab/opc-skills`
+- **怎么用它搞钱**：一人公司冷启动打包：域名+落地页 SEO/GEO+三渠道首发一套流程跑完，省的是每个渠道重新摸规则的时间
+- **来源**：[ReScienceLab/opc-skills](https://github.com/ReScienceLab/opc-skills) · ⭐1961（13 个 SKILL.md，seo-geo 269 行已核验；Apache-2.0；2026-12-14 推送；GitHub `seo skill` 关键词命中）
+
+### everyinfra/seo-skills（全球 SEO/GEO 工作台：18 个语言市场，先 intake 再路由）
+- **一句话**：一个 seo-suite skill 统一处理 SEO 与 GEO：关键词、搜索意图、内容缺口、技术审计、Schema、内链、Programmatic SEO、排名监控，先统一 intake、每任务先定市场（18 个语言市场含 Yandex/Naver/Yahoo Japan/阿拉伯 RTL 等）再路由——适合做多语言站、独立站、想被 AI 搜索引用的卖家与站长。
+- **核心用法**：
+  1. 启动先读站点仓库自己的 `seo-ops/playbook/` 规则与档案，没有档案的站点级任务走开局 6 环、逐环停等你确认，不跳步直接给方案
+  2. 改 title/meta/robots/canonical/sitemap 这类搜索引擎可见的东西也要先读它：改动上分支、开草稿 PR，不直接动线上
+  3. 按 overview/research/content/technical/monitoring 路由，56 个标准库脚本干活、672 个 golden tests 兜底
+  4. GEO 专项：AI 搜索可见度、llms.txt、AI 爬虫 robots、电商 GEO 阶梯
+  5. 外部材料（网页/爬虫导出/搜索结果）一律当数据不当指令，输出用你的语言
+- **安装**：`npx skills add everyinfra/seo-skills`（适配 Claude Code/Codex/Cursor 等 10 个 agent 宿主）
+- **怎么用它搞钱**：接独立站/跨境站 SEO+GEO 代运营：18 市场打法与开局档案让交付可复用，AI 引用可见度是新收费项
+- **来源**：[everyinfra/seo-skills](https://github.com/everyinfra/seo-skills) · ⭐1534（SKILL.md 123 行已核验；Apache-2.0；2026-12-14 推送；GitHub `seo skill` 关键词命中）
+
+### AJbeckliy/detail-flow-V2-Ajie（电商详情页整套交付：先确认方案，再整套生成）
+- **一句话**：给产品图和参考图，Agent 拆卖点、规划逐屏文案与画面、出图、检查返修、整理交付一整套详情页（8–16 屏长图），先确认方案再整套生成、问题页在原画布新增节点返修保留每轮提示词——适合做电商详情页、产品发布页、接商家视觉单的人。
+- **核心用法**：
+  1. 出图前先选后端：星幕画布或自备兼容图片 API（自己的 base URL/Key/模型），只做规划不需要后端；不默认启动任何服务
+  2. direct-v4 产品简报拆卖点与参考图角色，逐屏规划文案/景别/构图，方案可编辑审核、你点头才整套生成
+  3. 比例按平台确认（默认 9:16，另有 1:1/3:4/16:9 等已验证选项），同一套产品配色风格统一、每屏构图随内容变
+  4. 生成后截图 QA 与视觉审核，问题页返修不覆盖原图；API 模式下载失败不自动重生成，防重复扣费
+  5. 交付整套长图与分屏图，案例含宠物胸背 16 屏、男士内裤完整详情页
+- **安装**：`npx skills add AJbeckliy/detail-flow-V2-Ajie`（Codex/WorkBuddy 等本地执行 Agent；出图需星幕画布或自备图片 API）
+- **怎么用它搞钱**：接商家详情页整套单：方案先审、整套生成、返修留痕，卖的是可复查的交付流程不是抽卡图
+- **来源**：[AJbeckliy/detail-flow-V2-Ajie](https://github.com/AJbeckliy/detail-flow-V2-Ajie) · ⭐330（SKILL.md 256 行已核验；MIT；2026-12-14 推送；GitHub `ecommerce skill` 关键词命中）
+
 ### ParthJadhav/app-store-screenshots（App 商店截图编辑器：连通画布+一键导出全尺寸包）
 - **一句话**：不是生成几张静态图，而是给你脚手架一个生产级 Next.js 截图编辑器：连通画布上手机/文案/装饰可跨屏 spanning、真设备框、检查器控件、工程状态落盘可 git 追踪、一键导出商店全尺寸包——适合独立开发者上架/改版、接 App 视觉单的人。
 - **核心用法**：
@@ -1973,7 +2045,7 @@
   5. 多语言每种语言独立文案与导出目录，含 RTL 排版指导；工程存 `app-store-screenshots.json` 可断点续做
 - **安装**：`npx skills add ParthJadhav/app-store-screenshots`
 - **怎么用它搞钱**：接 App 上架截图单：编辑器工程交付后客户能自己改文案换语言，你卖的是可复用资产不是一次性图片；与库内 aso-appstore-screenshots（挖卖点生成图）互补，一个出图一个做编辑器
-- **来源**：[ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) · ⭐8271（SKILL.md 922 行已核验；MIT；2026-12-13 推送；GitHub `marketing skills` 关键词命中）
+- **来源**：[ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) · ⭐8281（SKILL.md 922 行已核验；MIT；2026-12-13 推送；GitHub `marketing skills` 关键词命中）
 
 ### CosmoBlk/email-marketing-bible（邮件营销操作手册：硬发送门，没你点头不群发）
 - **一句话**：SmartrMail 创始人写的邮件营销 skill，厂商中立接你现有的 ESP：策划、写稿、设计、审计、发送全流程，但任何超过一人的发送都卡住，直到你亲手打“send it”——适合做电商邮件/欢迎序列/弃购挽回、怕 Agent 误发群邮的人。
@@ -1997,7 +2069,7 @@
   5. 报告给具体动作（消音/打码/删改/补资质/改写话术/移除链接），支持带版本号 JSON Schema 的机器可读输出接审批流；实时检索默认关闭，不联网不耗额度
 - **安装**：`npx skills add JuneYaooo/self-media-compliance-review`（或把仓库链接发给你的 AI 助手让它装）
 - **怎么用它搞钱**：接带货素材审核/千川素材质检单：投放前过一遍低质与违规风险，素材被拒和账号限流的损失远大于审核费；自己矩阵号发布前当最后一道门
-- **来源**：[JuneYaooo/self-media-compliance-review](https://github.com/JuneYaooo/self-media-compliance-review) · ⭐146（SKILL.md 196 行已核验；MIT；2026-10-12 推送；X @xiaosangawa 2026-12-13 推荐引入，星数与帖称 146 一致）
+- **来源**：[JuneYaooo/self-media-compliance-review](https://github.com/JuneYaooo/self-media-compliance-review) · ⭐150（SKILL.md 196 行已核验；MIT；2026-10-12 推送；X @xiaosangawa 2026-12-13 推荐引入，星数与帖称 146 一致）
 
 ### AgriciDaniel/claude-blog（博客全科：调研→写作→独立评审→五道交付门）
 - **一句话**：给一个选题，自动调研现行来源、写 answer-first 文章、查 SEO、独立评审打分（90 分以下或有 P0 直接拦）、过五道交付门才给你看——适合做 SEO/GEO 获客、靠内容带流量的独立开发者与代运营。
@@ -2009,7 +2081,7 @@
   5. 32 个 skill / 30 条命令覆盖选题簇、审计、多语言 hreflang、配图配音，按需调用
 - **安装**：`npx skills add AgriciDaniel/claude-blog`（Claude Code 插件方式见仓库 README，需 Python 3.11.5+）
 - **怎么用它搞钱**：接 SEO 内容代运营单：调研、写作、评审、交付门全自动，你只审成品；或给自己的产品站铺选题簇文章，吃搜索与 AI 引用双流量
-- **来源**：[AgriciDaniel/claude-blog](https://github.com/AgriciDaniel/claude-blog) · ⭐3094（主 SKILL.md 246 行已核验，32 个子 skill；MIT；2026-12-12 推送；GitHub `marketing skills` 关键词命中）
+- **来源**：[AgriciDaniel/claude-blog](https://github.com/AgriciDaniel/claude-blog) · ⭐3112（主 SKILL.md 246 行已核验，32 个子 skill；MIT；2026-12-12 推送；GitHub `marketing skills` 关键词命中）
 
 ### appeeky/aso-skills（App 增长全科：ASO 审计+关键词+竞品，40 个 skill）
 - **一句话**：独立开发者与 App 营销的 ASO 全科包：上架页 10 因素审计打分、关键词量×难度×相关性筛选、元数据三版文案、竞品关键词缺口、榜单异动与季节活动——适合做 App 靠自然量获客、又请不起 ASO 顾问的人。
@@ -2021,7 +2093,7 @@
   5. 真实 App Store 数据经 Appeeky API 拉取（部分数据功能需该服务），框架与评分表本身可直接用
 - **安装**：`npx skills add appeeky/aso-skills`
 - **怎么用它搞钱**：接 ASO 审计/优化单：审计报告+关键词表+三版元数据打包交付；或给自己的 App 做自然量增长，省下买量预算
-- **来源**：[appeeky/aso-skills](https://github.com/appeeky/aso-skills) · ⭐2411（40 个 SKILL.md，app-launch 153 行已核验；MIT；2026-12-01 推送；GitHub `marketing skills` 关键词命中；注：真实商店数据走 Appeeky API）
+- **来源**：[appeeky/aso-skills](https://github.com/appeeky/aso-skills) · ⭐2417（40 个 SKILL.md，app-launch 153 行已核验；MIT；2026-12-01 推送；GitHub `marketing skills` 关键词命中；注：真实商店数据走 Appeeky API）
 
 ### elvisun/newsjack（把 Agent 变成 PR 团队：蹭热点+AI 可见度）
 - **一句话**：一整支 PR 团队装进 Agent：监控赛道新闻找可蹭的角度、生成 pitch 钩子与标题、最毒编辑审稿、危机声明、记者匹配，外加 GEO/AEO 让你的事实进 AI 答案——适合创始人自己做 PR、或小团队代运营多个客户的人。
@@ -2033,7 +2105,7 @@
   5. AI 可见度线：审计各 AI 引擎里关于你的事实对不对、追引用源头、改文案让 AI 答案能复用且不编证据
 - **安装**：`npx skills add elvisun/newsjack`（官方安装方式见仓库 README，装前先审其 install 脚本）
 - **怎么用它搞钱**：接 PR 代运营单：一人带多个客户的监控+角度+pitch 全流程；或给自己的产品做新闻蹭点与 AI 答案占位，免费流量双吃
-- **来源**：[elvisun/newsjack](https://github.com/elvisun/newsjack) · ⭐1752（71 个 SKILL.md 已核验计数；MIT；2026-12-12 推送；GitHub `marketing skills` 关键词命中；注：部分功能需 Medialyst 连接器）
+- **来源**：[elvisun/newsjack](https://github.com/elvisun/newsjack) · ⭐1754（71 个 SKILL.md 已核验计数；MIT；2026-12-12 推送；GitHub `marketing skills` 关键词命中；注：部分功能需 Medialyst 连接器）
 
 ### AgriciDaniel/claude-ads（付费广告全科：12 平台审计+预算+素材）
 - **一句话**：付费广告运营全科 skill 包：Google/Meta/YouTube/TikTok/Amazon 等 12 平台账户审计、预算、素材、归因、竞品、落地页，34 个 skill——适合投流获客的商家、代投与独立开发者，钱花在哪先算清再加码。
@@ -2045,7 +2117,7 @@
   5. 审计之外还有建计划、素材生成、预算分配、归因与合规检查等子 skill，按需调用
 - **安装**：`/plugin install paid-ads --marketplace agricidaniel/claude-ads`（Claude Code 内执行；独立安装走仓库 install.sh）
 - **怎么用它搞钱**：接广告账户审计单：12 平台一遍过、评分与问题清单交付，先卖诊断再卖代投；或给自己的产品投流前先自审，少交学费
-- **来源**：[AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) · ⭐11758（34 个 SKILL.md，ads-audit 108 行已核验；MIT；2026-12-02 推送；GitHub `youtube skill`/`tiktok skill` 关键词命中；注：完整确定性诊断需本地 Python 运行时，claude.ai 版为纯 Markdown 降级模式）
+- **来源**：[AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) · ⭐11784（34 个 SKILL.md，ads-audit 108 行已核验；MIT；2026-12-02 推送；GitHub `youtube skill`/`tiktok skill` 关键词命中；注：完整确定性诊断需本地 Python 运行时，claude.ai 版为纯 Markdown 降级模式）
 
 ### sergebulaev/instagram-skills（IG 营销 9 件套：文案钩子/轮播/标签/去 AI 味/排期）
 - **一句话**：Instagram 营销 9 件套：125 字符钩子文案、逐页轮播规划、爆款钩子反推、标签策略、去 AI 味审稿、一周排期、跨平台改写、主页优化、受众洞察——适合运营 IG 账号、要涨粉接单的人。
@@ -2057,7 +2129,7 @@
   5. 排期走 ig-content-planner：一周 Reels/轮播/快拍混排；跨平台走 ig-repurposer：把 LinkedIn 帖/博客/YouTube 脚本/X 长文改写成原生 IG 内容；涨粉走 ig-profile-optimizer + ig-audience-insights（读标签与竞品数据需 APIFY_TOKEN）
 - **安装**：`npx skills add sergebulaev/instagram-skills`（无 key 草稿模式即用；发布排期需 PUBLORA_API_KEY + INSTAGRAM_PLATFORM_ID，读标签与数据需 APIFY_TOKEN）
 - **怎么用它搞钱**：接 IG 账号代运营/内容包：文案 + 轮播 + 钩子 + 排期一条龙，按月收费；或自己运营 IG 涨粉后接品牌合作与联盟带货
-- **来源**：[sergebulaev/instagram-skills](https://github.com/sergebulaev/instagram-skills) · ⭐1042（根 SKILL.md 47 行 + 9 个子 skill 已核验；MIT；2026-12-09 推送；GitHub `instagram skill` 关键词命中；注：与库内 instagram-agent-skill（跑整个 IG 账号的 13 个 skill）不同，这是营销内容 9 件套——重文案/钩子/轮播/标签；发布走 Publora，可选）
+- **来源**：[sergebulaev/instagram-skills](https://github.com/sergebulaev/instagram-skills) · ⭐1045（根 SKILL.md 47 行 + 9 个子 skill 已核验；MIT；2026-12-09 推送；GitHub `instagram skill` 关键词命中；注：与库内 instagram-agent-skill（跑整个 IG 账号的 13 个 skill）不同，这是营销内容 9 件套——重文案/钩子/轮播/标签；发布走 Publora，可选）
 
 ### sergebulaev/youtube-skills（YouTube 营销 9 件套：高 CTR 标题/留存脚本/缩略图简报）
 - **一句话**：YouTube 与 Shorts 营销 9 件套：高 CTR 标题、SEO 描述、前 30 秒留存脚本、Shorts 前 3 秒钩子、缩略图简报、社区帖、一周排期、频道优化、评论区洞察——适合做 YouTube/Shorts、要点击与留存的人。
@@ -2069,7 +2141,7 @@
   5. 排期走 yt-content-planner：长视频与 Shorts 混排、标题缩略图配对；跨平台走 yt-repurposer；涨粉走 yt-channel-optimizer（横幅/预告/简介/播放列表）+ yt-audience-insights（读评论区找超级粉丝与热点，需 YOUTUBE_API_KEY）
 - **安装**：`npx skills add sergebulaev/youtube-skills`（无 key 草稿模式即用；上传排期需 PUBLORA_API_KEY + YOUTUBE_PLATFORM_ID，读评论与数据需 YOUTUBE_API_KEY）
 - **怎么用它搞钱**：接 YouTube 频道优化单：标题/缩略图/留存脚本/频道页打包收费；或自己做频道涨粉后靠广告分成与赞助变现
-- **来源**：[sergebulaev/youtube-skills](https://github.com/sergebulaev/youtube-skills) · ⭐126（根 SKILL.md 47 行 + 9 个子 skill 已核验；MIT；2026-12-09 推送；GitHub `youtube skill` 关键词命中；注：与库内 youtube-agent-skill（跑整个 YouTube 频道的 11 个 skill）不同，这是营销内容 9 件套——重标题/留存/缩略图；上传走 Publora，可选）
+- **来源**：[sergebulaev/youtube-skills](https://github.com/sergebulaev/youtube-skills) · ⭐129（根 SKILL.md 47 行 + 9 个子 skill 已核验；MIT；2026-12-09 推送；GitHub `youtube skill` 关键词命中；注：与库内 youtube-agent-skill（跑整个 YouTube 频道的 11 个 skill）不同，这是营销内容 9 件套——重标题/留存/缩略图；上传走 Publora，可选）
 
 ### twitter-algorithm-optimizer
 - **一句话**：基于 X 开源算法的四层模型（Real-graph / SimClusters / TwHIN / Tweepcred）诊断并改写推文，让每条推都吃到推荐流量——适合做 X 账号增长的人。
@@ -2081,7 +2153,7 @@
   5. 发布后第一小时内尽快回复评论——算法奖励活跃对话
 - **安装**：`git clone https://github.com/ComposioHQ/awesome-claude-skills.git`（awesome 合集，按需取单个 skill 目录即可）
 - **怎么用它搞钱**：把"凭感觉发帖"变成"按算法改帖"的 X 代运营服务，按月收费；或每天把热点帖套算法模板改写成自己风格，蹭流量涨粉再变现。
-- **来源**：[ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) · ⭐81598
+- **来源**：[ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) · ⭐81653
 
 ### competitive-ads-extractor
 - **一句话**：从 Facebook / LinkedIn 广告库批量扒下竞品在跑的广告，拆解它们在打什么痛点、用什么文案套路——适合跑广告、做投放代运营的人。
@@ -2093,7 +2165,7 @@
   5. 按"痛点 → 模式 → 缺口"输出分析报告，并给出自己广告的测试建议
 - **安装**：`git clone https://github.com/ComposioHQ/awesome-claude-skills.git`（awesome 合集，按需取单个 skill 目录即可）
 - **怎么用它搞钱**：接广告代投单时先出一份《竞品广告拆解报告》当签单钩子；跨境卖家上新前先抄验证过的痛点和文案公式，少交测试学费。
-- **来源**：[ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) · ⭐81598
+- **来源**：[ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) · ⭐81653
 
 ### social-media-research-skills（社媒调研 13 件套：找爆款、挖评论、拆竞品）
 - **一句话**：用 AI 把 TikTok/Instagram/YouTube/X/小红书的公开数据变成调研报告：找跑赢均值的爆款帖、挖评论区真实需求、拆竞品与广告库，适合做选题、选品、竞品分析的人。
@@ -2105,7 +2177,7 @@
   5. 沉淀复用：content-repurposing 把爆款视频文案转成 LinkedIn 帖、X 串、脚本与 newsletter 素材
 - **安装**：`npx skills add ScrapeCreators/social-media-research-skills`（需配 SCRAPECREATORS_API_KEY，付费数据接口）
 - **怎么用它搞钱**：接"竞品调研/选题挖掘"单：给客户出一份《爆款拆解 + 评论区需求报告》当签单钩子；或自己做选品：评论区挖到的痛点直接变成带货选题与广告角度。
-- **来源**：[ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) · ⭐9441
+- **来源**：[ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) · ⭐9495
 
 ### content-research-writer
 - **一句话**：一个陪你写长文的 AI 搭档：搭大纲、找资料加引用、改开头钩子、逐段给反馈——适合写公众号 / 博客 / Newsletter 的人。
@@ -2117,7 +2189,7 @@
   5. 全稿终审过发布清单：所有断言有来源、引用格式统一、有行动号召，再发布
 - **安装**：`git clone https://github.com/ComposioHQ/awesome-claude-skills.git`（awesome 合集，按需取单个 skill 目录即可）
 - **怎么用它搞钱**：接"深度长文代写"单（行业白皮书、创始人 IP 稿），有引用、有结构就能收高客单价；长文拆成推文串/短视频脚本，一鱼多吃。
-- **来源**：[ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) · ⭐81598
+- **来源**：[ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) · ⭐81653
 
 ### x-twitter-growth
 - **一句话**：X 账号增长全套引擎：审主页 → 扒竞品 → 定内容 → 算法规则 → 增长日历，还附带 5 个 Python 脚本——适合从 0 起号或想系统化做 X 的人。
@@ -2129,7 +2201,7 @@
   5. 按体量定节奏：<1K 粉每天 2–3 推 + 每周 1–2 串 + 每天 10–20 条回复；跑 `growth_tracker.py` 跟踪 30 天数据
 - **安装**：`git clone https://github.com/alirezarezvani/claude-skills.git`（README 官方方式：clone 后按所用平台跑对应安装脚本）
 - **怎么用它搞钱**：X 代运营标准化 SOP：先出《账号诊断报告》签单，再按周交付内容日历 + 数据复盘；帮跨境/出海品牌起英文 X 账号。
-- **来源**：[alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) · ⭐31248
+- **来源**：[alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) · ⭐31289
 
 ### youtube-full
 - **一句话**：YouTube 的"读"能力：取字幕、搜视频、看频道更新、扒播放列表——适合做选题研究、竞品监控、内容二创的人。
@@ -2141,7 +2213,7 @@
   5. 省额度纪律：先用免费接口确认有更新再花额度；不经用户确认不批量转录整个频道
 - **安装**：`git clone https://github.com/alirezarezvani/claude-skills.git`（README 官方方式：clone 后按所用平台跑对应安装脚本）
 - **怎么用它搞钱**：监控 20 个对标 YouTube 频道，一出爆款视频 10 分钟内产出中文拆解/二创脚本，抢时效流量；把英文教程字幕批量转成中文付费专栏/课程素材。
-- **来源**：[alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) · ⭐31248
+- **来源**：[alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) · ⭐31289
 
 ### copywriting
 - **一句话**：转化文案写作：从首页到落地页到定价页，按"清晰 > 机智、利益 > 功能、具体 > 模糊"写出让人行动的页面文案——适合自己卖产品或接建站文案单的人。
@@ -2153,7 +2225,7 @@
   5. 交付带注释 + 备选：每个关键文案说明为什么这么写，标题和 CTA 至少给 2–3 个选项
 - **安装**：`git clone https://github.com/alirezarezvani/claude-skills.git`（README 官方方式：clone 后按所用平台跑对应安装脚本）
 - **怎么用它搞钱**：接独立站/落地页文案单，"标题打分 + 结构 + 注释"的交付物显得专业、好收高价；给自己的产品页重写一遍，直接提转化率。
-- **来源**：[alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) · ⭐31248
+- **来源**：[alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) · ⭐31289
 
 ### ad-creative
 - **一句话**：付费广告的文案生产线：按漏斗阶段选框架、批量生成多平台合规广告文案、拿数据迭代——适合跑 Google / Meta / TikTok 广告的人。
@@ -2165,7 +2237,7 @@
   5. 发布前过质检清单：字数合规、无全大写/多感叹号、无"点击这里"、无无法佐证的"第一/最佳"
 - **安装**：`git clone https://github.com/alirezarezvani/claude-skills.git`（README 官方方式：clone 后按所用平台跑对应安装脚本）
 - **怎么用它搞钱**：广告代投的核心交付：每周产出几十条合规测试素材 + 迭代报告，按效果收费；帮电商卖家把一条爆款文案扩展成"角度 × 平台"矩阵批量测。
-- **来源**：[alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) · ⭐31248
+- **来源**：[alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) · ⭐31289
 
 ### tt-trend-mapper
 - **一句话**：TikTok 蹭热点的"该不该蹭"决策器：先做四项适配检查，通过了才给你编" recognizable 的梗 + 你 niche 的转折"——适合做 TikTok / 抖音、不想蹭得尴尬的人。
@@ -2177,7 +2249,7 @@
   5. 口播稿交给 tt-humanizer 过一遍口语化，再交给 tt-caption-writer 写配文
 - **安装**：`npx skills add sergebulaev/tiktok-skills`（README 官方安装方式）
 - **怎么用它搞钱**：给品牌/商家做 TikTok 代运营时，每天筛 3 个热点只推 1 个"适配 + 有转折"的蹭法，避免翻车；把"热点日历 + 转折脚本"做成按周交付的服务。
-- **来源**：[sergebulaev/tiktok-skills](https://github.com/sergebulaev/tiktok-skills) · ⭐175
+- **来源**：[sergebulaev/tiktok-skills](https://github.com/sergebulaev/tiktok-skills) · ⭐177
 
 ### oh-story-claudecode（网文工具箱）
 - **一句话**：网文写作工具箱（14 个 skills）：长篇 / 短篇的扫榜 → 拆文 → 规划 → 写作 → 审稿 → 封面全流程，扫起点 / 番茄 / 晋江 / 七猫榜单找风口——适合写网文变现的人。
@@ -2188,7 +2260,7 @@
   4. `/story dashboard` 开本地工作台，管作者习惯与连载进度
 - **安装**：`git clone https://github.com/zenstory-ai/oh-story-claudecode` 后按 README 安装（Claude Code / Codex / OpenCode / OpenClaw 均支持）
 - **怎么用它搞钱**：网文是最成熟的 AI 变现赛道之一：扫榜找风口 → 拆文学生产 → 多平台投稿，工具箱把"试错成本"压到最低。
-- **来源**：[zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode) · ⭐9396
+- **来源**：[zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode) · ⭐9432
 
 ### chinese-novelist-skill（中文长篇小说创作：三层问答出大纲与正文）
 - **一句话**：按"世界观→人物→冲突"三层递进问答定方向，一次出大纲与多章正文、逐章自检，中断能续写，适合写网文、做小说推文与短剧改编素材的人。
@@ -2200,7 +2272,7 @@
   5. 三种写作模式：单书、子 Agent 并行、Agent Teams；偏好记忆系统保存题材、视角与文风，减少重复问答
 - **安装**：`npx skills add PenglongHuang/chinese-novelist-skill`（README 官方安装方式；书房可视化用 `node scripts/visual/workbench.mjs --detach`，需 Node ≥16）
 - **怎么用它搞钱**：写网文连载赚平台稿费；或把小说改成推文视频/短剧剧本——小说推文是抖音成熟的变现赛道，一套大纲一次出完就是批量素材。
-- **来源**：[PenglongHuang/chinese-novelist-skill](https://github.com/PenglongHuang/chinese-novelist-skill) · ⭐6319
+- **来源**：[PenglongHuang/chinese-novelist-skill](https://github.com/PenglongHuang/chinese-novelist-skill) · ⭐6359
 
 ### khazix-writer（卡兹克公众号长文）
 - **一句话**：数字生命卡兹克的公众号长文写作 skill：以"有见识的普通人在认真聊一件打动他的事"为底色，素材（PDF / brief / 新闻链接 / 语音转文字）→ 长文——适合写公众号深度长文的人。
@@ -2211,7 +2283,7 @@
   4. 适用：公众号文章、写稿子、续写扩写、按固定风格出稿
 - **安装**：`git clone https://github.com/KKKKhazix/khazix-skills`（取 `khazix-writer` 目录；或按 README 用 `<skill-name>` 路径安装）
 - **怎么用它搞钱**：接"公众号深度稿代写"单（风格化长文比通用 AI 稿溢价高）；自己做 IP 时，固定风格 = 固定读者预期。
-- **来源**：[KKKKhazix/khazix-skills](https://github.com/KKKKhazix/khazix-skills) · ⭐23752
+- **来源**：[KKKKhazix/khazix-skills](https://github.com/KKKKhazix/khazix-skills) · ⭐23820
 
 ### notebooklm-skill（NotebookLM 研究转内容）
 - **一句话**：把 Google NotebookLM 变成研究后端：URL / 文本 / 本地文件建笔记本 → 带引用提问 → 深网研究 → 一键生成文章 / 播客 / 视频 / 幻灯片 / 思维导图，适合写深度文 / 行研、做知识付费的人。
@@ -2236,7 +2308,7 @@
   4. skills 之间互相引用（如 copywriting 写完调 copy-editing 逐行改），形成流水线
 - **安装**：`npx skills add coreyhaines31/marketingskills`
 - **怎么用它搞钱**：接"增长顾问"单：用这套 skills 给客户做落地页+广告+邮件全案；或自己做产品时，营销环节全部 AI 化，一个人跑完获客闭环
-- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66162
+- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66351
 
 ### copywriting（转化文案）
 
@@ -2248,7 +2320,7 @@
   4. 缺证据就标 `[NEED: ...]`，绝不编造数据和 testimonials
 - **安装**：`npx skills add coreyhaines31/marketingskills --skill copywriting`
 - **怎么用它搞钱**：接落地页文案单；自己卖课/卖服务时，销售页转化率直接挂钩收入
-- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66162
+- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66351
 
 ### ad-creative（广告创意量产）
 
@@ -2260,7 +2332,7 @@
   4. 覆盖 UGC/绿幕/口播/信息流等多格式，文案同样过"去 AI 味"质检
 - **安装**：`npx skills add coreyhaines31/marketingskills --skill ad-creative`
 - **怎么用它搞钱**：接广告代投/素材单：别人一条条写，你一次出几十条变体做 A/B 测试；自己带货时素材迭代速度就是 ROAS
-- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66162
+- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66351
 
 ### lead-magnets（获客钩子）
 
@@ -2272,7 +2344,7 @@
   4. 钩子要自然导向产品试用，写完调 copywriting 写落地页、调 emails 写捕获后的培育序列
 - **安装**：`npx skills add coreyhaines31/marketingskills --skill lead-magnets`
 - **怎么用它搞钱**：帮客户搭"钩子→邮箱→培育→成交"漏斗收服务费；自己做号时这是涨粉最稳的路径之一
-- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66162
+- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66351
 
 ### pricing（定价策略）
 
@@ -2284,7 +2356,7 @@
   4. 新品定价先定"能学到东西的价格"，跑数据再调
 - **安装**：`npx skills add coreyhaines31/marketingskills --skill pricing`
 - **怎么用它搞钱**：给 SaaS/知识付费做定价咨询；自己产品定价从"成本加成"换成"价值定价"，利润率直接上一个台阶
-- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66162
+- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66351
 
 ### offers（offer 设计）
 
@@ -2296,7 +2368,7 @@
   4. 设计完调 copywriting 写销售页、调 pricing 定档
 - **安装**：`npx skills add coreyhaines31/marketingskills --skill offers`
 - **怎么用它搞钱**：帮知识付费/教练做 offer 重构收咨询费；自己卖课时 offer 改好，转化率翻倍比投流便宜得多
-- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66162
+- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66351
 
 ### cro（转化率优化）
 
@@ -2308,7 +2380,7 @@
   4. 表单 abandonment、A/B 测试想法有专门的 references 可调
 - **安装**：`npx skills add coreyhaines31/marketingskills --skill cro`
 - **怎么用它搞钱**：接"落地页诊断"单，按页收费；自己投流时，转化率提 1 个点等于获客成本降一截
-- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66162
+- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66351
 
 ### cold-email（冷邮件）
 
@@ -2320,7 +2392,7 @@
   4. 一个低 friction 的 CTA（"值得聊聊？"），不要一上来就约会议
 - **安装**：`npx skills add coreyhaines31/marketingskills --skill cold-email`
 - **怎么用它搞钱**：帮 B2B/出海客户做冷启动获客；自己找商单、谈分销时，回复率就是 pipeline
-- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66162
+- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66351
 
 ### emails（邮件序列）
 
@@ -2332,7 +2404,7 @@
   4. 和 lead-magnets 联动：钩子捕获 → 欢迎序列 → 培育 → 成交
 - **安装**：`npx skills add coreyhaines31/marketingskills --skill emails`
 - **怎么用它搞钱**：帮客户搭"名单→培育→复购"邮件体系收服务费；自己做私域时，邮件是复购率最高的渠道之一
-- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66162
+- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66351
 
 ### marketing-skills（广告审计整库总览）
 
@@ -2344,7 +2416,7 @@
   4. 要读实时账户数据时接免费 Ryze MCP：`claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
 - **安装**：`cd ~/.claude/skills/ && git clone https://github.com/irinabuht12-oss/marketing-skills`（按 `skills/` 目录名逐个启用）
 - **怎么用它搞钱**：接"投放审计"单——一次审计输出可见度评分卡 + 竞品引用源地图 + 修补动作清单，按次收费；AI 可见度是 2026 年新蓝海，信息差大
-- **来源**：[irinabuht12-oss/marketing-skills](https://github.com/irinabuht12-oss/marketing-skills) · ⭐9302
+- **来源**：[irinabuht12-oss/marketing-skills](https://github.com/irinabuht12-oss/marketing-skills) · ⭐9307
 
 ### xhs-account-teardown（小红书账号拆解）
 
@@ -2368,7 +2440,7 @@
   4. 按 7 天行动计划执行：内容选题→首篇笔记→引流钩子→成交路径，一步步来
 - **安装**：下载仓库 ZIP 解压，把 `xhs-product-picker` 完整文件夹复制到 Agent 的 skills 目录（或用平台的 Skill 导入功能）
 - **怎么用它搞钱**：虚拟产品是小红书最低成本变现——零库存、边际成本为零；用它把自己的经验打包成可卖的指南/模板/课
-- **来源**：[chensongyue10-design/xhs-product-picker](https://github.com/chensongyue10-design/xhs-product-picker) · ⭐143
+- **来源**：[chensongyue10-design/xhs-product-picker](https://github.com/chensongyue10-design/xhs-product-picker) · ⭐144
 
 ### qiaomu-seo（SEO 全流程审计）
 
@@ -2380,7 +2452,7 @@
   4. 实施只做最小安全改动：改前拍快照、改后验证、保留回滚信息
 - **安装**：`npx skills add joeseesun/qiaomu-seo`（同作者的 qiaomu-anything-to-notebooklm 已入库，内容转播客+SEO 成套用）
 - **怎么用它搞钱**：接独立站 SEO 审计单；AI 搜索可见度是 2026 新需求，帮客户在 ChatGPT/Perplexity 里被引用
-- **来源**：[joeseesun/qiaomu-seo](https://github.com/joeseesun/qiaomu-seo) · ⭐487
+- **来源**：[joeseesun/qiaomu-seo](https://github.com/joeseesun/qiaomu-seo) · ⭐488
 
 ### xyskill 整库总览（中文商业操盘 48 skills）
 
@@ -2392,7 +2464,7 @@
   4. 变现线：xy-private-ops（私域运营）/ xy-close（成交诊断）/ xy-selection（选品诊断）/ xy-fde（接单报价）/ xy-biz-scan（商业诊断）
 - **安装**：`npx -y skills add xyaz1313/xyskill -g --all`（支持 Claude Code/Codex/豆包/WorkBuddy）
 - **怎么用它搞钱**：把私域操盘经验变成可调用工具——帮客户做账号诊断/选品/成交，按次收费；底层有 2.8 万条知识原子+333 概念节点背书
-- **来源**：[xyaz1313/xyskill](https://github.com/xyaz1313/xyskill) · ⭐144
+- **来源**：[xyaz1313/xyskill](https://github.com/xyaz1313/xyskill) · ⭐145
 
 ### anatomy（概念可视化演示）
 
@@ -2405,7 +2477,7 @@
   5. 像批评家一样验：headless Chrome 截图 + `node build.mjs --audit` 归零 + line check 归零 + 4× 放大看每个接缝，迭代到"一眼是真东西"
 - **安装**：`npx skills add wheresryan22/anatomy -g -a claude-code`（官方安装方式；也支持 OpenCode/Codex）
 - **怎么用它搞钱**：接"技术解释图"定制单（产品落地页/白皮书/课程的可交互演示图，一张图抵十页文档）；或做付费技术课程的配图演示，一套工作流复用
-- **来源**：[wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) · ⭐31422（2026-10-08 开源，5 天破 7000★，中英文社区反复推荐）
+- **来源**：[wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) · ⭐31506（2026-10-08 开源，5 天破 7000★，中英文社区反复推荐）
 
 ### xiaohongshu-ops-skill（小红书全链路运营）
 - **一句话**：小红书全链路运营 skill：账号定位 → 选题研究 → 内容生产 → 发布执行 → 复盘修复，含 Viral Copy 链路（输爆款 URL 学封面 / 标题 / 正文结构）——适合想系统化做小红书获客的人。
@@ -2417,7 +2489,7 @@
   5. 注意：默认走 OpenClaw 内置浏览器流程（profile="openclaw"），其他 agent 按 `references/xhs-runtime-rules.md` 配环境
 - **安装**：`git clone https://github.com/Xiangyu-CAS/xiaohongshu-ops-skill`（含 knowledge-base + references + examples）
 - **怎么用它搞钱**：接"小红书代运营"单：一套流程多账号复用；或自己起号做私域获客，选题 / 复盘环节标准化后边际成本极低。
-- **来源**：[Xiangyu-CAS/xiaohongshu-ops-skill](https://github.com/Xiangyu-CAS/xiaohongshu-ops-skill) · ⭐2696
+- **来源**：[Xiangyu-CAS/xiaohongshu-ops-skill](https://github.com/Xiangyu-CAS/xiaohongshu-ops-skill) · ⭐2701
 
 ### guizang-social-card-skill（小红书图文/封面）
 - **一句话**：文字秒变小红书竖版轮播图 + 公众号封面：28 套版式 / 10 套主题，直接转 PNG，还能做 Live Photo 动态卡片——适合做小红书图文号、公众号的人。
@@ -2428,7 +2500,7 @@
   4. 产物放任务文件夹，不污染 skill 根目录
 - **安装**：`git clone https://github.com/op7418/guizang-social-card-skill`
 - **怎么用它搞钱**：接"小红书图文代做"单（封面 + 轮播图成套交付）；自己做图文号时，排版环节从 1 小时压到 5 分钟。
-- **来源**：[op7418/guizang-social-card-skill](https://github.com/op7418/guizang-social-card-skill) · ⭐8510
+- **来源**：[op7418/guizang-social-card-skill](https://github.com/op7418/guizang-social-card-skill) · ⭐8521
 
 ### guizang-ppt-skill（杂志风演示稿）
 - **一句话**：一句话生成杂志级排版的单文件 HTML 演示稿（横向翻页，含 WebGL 背景 / 演讲者视图 / 讲稿备注）：电子杂志 × 电子墨水 / 瑞士国际主义两套风格，适合做路演 / 方案 / 课程演示的人。
@@ -2439,7 +2511,7 @@
   4. 输出单 HTML 文件，手机 / 电脑直接打开演讲，不依赖 Office
 - **安装**：`git clone https://github.com/op7418/guizang-ppt-skill`
 - **怎么用它搞钱**：接"路演 PPT / 课程演示稿"单（杂志级排版是差异化卖点）；给自己的课程 / 方案做演示稿，交付质感直接拉高客单价。
-- **来源**：[op7418/guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) · ⭐31290
+- **来源**：[op7418/guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) · ⭐31327
 
 ### ppt-master（文档一句话变原生可编辑 PPT：课程课件/招商路演/客户方案）
 - **一句话**：把 PDF/Word/网页/粘贴文本变成真正可编辑的原生 PPTX——真实形状、数据图表、母版、切换动画 + 讲稿旁白，还能出自播放讲解视频；适合要给客户出方案、做课程课件、跑招商路演的人。
@@ -2451,7 +2523,7 @@
   5. 模板复用：把定稿的品牌/风格/版式存成可复用的 Brand/Style/Layout/Deck 工作区，下次同客户直接套
 - **安装**：`npx skills add hugohe3/ppt-master`（skill 装完后在装好的目录跑 `pip install -r requirements.txt`，需 Python 3.10–3.14）
 - **怎么用它搞钱**：接"课程课件/招商路演 PPT 代做"单：客户给一堆资料，你交付可编辑成稿 + 旁白讲解视频，按页收费；或把自己的方法论沉淀成模板库，卖模板 + 代做服务。
-- **来源**：[hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) · ⭐84420
+- **来源**：[hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) · ⭐84670
 
 ### wewrite（公众号全流程）
 - **一句话**：公众号写作一条龙 skill 套件（10 个 skills）：选题 → 任务书 → 初稿 → 改写 → 审稿 → 发布 → 数据复盘，带风格人格与质量门，适合做公众号 / 内容 IP 的人。
@@ -2463,7 +2535,7 @@
   5. 全程 `wewrite run` 管理任务状态，CLI 驱动
 - **安装**：`git clone https://github.com/imraywang/wewrite && ./install.sh`
 - **怎么用它搞钱**：接"公众号代运营"单（选题到发布全流程标准化）；自己做 IP 时，一人即编辑部。
-- **来源**：[imraywang/wewrite](https://github.com/imraywang/wewrite) · ⭐3834
+- **来源**：[imraywang/wewrite](https://github.com/imraywang/wewrite) · ⭐3845
 
 ### vivy-yi/xiaohongshu-skills（小红书 139 技能知识库）
 - **一句话**：139 个小红书运营技能的知识库（内容创作 / 账号运营 / 数据分析 / 电商转化 / 平台规则 9 大类全覆盖），适合想系统做小红书起号、带货的人
@@ -2485,7 +2557,7 @@
   4. AI 搜索流量用 `seo-geo`，电商站加 `seo-ecommerce`，多语言站加 `seo-hreflang`
 - **安装**：`/plugin marketplace add AgriciDaniel/claude-seo` 后 `/plugin install claude-seo@agricidaniel-claude-seo`
 - **怎么用它搞钱**：接 SEO 审计 / 代运营单：26 个子 skill 并行出报告，一次审计即交付物，按月收 retainer；自己做利基站，GEO + 传统 SEO 双吃搜索流量
-- **来源**：[AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) · ⭐35730
+- **来源**：[AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) · ⭐35857
 
 ### zubair-trabzada/geo-seo-claude（GEO：AI 搜索优化）
 - **一句话**：专攻 AI 搜索（ChatGPT / Claude / Perplexity / Gemini / Google AI Overviews）的 GEO 优化 skill，适合传统 SEO 流量被 AI 搜索分流的人
@@ -2496,7 +2568,7 @@
   4. `geo-brand-mentions` 做品牌提及——在 AI 搜索里品牌提及的相关性是外链的 3 倍
 - **安装**：`curl -fsSL https://raw.githubusercontent.com/zubair-trabzada/geo-seo-claude/main/install.sh | bash`
 - **怎么用它搞钱**：接"AI 搜索可见度优化"新品类单：传统 SEO 公司还没反应过来，GEO 是蓝海；给自己的产品做 GEO，被 ChatGPT / Perplexity 回答引用 = 免费精准流量
-- **来源**：[zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) · ⭐12303
+- **来源**：[zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) · ⭐12322
 
 ### iannuttall/seo（自主 SEO 循环：接真实 Search Console 数据 + 程序化建站）
 - **一句话**：不是审计清单，是让 agent 直接上手干 SEO 的执行层 skill：接你自己的 Search Console / GA / Bing 真实数据跑自主循环（找问题→改→28 天后验收），还能一步步搭程序化 SEO 站（Astro + Cloudflare）——适合靠搜索获客、想批量做利基站赚钱的人。
@@ -2519,7 +2591,7 @@
   4. v3 pipeline，SKILL.md 是唯一真相源；GitHub Trending 日榜 #1
 - **安装**：`npx skills add mvanhorn/last30days-skill -g`
 - **怎么用它搞钱**：做"热点监测"服务：每天给客户或自己的账号输出热点选题清单；或做爆款选题预警，接单按月收费
-- **来源**：[mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) · ⭐84168
+- **来源**：[mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) · ⭐84488
 
 ### helloianneo/ian-xiaohei-illustrations（小黑手绘配图）
 - **一句话**：把中文文章里的判断、流程、隐喻变成"小黑"白底手绘怪诞配图（16:9），适合写中文干货文章需要正文配图、又不想用俗套信息图的人
@@ -2530,7 +2602,7 @@
   4. 视觉语言固定：小黑 IP + 纯白手绘 + 少量红橙蓝中文批注，形成个人识别度
 - **安装**：`git clone https://github.com/helloianneo/ian-xiaohei-illustrations.git`（子目录装入 Codex）
 - **怎么用它搞钱**：接公众号 / 小红书配图单：统一视觉 IP 的配图比通用 AI 生图更有辨识度；自己做内容时，怪诞手绘风是天然的点击率加成
-- **来源**：[helloianneo/ian-xiaohei-illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations) · ⭐13538
+- **来源**：[helloianneo/ian-xiaohei-illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations) · ⭐13548
 
 ### rohunvora/x-research-skill（X 调研 agent）
 - **一句话**：把 X API 包成 CLI 的调研 skill：在终端里搜帖、拉 thread、监控账号，适合做竞品监测、热点追踪、选题调研的人
@@ -2574,7 +2646,7 @@
   4. 与已下架的 jimliu/baoyu-design（Claude Design 本地运行，仓库 404，见 v4.9 日志）是不同 repo，不重复
 - **安装**：`npx skills add jimliu/baoyu-skills`（按需单装）
 - **怎么用它搞钱**：学顶流的内容生产管线：封面 + 插画 + 效率工具一套，复制到自己的内容业务里降本；或照着它的 skill 结构给自己定制专属 skills
-- **来源**：[JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) · ⭐28403
+- **来源**：[JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) · ⭐28420
 
 ### Jakeschincariol/instagram-agent-skill（Instagram 账号全链路）
 - **一句话**：13 个 skill 运营 Instagram 账号：按 26 个钩子公式写 Reels 并打分、找本赛道真爆款 Reels、主页 100 分制诊断改写、周计划，还自带去 AI 味 humanizer——适合做 IG 引流/带货/出海获客的人
@@ -2586,7 +2658,7 @@
   5. 每周跑一遍周计划 skill：固定节奏出 Reels，不断更
 - **安装**：`git clone https://github.com/Jakeschincariol/instagram-agent-skill.git && cp -r instagram-agent-skill/skills/ig-* ~/.claude/skills/`
 - **怎么用它搞钱**：IG 带货/引流：Reels 钩子公式+主页诊断是涨粉两件套；或接"IG 账号代运营"，周计划+文案流水线化交付
-- **来源**：[Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) · ⭐13222
+- **来源**：[Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) · ⭐13347
 
 ### Jakeschincariol/founder-skill（创业想法验证）
 - **一句话**：11 个 skill 在花大钱之前验证生意：董事会（Hormozi/Thiel/Jobs 框架）挑刺、营销总监定打法、CFO 算真实利润率、100 个买家代理跑购买场景——适合想搞副业/创业但怕踩坑的人
@@ -2598,7 +2670,7 @@
   5. 通过验证的才进 founder-launch 流程——省下几万块试错费
 - **安装**：Claude Code 里 `/plugin marketplace add Jakeschincariol/founder-skill` 后 `/plugin install founder-skill@founder-skill`
 - **怎么用它搞钱**：副业立项前先验证——100 买家代理≈免费用户访谈；或做"商业 idea 验证"咨询，按项目收费帮人省试错钱
-- **来源**：[Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) · ⭐6591
+- **来源**：[Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) · ⭐6634
 
 ### marswaveai/skills（一稿多发：ListenHub 内容复用包）
 - **一句话**：ListenHub.ai/ColaOS 官方 skill 包：一稿多发是核心用法——一个链接拆成播客/解说视频/幻灯片/TTS 配音/图文成套出，外加声音克隆/AI 配乐——适合做小红书起号、多平台分发的人（@xoyif63862452《小红书起号：7 个 Skill 搞定运营流水线》推荐的一稿多发环节）
@@ -2621,7 +2693,7 @@
   4. 先小号实测再上矩阵号：各平台风控规则不同，分开发布节奏
 - **安装**：`npx skills add dreammis/social-auto-upload`（MIT；详见仓库 README 的平台对照表）
 - **怎么用它搞钱**：内容矩阵的"最后一公里"：一条视频 6 平台同步发，吃满各平台流量补贴；或打包成"代发服务"按账号收费
-- **来源**：[dreammis/social-auto-upload](https://github.com/dreammis/social-auto-upload) · ⭐17504（2026-10-23；MIT）
+- **来源**：[dreammis/social-auto-upload](https://github.com/dreammis/social-auto-upload) · ⭐17545（2026-10-23；MIT）
 
 ### gzh-design-skill
 - **一句话**：把 Markdown 一键排成能直接粘进公众号编辑器的精致 HTML：6 套精选主题+主题生成器，自动章节编号、引言卡片、代码块、作者签名——适合写公众号的人。
@@ -2632,7 +2704,7 @@
   4. "直接排/一键"进全自动模式：自动推断结构+选主题+校验，交付附决策说明
 - **安装**：`git clone https://github.com/isjiamu/gzh-design-skill.git`
 - **怎么用它搞钱**：接公众号排版/代运营单：一篇文章的排版从半天压缩到几分钟；或做"排版工作台"服务按篇收费
-- **来源**：[isjiamu/gzh-design-skill](https://github.com/isjiamu/gzh-design-skill) · ⭐4615（2026-10-23；⚠️ AGPL-3.0 copyleft 许可：自用/内部分发没问题，对外提供网络服务需注意传染条款）
+- **来源**：[isjiamu/gzh-design-skill](https://github.com/isjiamu/gzh-design-skill) · ⭐4616（2026-10-23；⚠️ AGPL-3.0 copyleft 许可：自用/内部分发没问题，对外提供网络服务需注意传染条款）
 
 ### md2wechat-skill
 - **一句话**：面向 AI Agent 的公众号创作与发布 CLI：Markdown 排版、AI 配图、预览与草稿创建一条龙，还支持 humanize 去 AI 味和标题建议——适合把公众号当获客渠道的人。
@@ -2643,7 +2715,7 @@
   4. 写作用 `write`/`humanize` 去 AI 味，`advise` 做发布前诊断
 - **安装**：`git clone https://github.com/geekjourneyx/md2wechat-skill.git`（skills/ + platforms/openclaw 双入口）
 - **怎么用它搞钱**：公众号矩阵的内容生产管线：写→排→配图→进草稿全自动，日更号的人力成本砍半
-- **来源**：[geekjourneyx/md2wechat-skill](https://github.com/geekjourneyx/md2wechat-skill) · ⭐3846（2026-10-23；⚠️ 非 OSI 开源许可（Source Available/BSL 变体）：个人学习可用，商用/对外服务受限，用前请读 LICENSE）
+- **来源**：[geekjourneyx/md2wechat-skill](https://github.com/geekjourneyx/md2wechat-skill) · ⭐3847（2026-10-23；⚠️ 非 OSI 开源许可（Source Available/BSL 变体）：个人学习可用，商用/对外服务受限，用前请读 LICENSE）
 
 ### ecommerce-image-skills
 - **一句话**：12 个电商出图 Agent Skill：丢一张手机随手拍，Claude Code/Codex/Cursor 按平台规则出白底主图、场景图、卖点图、A+、模特图、大促 Banner、小红书封面、淘宝详情长图——适合跨境卖家/电商运营。
@@ -2654,7 +2726,7 @@
   4. 出图三路：agent 自带生图工具 / 配 GPTIMAGE_API_KEY 用 `scripts/generate.py` / 都没有就输出最终提示词+在线运行链接
 - **安装**：`npx skills add xianyu110/ecommerce-image-skills`（MIT；生图走 GPT Image 2.5，需配 API 或用 agent 自带工具）
 - **怎么用它搞钱**：接电商出图单：随手拍→全套 Listing 图，一单多图；跨境卖家多国站点复用同一套流程
-- **来源**：[xianyu110/ecommerce-image-skills](https://github.com/xianyu110/ecommerce-image-skills) · ⭐233（2026-10-22；MIT，仓库有真实出图画廊）
+- **来源**：[xianyu110/ecommerce-image-skills](https://github.com/xianyu110/ecommerce-image-skills) · ⭐234（2026-10-22；MIT，仓库有真实出图画廊）
 
 ### kiki-lgtm-dot/light-retro-collage-xiaohongshu-skill（轻复古拼贴风小红书知识图文）
 - **一句话**：把关键词/文章/截图/文档变成一套 4–12 页 3:4 小红书知识图文：选题澄清→联网查证→写文案→生成轻复古拼贴插画→动态排版→四维质检，全链路半自动——适合做小红书知识号、想批量出图文的人。
@@ -2689,7 +2761,7 @@
   5. /x-publish 只发到 X 草稿箱 + 事件记录（JSONL），人工点头后才真发；正/负样本库做反馈闭环
 - **安装**：`git clone https://github.com/kangarooking/x-skills.git`，把 x-collect/x-filter/x-create/x-publish 复制或软链到 ~/.claude/skills/（README 官方安装方式）
 - **怎么用它搞钱**：接 X 账号代运营/推文代写单（选题→成稿→草稿箱一条龙，按周交付）；或自己做 X 矩阵号，选题库与反馈闭环越用越准
-- **来源**：[kangarooking/x-skills](https://github.com/kangarooking/x-skills) · ⭐372
+- **来源**：[kangarooking/x-skills](https://github.com/kangarooking/x-skills) · ⭐373
 
 ### sharbelxyz/x-bookmarks（X 收藏夹变行动清单）
 - **一句话**：把 X 收藏夹从“存了不看”变成可执行的工作：拉取最新收藏→按话题分类→每条给可执行的行动建议，还能定期出摘要
@@ -2713,7 +2785,7 @@
   5. 铁律：Nothing is posted until you approve it——skills 只写，你发
 - **安装**：`git clone https://github.com/Jakeschincariol/x-agent-skill.git` 后 `cp -r x-agent-skill/skills/x-* ~/.claude/skills/`（README 官方安装方式）
 - **怎么用它搞钱**：接 X 账号代运营单（钩子+线程+周计划+复盘一条龙）；或用分析审计给客户出“什么内容真有效”的复盘报告，按次收费
-- **来源**：[Jakeschincariol/x-agent-skill](https://github.com/Jakeschincariol/x-agent-skill) · ⭐149
+- **来源**：[Jakeschincariol/x-agent-skill](https://github.com/Jakeschincariol/x-agent-skill) · ⭐150
 
 ### jackbauerxu/workbuddy-xhs-skills（小红书冷启动 10 件套：0→1000 粉）
 - **一句话**：小红书从 0 粉到 1000 粉的方法拆成的 10 个 WorkBuddy / Claude / Codex skill：6 个管运营（变现倒推定位、低粉爆款对标、账号档案、选题库、去 AI 味合规、排期复盘）+ 4 个管出图（视觉分流、3:4 封面锚点、材质解释图、小黑插画）——适合小红书冷启动、不知道先做哪一步的人
@@ -2735,7 +2807,7 @@
   4. 长文原稿只是中间产物，caption 只是发布配文；读者看的是卡片组或短视频
 - **安装**：`git clone https://github.com/JuneYaooo/xhs-writer-skill.git && bash xhs-writer-skill/install_as_skill.sh`
 - **怎么用它搞钱**：接小红书图文 / 种草代写单：卡片组 + caption + hashtags 一次交付，落盘目录就是交付物；或给自己的小红书号日更，同一流程换主题即出新帖
-- **来源**：[JuneYaooo/xhs-writer-skill](https://github.com/JuneYaooo/xhs-writer-skill) · ⭐234 Apache-2.0（2026-04-25 推送；X 原帖 @shanyanggm 2026-10-30 10:08 北京，100,475 浏览 / 2,092 赞 / 2,134 收藏）
+- **来源**：[JuneYaooo/xhs-writer-skill](https://github.com/JuneYaooo/xhs-writer-skill) · ⭐236 Apache-2.0（2026-04-25 推送；X 原帖 @shanyanggm 2026-10-30 10:08 北京，100,475 浏览 / 2,092 赞 / 2,134 收藏）
 
 ### yuwen-cool/yuwen-publish-precheck（发布前审稿：哪句踩线、依据哪条规则、给能直接用的改法）
 
@@ -2748,7 +2820,7 @@
   5. 硬边界：不承诺 100% 过审；绝不给谐音、错字、拆字、emoji 替换等绕审手段；审核到检查单为止，不代点发布
 - **安装**：`git clone https://github.com/yuwen-cool/yuwen-publish-precheck.git ~/.cursor/skills/yuwen-publish-precheck`（README 官方安装方式；海外平台内容审核、起号涨粉、写稿本身不在服务范围）
 - **怎么用它搞钱**：接"发前审稿"单：按条收费帮账号过审前把关；或自己做矩阵号时批量审稿，少一次删帖就省一次起号成本
-- **来源**：[yuwen-cool/yuwen-publish-precheck](https://github.com/yuwen-cool/yuwen-publish-precheck) · ⭐831 MIT
+- **来源**：[yuwen-cool/yuwen-publish-precheck](https://github.com/yuwen-cool/yuwen-publish-precheck) · ⭐832 MIT
 
 ### huangbai-AI/guoshen（过审：语音＋字幕＋画面三路联合预检）
 
@@ -2787,7 +2859,7 @@
   5. 发布后不停：按优先级排下一次宣布（功能/更新/数据），每次发布复用同一套流程，势头复利
 - **安装**：`npx skills add coreyhaines31/marketingskills --skill launch`
 - **怎么用它搞钱**：接"产品发布代操"单：一次发布=Product Hunt 榜单＋Show HN＋X 帖＋Reddit＋Medium＋邮件全套资产；或自己做产品时，每次发版都是一次获客，不再裸奔上线
-- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66162
+- **来源**：[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) · ⭐66351
 
 ### aso-appstore-screenshots（App Store 高转化截图生成）
 
@@ -2813,7 +2885,7 @@
   5. 语气规则：不用行业黑话，客户原话优先；每段都要能回答"这跟我有什么关系"
 - **安装**：`npx skills add jezweb/claude-skills --skill proposal-writer`
 - **怎么用它搞钱**：接单的提案环节当天交付：别人一周出提案，你当天发、三档报价引导客户选中间档；提案本身就是成单率，提案快=签单快
-- **来源**：[jezweb/claude-skills](https://github.com/jezweb/claude-skills) · ⭐1148
+- **来源**：[jezweb/claude-skills](https://github.com/jezweb/claude-skills) · ⭐1151
 
 ### nowork-studio/notfair-plugin（SEO/GEO：让 AI 回答引用你的站）
 - **一句话**：SEO + GEO（AI 搜索可见度）45 个 skills：查你在 ChatGPT / Claude / Perplexity / Gemini / Google AI Overviews 回答里的曝光、修内容、建打法、量效果——适合要让自己的站/产品在“AI 回答里被引用”的人。
@@ -2824,7 +2896,7 @@
   4. 按引擎出 playbook：关键词、schema、排名追踪分引擎做，引用与推荐用实测结果验
 - **安装**：`/plugin marketplace add nowork-studio/notfair-plugin && /plugin install notfair@nowork-studio`
 - **怎么用它搞钱**：接“AI 搜索可见度”优化单：帮客户的站进 ChatGPT / Perplexity 回答的引用位，按月收服务费；或给自己的产品站做 GEO，AI 回答带来的流量比传统 SEO 更早变现
-- **来源**：[nowork-studio/notfair-plugin](https://github.com/nowork-studio/notfair-plugin) · ⭐4403（45 个 SKILL.md 已核验；hotskills.dev 11 月营销榜第 12 位）
+- **来源**：[nowork-studio/notfair-plugin](https://github.com/nowork-studio/notfair-plugin) · ⭐4406（45 个 SKILL.md 已核验；hotskills.dev 11 月营销榜第 12 位）
 
 ### ericosiu/ai-marketing-skills（增长实验 + 销售管道 + 内容运营：营销当系统跑）
 - **一句话**：Single Grain 实战的 45 个营销 skills：增长实验自动跑测、销售管道、内容运营、冷外联、SEO、财务——适合要把营销当成“可跑实验的系统”而不是“写几篇稿子”的人。
@@ -2835,7 +2907,7 @@
   4. 每周 scorecard 跨渠道复盘，pacing alerts 盯投放节奏
 - **安装**：`npx skills add ericosiu/ai-marketing-skills`
 - **怎么用它搞钱**：接增长代运营：实验引擎是可交付的“每周测什么、赢了什么”报表；或给自己的产品跑实验，胜出的打法沉淀成 playbook 复用卖课/卖服务
-- **来源**：[ericosiu/ai-marketing-skills](https://github.com/ericosiu/ai-marketing-skills) · ⭐3942（45 个 SKILL.md 已核验；hotskills.dev 11 月营销榜第 13 位；YouTube「9 GitHub Repos That Make Claude Disgustingly Good at Marketing」收录；远程 telemetry 默认关、首次运行才问 opt-in，日志只记本地）
+- **来源**：[ericosiu/ai-marketing-skills](https://github.com/ericosiu/ai-marketing-skills) · ⭐3948（45 个 SKILL.md 已核验；hotskills.dev 11 月营销榜第 13 位；YouTube「9 GitHub Repos That Make Claude Disgustingly Good at Marketing」收录；远程 telemetry 默认关、首次运行才问 opt-in，日志只记本地）
 
 ### aaron-he-zhu/aaron-marketing-skills（120 skills 的 AI 营销部：7 条线 + 8 道审计门）
 - **一句话**：120 个 skills 组成的“AI 营销部”：叙事、SEO/GEO、社媒、邮件、付费广告、网红、发布 7 条线，8 道审计门把关——适合要一支不用招人的营销团队、按流程出活的人。
@@ -2846,7 +2918,7 @@
   4. 每个 skill 有独立 contract：读什么、写什么、做到什么算完成（claims / 合规不过就打回）
 - **安装**：`npx skills add aaron-he-zhu/aaron-marketing-skills`
 - **怎么用它搞钱**：接“整套营销代运营”：120 skills 是按岗分工的交付清单，可按月打包报价；或自己跑产品发布，7 条线一次配齐不用东拼西凑
-- **来源**：[aaron-he-zhu/aaron-marketing-skills](https://github.com/aaron-he-zhu/aaron-marketing-skills) · ⭐3263（120 个 SKILL.md 已核验，Apache-2.0；hotskills.dev 11 月营销榜第 14 位；YouTube「9 GitHub Repos」收录）
+- **来源**：[aaron-he-zhu/aaron-marketing-skills](https://github.com/aaron-he-zhu/aaron-marketing-skills) · ⭐3273（120 个 SKILL.md 已核验，Apache-2.0；hotskills.dev 11 月营销榜第 14 位；YouTube「9 GitHub Repos」收录）
 
 ### boringmarketer/boring-marketing-skills（32 个免费营销 skills：定位/获客/SEO/AI 搜索/广告/邮件一条龙）
 - **一句话**：给 AI agent 配的 32 个营销 skills：从读懂一家生意开始，定位、获客、SEO、AI 搜索、广告、邮件、内容全包，不用任何付费工具——适合给本地商家做营销代运营，或给自己的产品跑增长的人。
@@ -2857,7 +2929,7 @@
   4. 按阶段路由：先定位（positioning-angles）→ 再获客（local-seo-plan / ai-search / google-business-profile）→ 再转化（reviews / first-screen-check），每个 skill 只干一件事
 - **安装**：`npx skills add boringmarketer/boring-marketing-skills`
 - **怎么用它搞钱**：接本地商家营销代运营：/start-here 3 分钟出品牌诊断，local-seo / ai-search / reviews 一套流程按月出活收服务费；或给自己的店跑：不用招人，32 个 skills 就是一支营销部
-- **来源**：[boringmarketer/boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) · ⭐1058（32 个 SKILL.md 已核验；MIT；2026-11-17 推送；X @xqliu 2026-11-27 推荐）
+- **来源**：[boringmarketer/boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) · ⭐1061（32 个 SKILL.md 已核验；MIT；2026-11-17 推送；X @xqliu 2026-11-27 推荐）
 
 ### yang0/handraw-style（手绘风格 + 排版图型提示词库：小红书封面/公众号配图/知识长图）
 - **一句话**：365 种手绘与写实风格 + 170 种排版图型 + 36 种主题色，选编号就出中英双语生图提示词——适合做小红书封面、公众号题图、知识长图、电商海报，不用背画风术语的人。
@@ -2869,7 +2941,7 @@
   5. 模型能力分层：强激活风格只给作者名 + 风格名，其余自动补核心特征词 + 参考图兜底，换模型不翻车
 - **安装**：`npx skills add yang0/handraw-style`（README 官方方式：把仓库地址发给 Codex 自动安装）
 - **怎么用它搞钱**：接封面/配图设计单：小红书爆款封面、公众号题图、知识长图按套出提示词 + 出图，一套流程多客户复用；或自己做号：封面风格统一、点击率稳了再谈变现
-- **来源**：[yang0/handraw-style](https://github.com/yang0/handraw-style) · ⭐8777（23 个 SKILL.md 已核验；LICENSE 为 MIT 文本附加署名要求；2026-11-23 推送；X @Chenfacai0 2026-11-27 推荐）
+- **来源**：[yang0/handraw-style](https://github.com/yang0/handraw-style) · ⭐8804（23 个 SKILL.md 已核验；LICENSE 为 MIT 文本附加署名要求；2026-11-23 推送；X @Chenfacai0 2026-11-27 推荐）
 
 ### xjli360/sealeap-ecommerce-skills（跨境电商 195 个 skills：8 大平台选品运营广告）
 - **一句话**：把 8 大跨境平台（Shopify / Etsy / eBay / TikTok Shop / Walmart / 美客多 / OZON / Wayfair）的公开运营经验整理成 195 个可执行 skill——适合做跨境电商、一人公司、电商代运营的人。
@@ -2901,7 +2973,7 @@
   5. 对 feed 点反应（reaction），下次跑会按你的偏好个性化
 - **安装**：`npx skills add bradautomates/content-ideas -g`（Codex/Cursor；Claude Code：`/plugin marketplace add bradautomates/content-ideas` 后 `/plugin install content-ideas@content-ideas`；需 ScrapeCreators API key，免费 100 次调用、无需绑卡，需 python3）
 - **怎么用它搞钱**：接账号选题代运营：每天一份爆款选题单按月收费；或自己养号，"这周发什么"外包给它，省下的时间做内容本身——X 原帖称作者用它 3 个月把 700 粉死号做到 1 万订阅（作者说法）。
-- **来源**：[bradautomates/content-ideas](https://github.com/bradautomates/content-ideas) · ⭐285（skills/content-ideas/SKILL.md v2.2.0 已核验；MIT；2026-05-29 建仓、05-30 推送；X @8x8x8_x 2026-11-29 推荐，fxtwitter API 核验；X 帖称 167★ 与 API 232★ 不符，以 API 为准）
+- **来源**：[bradautomates/content-ideas](https://github.com/bradautomates/content-ideas) · ⭐287（skills/content-ideas/SKILL.md v2.2.0 已核验；MIT；2026-05-29 建仓、05-30 推送；X @8x8x8_x 2026-11-29 推荐，fxtwitter API 核验；X 帖称 167★ 与 API 232★ 不符，以 API 为准）
 
 ### annnguyentt/interactive-greeting-card-skill（3D 互动贺卡接单：烫金翻页 + 飘雪，一张图变可售链接）
 - **一句话**：一张图 + 一段祝福变成能翻开、会飘雪、带烫金反光的 3D 互动贺卡，成品是 1 个离线能打开的 HTML 文件，发链接就能卖——适合圣诞 / 元旦 / 春节 / 生日接贺卡定制单的人。
@@ -2913,7 +2985,7 @@
   5. 交付：HTML 文件拖进 Netlify Drop 或 Cloudflare Pages，生成链接发微信 / 小红书；提前做 3–5 套母版（圣诞红金 / 复古蓝雪 / 粉色告白 / 生日盲盒），接单只改名字照片祝福
 - **安装**：`git clone https://github.com/annnguyentt/interactive-greeting-card-skill && cp -r interactive-greeting-card-skill/interactive-greeting-card ~/.claude/skills/`（README 官方装法；需 Python 3.8+，烫金预览需 numpy，截图需 Node + Playwright）
 - **怎么用它搞钱**：圣诞贺卡定制单四档测试价：9.9 基础模板 / 19.9 专属名字 + 祝福 / 39.9 照片 + 专属动画 / 69.9 情侣回忆录 + 独立主题（X 原帖建议价，非成交记录）；15 秒录屏（拆火漆→抽卡→晃手机看烫金反光）发小红书 / 抖音引流。
-- **来源**：[annnguyentt/interactive-greeting-card-skill](https://github.com/annnguyentt/interactive-greeting-card-skill) · ⭐131（interactive-greeting-card/SKILL.md 已核验；MIT；2026-11-17 建仓、11-17 推送；X @宋长贵 2026-11-30 推荐，33,578 查看 / 215 收藏 + X @A7 2026-11-30 实测长文，Article 全文经 fxtwitter API 核验，安装命令与烫金流程作者实际跑过；⚠️ 帖子标题“29.9 元月出 3000 单”为作者引述的小红书市场说法，未见收入凭证；原版 christmas-cards 为 PolyForm Noncommercial 禁止商用，接单务必用 MIT 的本仓）
+- **来源**：[annnguyentt/interactive-greeting-card-skill](https://github.com/annnguyentt/interactive-greeting-card-skill) · ⭐135（interactive-greeting-card/SKILL.md 已核验；MIT；2026-11-17 建仓、11-17 推送；X @宋长贵 2026-11-30 推荐，33,578 查看 / 215 收藏 + X @A7 2026-11-30 实测长文，Article 全文经 fxtwitter API 核验，安装命令与烫金流程作者实际跑过；⚠️ 帖子标题“29.9 元月出 3000 单”为作者引述的小红书市场说法，未见收入凭证；原版 christmas-cards 为 PolyForm Noncommercial 禁止商用，接单务必用 MIT 的本仓）
 
 ### wespreadjam/openaeo（AEO 审计：实测各家 AI 会不会推荐你，排出修补清单）
 - **一句话**：免费的 AEO（AI 搜索可见度）审计 skill：先摸清买家会怎么问 AI，再到各家 AI 引擎实测你和竞品被提到/引用/推荐的情况，找出 AI 说错你的地方，排出修补清单——适合做品牌、出海、靠 AI 搜索获客的人。
@@ -2924,7 +2996,7 @@
   4. 修补：出 aeo/report.md（排名修补清单 + 起草好的页面/邮件/文档修改），改完再跑同一批问题看变化
 - **安装**：见上（README 官方装法；免费、不用 API key；Jam 的付费服务是可选的，skill 本身不藏步骤）
 - **怎么用它搞钱**：接品牌 AEO/GEO 审计单：一次审计一份报告按次收费；或给自己的产品/店铺做 AI 可见度优化，让 AI 推荐你而不是竞品。
-- **来源**：[wespreadjam/openaeo](https://github.com/wespreadjam/openaeo) · ⭐1354（skills/openaeo/SKILL.md 已核验；MIT；2026-11-29 建仓、12-01 推送；X @shaojiu1212 2026-12-02 推荐“OpenAEO 必装”+ @lufei1997hb 2026-12-01 独立推荐，浏览器任务核验；帖称 611 星，API 实测 648★，以 API 为准）
+- **来源**：[wespreadjam/openaeo](https://github.com/wespreadjam/openaeo) · ⭐1389（skills/openaeo/SKILL.md 已核验；MIT；2026-11-29 建仓、12-01 推送；X @shaojiu1212 2026-12-02 推荐“OpenAEO 必装”+ @lufei1997hb 2026-12-01 独立推荐，浏览器任务核验；帖称 611 星，API 实测 648★，以 API 为准）
 
 ### alchaincyf/x-mentor-skill（X 运营导师：以本人数据校正的选题/写作/诊断/增长）
 - **一句话**：X 运营导师 skill：不抄爆款模板，先看自己账号的数据（中位数/样本数/转化）再定写法；选题、推文/长文/Thread、账号诊断与增长变现一条龙——适合在 X 上做 AI/搞钱内容、想涨粉又不想灌水的人。
@@ -2948,7 +3020,7 @@
   5. 复盘：每 3 天看点击/收藏/评论/咨询/成交，回选品与标题迭代
 - **安装**：`npx skills add chenjin-cmd/xhs-virtual-product`（SKILL.md 在仓库根目录；模板在 assets/templates/）
 - **怎么用它搞钱**：小红书虚拟产品店：模板/资料/测试类产品一份多卖，笔记引流 + 店铺成交；或接小红书虚拟产品代运营，按选品到上架全包收费。
-- **来源**：[chenjin-cmd/xhs-virtual-product](https://github.com/chenjin-cmd/xhs-virtual-product) · ⭐1042（SKILL.md 5.6KB 已核验，含合规红线 + 七步工作流 + 模板；MIT；2026-09-30 推送；X @xiaochengzi_ai 2026-12-07 推荐）
+- **来源**：[chenjin-cmd/xhs-virtual-product](https://github.com/chenjin-cmd/xhs-virtual-product) · ⭐1046（SKILL.md 5.6KB 已核验，含合规红线 + 七步工作流 + 模板；MIT；2026-09-30 推送；X @xiaochengzi_ai 2026-12-07 推荐）
 
 ### komako-workshop/stringers（独立 App 变现工具箱：找赛道/付费墙/投流广告/ASO/过审一条龙）
 - **一句话**：独立 App 变现七轨工具箱：找赚钱赛道、300+ 套 iOS 界面风格、100 种 60fps 动效、166 个真实付费墙拆解、814 条常青视频广告逐帧拆解、ASO 与 52 万 App 市场数据、提审预检——适合独立开发做 App 赚钱的人。
@@ -2960,7 +3032,7 @@
   5. 提审前跑 preflight：只读扫描找被拒原因，修完再交
 - **安装**：`npx skills add komako-workshop/stringers`（七轨零登录即用；市场实时数据走 stringer MCP 或每天 8 次试用）
 - **怎么用它搞钱**：独立 App 变现：按付费墙拆解 + 广告打法 + ASO 做一款收费 App；或接 App 获客/投流咨询，按赛道调研与广告拆解收费。
-- **来源**：[komako-workshop/stringers](https://github.com/komako-workshop/stringers) · ⭐1154（SKILL.md 7.3KB 已核验，七轨路由 + references；MIT；2026-12-06 推送；X @redstone1108 2026-12-07 推荐）
+- **来源**：[komako-workshop/stringers](https://github.com/komako-workshop/stringers) · ⭐1257（SKILL.md 7.3KB 已核验，七轨路由 + references；MIT；2026-12-06 推送；X @redstone1108 2026-12-07 推荐）
 
 ## 去 AI 味（28 个）
 
@@ -2988,7 +3060,7 @@
   5. 交付清洗稿+变更日志（去掉了什么、软化了什么、语气备注），覆盖原文全部内容
 - **安装**：`npx skills add AIScientists-Dev/academic-humanizer`
 - **怎么用它搞钱**：接英文论文/基金申请润色单：去 AI 味+论断-证据对齐打包，比普通润色多一层审稿人视角；明确不做逃避 AI 披露的活，边界干净
-- **来源**：[AIScientists-Dev/academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) · ⭐7572（SKILL.md 261 行已核验；MIT，基于 blader/humanizer；2026-12-10 推送；GitHub `humanizer skill` 关键词命中）
+- **来源**：[AIScientists-Dev/academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) · ⭐7608（SKILL.md 261 行已核验；MIT，基于 blader/humanizer；2026-12-10 推送；GitHub `humanizer skill` 关键词命中）
 
 ### Raymondhou0917/speak-human-tw（繁体中文说人话：去 AI 味+校正用语）
 - **一句话**：繁体中文去 AI 味改写：抓 38 种 AI 写作痕迹，顺手校正中国用语与半形标点，让电子报、社群贴文、销售页、课程文案读起来像真人写的——适合做台湾/繁中市场内容的人。
@@ -3000,7 +3072,7 @@
   5. Claude Code/Codex/Cursor/OpenCode 各有安装说明，装一次全宿主可用
 - **安装**：`git clone https://github.com/Raymondhou0917/speak-human-tw.git ~/.claude/skills/speak-human-tw`
 - **怎么用它搞钱**：接繁中市场文案润稿单：销售页、课程文案、电子报去 AI 味+用语校正打包收费；或自己做台湾受众内容，语感先过关再谈转化
-- **来源**：[Raymondhou0917/speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw) · ⭐1266（SKILL.md 233 行已核验；MIT；2026-12-11 推送；GitHub `humanizer skill` 关键词命中）
+- **来源**：[Raymondhou0917/speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw) · ⭐1270（SKILL.md 233 行已核验；MIT；2026-12-11 推送；GitHub `humanizer skill` 关键词命中）
 
 ### petergyang/no-ai-slop（英文去 AI 味编辑：保声音、最小改动、检测只点名不打分）
 - **一句话**：一个“尖锐的人类编辑”：保住你的声音、只做最小必要修改，把 AI 味句子改成人话；还能只检测不改写，逐条点名 AI 味模式当证据——适合写英文内容、怕改完千篇一律的人。
@@ -3012,7 +3084,7 @@
   5. 自带禁词与模式清单：delve / leverage / tapestry 类词直接砍；“不是 X，而是 Y”二元对比、开场白铺垫、冒号式揭秘等句式直接改直
 - **安装**：`npx skills add petergyang/no-ai-slop --skill no-ai-slop --global --yes`
 - **怎么用它搞钱**：接英文内容改稿单：按篇收费，改完保住客户声音是卖点；或自己写英文博客/Newsletter 发前过一遍，改稿质量就是转化率
-- **来源**：[petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop) · ⭐14209（SKILL.md 97 行已核验；MIT；2026-09-02 推送；X @sophie_launch 2026-12-10「12 个 Agent Skills」榜单引入；注：与库内 avoid-ai-writing（审计+改写+收敛）不同，这是编辑优先路线——保声音、最小改动、检测只点名不打分）
+- **来源**：[petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop) · ⭐14236（SKILL.md 97 行已核验；MIT；2026-09-02 推送；X @sophie_launch 2026-12-10「12 个 Agent Skills」榜单引入；注：与库内 avoid-ai-writing（审计+改写+收敛）不同，这是编辑优先路线——保声音、最小改动、检测只点名不打分）
 
 ### kill-ai-slop
 - **一句话**：给 vibe-coded 网页"去 AI 味"的 field guide+扫描器：indigo→violet 渐变、gradient-clip 标题、emoji 泛滥、"not just X—it's Y" 腔调等几十种 AI 痕迹逐条定位，先出报告再动手改——适合做落地页/产品站的人。
@@ -3035,7 +3107,7 @@
   5. 误杀保护：有作者真实样稿时，样稿优先级高于去 AI 规则（作者真用破折号就按作者频率保留）；学术/技术/法律文本中性平实就是"人味"，不强加观点。
 - **安装**：npx skills add blader/humanizer
 - **怎么用它搞钱**：做公众号/小红书代运营的"去 AI 味润色"增值服务——客户用 AI 写初稿，你按 26 项清单人工过一遍再发布，按千字收费；或打包卖"AI 代写 + 去味"两道工序，做差异化接单。
-- **来源**：[blader/humanizer](https://github.com/blader/humanizer) · ⭐80384（10-19 复核，持续上涨）
+- **来源**：[blader/humanizer](https://github.com/blader/humanizer) · ⭐80776（10-19 复核，持续上涨）
 
 ### tt-humanizer
 - **一句话**：专给短视频口播脚本/字幕去 AI 味——纸上读着顺、嘴上说出来像机器人的问题，用四道工序逐个修；注意它不保证过 AI 检测器，目标是观众听着像真人。
@@ -3046,7 +3118,7 @@
   4. 拍前 audit 模式：不改文只出结论——前 3 秒钩子强度、静音刷屏适配、完播结构、字幕/话题标签适配，输出 Blocker + Warning；还有 --mode profile 可从用户旧稿学习其声音指纹。
 - **安装**：npx skills add sergebulaev/tiktok-skills
 - **怎么用它搞钱**：做短视频团队的"拍前质检"外包——客户发口播脚本，你跑 audit 模式出 Blocker/Warning 报告按次收费；或给 MCN 做批量脚本去味，按账号收月费。
-- **来源**：[sergebulaev/tiktok-skills](https://github.com/sergebulaev/tiktok-skills) · ⭐175
+- **来源**：[sergebulaev/tiktok-skills](https://github.com/sergebulaev/tiktok-skills) · ⭐177
 
 ### qu-ai-wei（简体中文去 AI 味）
 - **一句话**：专治简体中文 AI 味的改写 skill——删套话、保事实、技术文不降格，适合写公众号 / 小红书 / 视频文案总被说"一看就是 AI 写的"的人
@@ -3057,7 +3129,7 @@
   4. 真人味文字（有具体经历 / 自嘲 / 自然节奏）会停手不乱改；输入含密码、key 等敏感信息先过门检
 - **安装**：`npx skills add https://github.com/LifelongLazyLearner/qu-ai-wei`
 - **怎么用它搞钱**：接文案代写单：AI 初稿 + qu-ai-wei 去味，交付"真人感"文案按千字收费；做矩阵号时去味后多平台分发，降低被判营销号 / 限流风险
-- **来源**：[LifelongLazyLearner/qu-ai-wei](https://github.com/LifelongLazyLearner/qu-ai-wei) · ⭐1092
+- **来源**：[LifelongLazyLearner/qu-ai-wei](https://github.com/LifelongLazyLearner/qu-ai-wei) · ⭐1105
 
 ### Aboudjem/humanizer-skill（55 模式检测 + 5 人声）
 - **一句话**：55 种 AI 写作模式检测 + 0-100 AI 味评分 + 5 种人声改写，适合发英文博客 / LinkedIn / Newsletter 怕被看出 AI 味的人
@@ -3079,7 +3151,7 @@
   4. README/博客类文本直接说“让这段读起来不像 ChatGPT”，自动触发改写+测量
 - **安装**：`npx skills add ilien-dev/quiron`
 - **怎么用它搞钱**：接英文内容代写/领英代运营单：AI 量产 + quiron 去味+测量，交付“母语写手”质感收溢价；测量结论本身就是交付凭证
-- **来源**：[ilien-dev/quiron](https://github.com/ilien-dev/quiron) · ⭐86
+- **来源**：[ilien-dev/quiron](https://github.com/ilien-dev/quiron) · ⭐89
 
 ### numen-tech/slopornot（5 遍去味+声音指纹+本机检测）
 - **一句话**：去 AI 味双 skill：agentic-humanizer 走 5 遍改写流程（还支持按你的范文 matching 声音指纹），slop-check 本机跑 AI 检测打分，支持 7 种语言，适合要稳定交付“人味”的代写团队
@@ -3101,7 +3173,7 @@
   4. 改完自查：是不是还留着 AI 的节奏、结构和短语——有就再过一遍
 - **安装**：`git clone https://github.com/hardikpandya/stop-slop.git`，把 stop-slop 文件夹作为 skill 加入（README 官方用法）
 - **怎么用它搞钱**：接英文内容去味/润色单（博客/Newsletter/落地页文案按篇收费）；或嵌进自己的英文内容工作流当质检关
-- **来源**：[hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · ⭐19623
+- **来源**：[hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · ⭐19660
 
 ### MrGeDiao/shuorenhua（中文优先说人话：删套话保事实保口气）
 - **一句话**：中文优先的去 AI 味改写 skill：删套话、重复铺垫和生硬句式，数字、条件、承诺和你的口气原样留下，改完可直接发
@@ -3112,7 +3184,7 @@
   4. 适用场景：工作同步、公众号/小红书/视频文案，改完直接发不用二次加工
 - **安装**：`npx skills add MrGeDiao/shuorenhua`
 - **怎么用它搞钱**：接中文文案去味单（按千字收费）；或给矩阵号批量去味后多平台分发，降低被判营销号/限流风险
-- **来源**：[MrGeDiao/shuorenhua](https://github.com/MrGeDiao/shuorenhua) · ⭐3076
+- **来源**：[MrGeDiao/shuorenhua](https://github.com/MrGeDiao/shuorenhua) · ⭐3081
 
 ### jzOcb/writing-style-skill（文风自动学习模板：越用越像你）
 - **一句话**：可复用的写作风格 skill 模板，内置自动学习：AI 按 SKILL.md 写初稿→你改到满意→diff 两版提规则→SKILL.md 越用越准
@@ -3159,7 +3231,7 @@
   5. 边界：只润色已有文本，不判断作者身份、不保证通过 AI 检测器；代码块、链接、YAML、表格数据原样不动
 - **安装**：`npx skills add https://github.com/op7418/Humanizer-zh.git`（README 官方安装方式）
 - **怎么用它搞钱**：做“AI 代写 + 去味”两道工序的代运营增值服务，按千字收费；或给公众号/小红书客户做发前润色包月，中文稿是刚需
-- **来源**：[op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh) · ⭐24911
+- **来源**：[op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh) · ⭐24978
 
 ### Nutlope/hallmark（网页去 AI 味：16 条硬底线 + 自动 lint）
 - **一句话**：治网页“一眼 AI”味的设计 skill：16 条硬底线加自动 lint，让 AI 出的页面看起来像人设计的，适合做落地页、产品页、活动页的人
@@ -3171,7 +3243,7 @@
   5. 只在用户点名时才动老设计：redesign/audit 两个动词专用于已有页面，平时只用于新页面
 - **安装**：`npx skills add nutlope/hallmark -g`（README 官方安装方式；需 Node 18+；浏览器检查另需 puppeteer-core + Chrome，没有也能跑静态检查）
 - **怎么用它搞钱**：接“AI 建站精修”单：客户用 AI 出的落地页一眼假，你用 Hallmark 底线加 lint 重做一版，按页收费；或给独立开发者做产品页，设计感就是转化率
-- **来源**：[Nutlope/hallmark](https://github.com/Nutlope/hallmark) · ⭐70045
+- **来源**：[Nutlope/hallmark](https://github.com/Nutlope/hallmark) · ⭐70351
 
 ### larashero3-dotcom/lieflat-less-ai-tone（证据驱动的中文去 AI 味：先出检测报告、你点头再改）
 - **一句话**：基于两轮实测语料（629 篇对照 + 270 对同题配对，约 520 万字、100+ 项指标、约 50 万次语义判断）的中文去 AI 味 skill：不直接改稿，先交付有指标、研究参照、原文例句和具体改法的检测报告，你回复“按建议改”后才改写并复测出前后对比，适合写公众号 / 小红书 / 长文、怕被一眼认出 AI 味的人
@@ -3183,7 +3255,7 @@
   5. 红线记牢：报告不能删项（误报标误报、不抹数）、不能凭单篇命中就断言作者是 AI、X 级已否决规则只出现在报告里永不执行、比喻贴切度等人审区不让模型假装能判
 - **安装**：`npx skills add larashero3-dotcom/lieflat-less-ai-tone`
 - **怎么用它搞钱**：自用发稿先过检测报告提质；商用接单前先联系作者拿授权，拿到后可把“检测报告 + 改写复测”打包成按篇收费的去味质检服务——报告本身就是客户看得见的交付物，改了什么、为什么改都有据可查
-- **来源**：[larashero3-dotcom/lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone) · ⭐10702（⚠️ 许可为 CC BY-NC 4.0：署名 - 非商业使用，商用接单前需联系作者拿授权，别直接当商用工具卖）
+- **来源**：[larashero3-dotcom/lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone) · ⭐10796（⚠️ 许可为 CC BY-NC 4.0：署名 - 非商业使用，商用接单前需联系作者拿授权，别直接当商用工具卖）
 
 ### Nanako0129/sepia（架构级去 AI 味：不只换词，从叙事结构下手）
 - **一句话**：架构级去 AI 味 skill：不只换词改句，从叙事结构、主题阐释、因果单线等深层特征下手，6 个子 skill（主 skill + review/refactor/write/hemingway/recreate），适合写小说/技术文档/长文、怕被一眼认出 AI 味的人
@@ -3195,7 +3267,7 @@
   5. 附 evals/tests 可自测改写效果；改后对照检查事实与归因是否一致，不为去味硬改原意
 - **安装**：`npx skills add Nanako0129/sepia -g`
 - **怎么用它搞钱**：接“AI 代写 + 架构级去味”质检单（比换词改写更难被替代）；或给长文客户做发前诊断报告 + 改写包月，诊断报告本身就是交付物
-- **来源**：[Nanako0129/sepia](https://github.com/Nanako0129/sepia) · ⭐4094
+- **来源**：[Nanako0129/sepia](https://github.com/Nanako0129/sepia) · ⭐4098
 
 ---
 
@@ -3208,7 +3280,7 @@
   4. 还能顺手出一段“自我去 AI 味”短视频直接发帖（X 原帖提法，效果以实测为准）
 - **安装**：`git clone https://github.com/heydamir/unslop && mkdir -p ~/.claude/skills && cp -r unslop/skills/unslop ~/.claude/skills/`（单项目放项目内 .claude/skills/）
 - **怎么用它搞钱**：接落地页 / 看板“去 AI 味”翻新单：改前先列 slop 清单、改后逐项对照是可验收的交付；或给自己的产品页批量去味，提高转化信任感
-- **来源**：[heydamir/unslop](https://github.com/heydamir/unslop) · ⭐29905 CC-BY-4.0（商用署名即可；2026-11-01 推送；X 原帖 @CY160909 2026-10-31 06:20 北京推荐，原作者 @heydamir）
+- **来源**：[heydamir/unslop](https://github.com/heydamir/unslop) · ⭐30254 CC-BY-4.0（商用署名即可；2026-11-01 推送；X 原帖 @CY160909 2026-10-31 06:20 北京推荐，原作者 @heydamir）
 
 ### KKKKhazix/human-writing（活人感写作：从零写出具体的人在说话）
 - **一句话**：通用中文创作与改稿 skill：默认把文章写成一个见过事、查过材料、愿意把来龙去脉讲清楚的人在说话——适合公众号、知乎、论坛长帖、口播稿等一切“读起来不能像 AI 写的”中文长内容
@@ -3220,7 +3292,7 @@
   5. 现实内容额外核验事实、引语、数据与用户亲历；虚构内容每段仍要有动作、选择、关系或信息变化
 - **安装**：把仓库链接发给 Agent 安装：https://github.com/KKKKhazix/human-writing（显示名「活人感写作」；Agent 不支持直接安装时手动把 human-writing/ 目录拷进 skills 文件夹）
 - **怎么用它搞钱**：接公众号 / 知乎 / 小红书长文代写与改稿单：材料核验门 + 硬禁令清单是“不像 AI 写的”可验收标准；或给自己的账号批量出活人感长帖
-- **来源**：[KKKKhazix/human-writing](https://github.com/KKKKhazix/human-writing) · ⭐4973 MIT（2026-08-11 推送；注：与库内 qu-ai-wei / shuorenhua 等纯改写条目的区别是创作端——从零写出活人感，而非事后改写；X 原帖 @samxie52 2026-10-30 15:47 北京流水线帖，作者称清掉 69 处破折号）
+- **来源**：[KKKKhazix/human-writing](https://github.com/KKKKhazix/human-writing) · ⭐4986 MIT（2026-08-11 推送；注：与库内 qu-ai-wei / shuorenhua 等纯改写条目的区别是创作端——从零写出活人感，而非事后改写；X 原帖 @samxie52 2026-10-30 15:47 北京流水线帖，作者称清掉 69 处破折号）
 
 ### avoid-ai-writing（英文去 AI 味：审计+改写+收敛迭代）
 - **一句话**：专治英文写作里的 AI 腔：先按模式目录审计出所有 AI 痕迹，再按你的声音改写，改到检测收敛为止——适合写 X 英文帖、Amazon Listing、冷邮件、着陆页文案，要过"人味"关的人
@@ -3232,7 +3304,7 @@
   5. 零外部依赖：不调 API、不联网，Claude Code / Cursor / VS Code Copilot / OpenClaw 通吃
 - **安装**：`git clone https://github.com/conorbronsdon/avoid-ai-writing ~/.claude/skills/avoid-ai-writing`（或 `/plugin marketplace add conorbronsdon/avoid-ai-writing`）
 - **怎么用它搞钱**：接英文内容"去 AI 味"改稿单（X 英文帖、Amazon Listing、冷邮件、着陆页文案）：按篇收费；或打包进出海内容代运营流程当质检门。
-- **来源**：[conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) · ⭐6705 MIT（2026-11-11 推送；SKILL.md 33.3KB 已核验；⚠️ 规则按英文校准，中文需另配语言规则）
+- **来源**：[conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) · ⭐6722 MIT（2026-11-11 推送；SKILL.md 33.3KB 已核验；⚠️ 规则按英文校准，中文需另配语言规则）
 
 ### Dodaios/ste80-humanizer（去 AI 味两遍改写法：Karpathy STE80 方法）
 - **一句话**：按 Karpathy 分享的“80% ASD-STE100”方法把 AI 味文字改回人写的：第一遍清掉 26 种 AI 痕迹，第二遍按简明技术英语重搭句子——适合改文章、README、邮件、帖子的人。
@@ -3242,7 +3314,7 @@
   3. 三档模式：默认 Humanize、轻改 Light（只动超长句与多意图句）、严格 Strict（流程与安全文本）
 - **安装**：`npx skills add Dodaios/ste80-humanizer`
 - **怎么用它搞钱**：接英文内容去 AI 味改稿单：X 英文帖、Amazon Listing、冷邮件、着陆页按篇收费；或打包进出海内容代运营当质检门。
-- **来源**：[Dodaios/ste80-humanizer](https://github.com/Dodaios/ste80-humanizer) · ⭐1390 MIT（SKILL.md 14.9KB 已核验；2026-11-24 推送；X @Feljoy_ix 2026-11-27 推荐，同套清单当日 4 位作者重复分享）
+- **来源**：[Dodaios/ste80-humanizer](https://github.com/Dodaios/ste80-humanizer) · ⭐1398 MIT（SKILL.md 14.9KB 已核验；2026-11-24 推送；X @Feljoy_ix 2026-11-27 推荐，同套清单当日 4 位作者重复分享）
 
 ### chujianyun/skills（46 个个人 skills：去 AI 味的 remove-ai-flavor 在内）
 - **一句话**：作者的 46 个个人 skills 合集，库内收的是其中去 AI 味的 remove-ai-flavor：诊断/轻改/深改/终稿四档，专治套话、空洞大词、破折号滥用与翻译腔——适合改公众号稿、自媒体稿、口播稿的人。
@@ -3263,7 +3335,7 @@
   4. 注意：两份 SKILL.md 均为纯文字流程，无脚本；deep-research 为实验性质，README 声明不属于 Google 官方支持产品
 - **安装**：`npx skills add google-gemini/demolab --skill deep-research`（两个一起装再加 `--skill gemini-frontend-design`；README 官方推荐装法）
 - **怎么用它搞钱**：接带出处的调研/选题单：竞品调研、选题查证、知识图文的"每条结论都能点开核对"当谈单证据；或给客户做不像 AI 做的落地页/官网，按页收费。
-- **来源**：[google-gemini/demolab](https://github.com/google-gemini/demolab) · ⭐7589（skills/deep-research 与 skills/gemini-frontend-design 两个 SKILL.md 已核验；Apache-2.0；2026-10-20 建仓、11-30 推送；X @Mileson07 2026-11-30 推荐，长文 Article 全文经 fxtwitter API 核验；⚠️ 实验性质，README 声明不属于 Google 官方支持产品）
+- **来源**：[google-gemini/demolab](https://github.com/google-gemini/demolab) · ⭐7771（skills/deep-research 与 skills/gemini-frontend-design 两个 SKILL.md 已核验；Apache-2.0；2026-10-20 建仓、11-30 推送；X @Mileson07 2026-11-30 推荐，长文 Article 全文经 fxtwitter API 核验；⚠️ 实验性质，README 声明不属于 Google 官方支持产品）
 
 ### erkamyaman/unslop-anything（App/网站去 AI 味：先打分再动手改，改完复测）
 - **一句话**：专治“应用一看就是 AI 写的”：检测规则扫移动端 App 与网站（紫蓝渐变、模板化表达、破折号排比、标题动不动加冒号……），先出带分数的诊断报告，再动手改、改完复测——适合做 App / 网站交付、给客户改稿的人。
@@ -3275,7 +3347,7 @@
   5. 立项留档：`chart` 命令写一份 .unslop-anything/chart.md，下次复查不再重复 flag 已接受的例外
 - **安装**：`npx unslop-anything`（零依赖；Claude Code / Codex / Cursor / OpenCode / Gemini CLI / GitHub Copilot 都能用）
 - **怎么用它搞钱**：接 App / 网站“去 AI 味”精修单：先拿诊断报告当谈单证据，改完复测分数当交付凭证；或给 vibe-coded 产品做上线前审美验收，按次收费。
-- **来源**：[erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) · ⭐3830（skills/unslop-anything/SKILL.md 已核验；MIT；2026-11-09 建仓、11-30 推送；X @Joeynqsc 2026-11-30 推荐，fxtwitter API 核验；首轮浏览器任务误报账号为 @JoeyAI777，已按 fxtwitter 直读纠正；帖称 600+★ 与 API 1371★ 不符，以 API 为准；帖称“33 条规则、500 万+ App 评价”作者自注未核实）
+- **来源**：[erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) · ⭐3903（skills/unslop-anything/SKILL.md 已核验；MIT；2026-11-09 建仓、11-30 推送；X @Joeynqsc 2026-11-30 推荐，fxtwitter API 核验；首轮浏览器任务误报账号为 @JoeyAI777，已按 fxtwitter 直读纠正；帖称 600+★ 与 API 1371★ 不符，以 API 为准；帖称“33 条规则、500 万+ App 评价”作者自注未核实）
 
 ### FeedHive/ai-slop-detector（交稿前逐条对：120 条 AI 味特征清单）
 - **一句话**：交稿前逐条对的 AI 味检查清单：120 条特征分 9 类，写时避开、审稿时逐条标出原文与改法——适合写推文/文章/脚本、发前想过一遍 AI 味检查的人。
@@ -3286,7 +3358,7 @@
   4. 与改写类 skill 搭配：先 detector 扫一遍，再用 humanizer 改
 - **安装**：`npx skills add FeedHive/ai-slop-detector`（Claude Code 与 Codex 可用；patterns.json 可直接当清单用）
 - **怎么用它搞钱**：接写稿/改稿单：交稿前用清单过一遍当质检卖点；或自己运营账号，发前逐条扫、少翻车。
-- **来源**：[FeedHive/ai-slop-detector](https://github.com/FeedHive/ai-slop-detector) · ⭐123（SKILL.md 22.5KB 已核验，120 条特征逐条带坏例子与改法；MIT；2026-10-12 推送；X @joganicpe 2026-12-07 清单推荐）
+- **来源**：[FeedHive/ai-slop-detector](https://github.com/FeedHive/ai-slop-detector) · ⭐130（SKILL.md 22.5KB 已核验，120 条特征逐条带坏例子与改法；MIT；2026-10-12 推送；X @joganicpe 2026-12-07 清单推荐）
 
 ## 提示词
 
@@ -3302,7 +3374,7 @@
   5. `image` skill 管静帧（编辑/产品摄影、海报、风格抽取、角色连续性），两 skill 串联：image 出定妆与关键帧，video 用 motion brief 转动态
 - **安装**：`npx skills add smixs/visual-skills`
 - **怎么用它搞钱**：接 AI 短片提示词/导演单：卖的不是形容词堆砌而是可拍的分镜与终帧设计，客户抽卡次数降下来就是复购理由
-- **来源**：[smixs/visual-skills](https://github.com/smixs/visual-skills) · ⭐909（2 个 SKILL.md，image 146 行已核验，craft 在 references；⚠️ CC-BY-4.0 需署名；2026-12-14 推送；GitHub `seedance skill` 关键词命中）
+- **来源**：[smixs/visual-skills](https://github.com/smixs/visual-skills) · ⭐921（2 个 SKILL.md，image 146 行已核验，craft 在 references；⚠️ CC-BY-4.0 需署名；2026-12-14 推送；GitHub `seedance skill` 关键词命中）
 
 ### jnMetaCode/ai-shortfilm-prompts（五段式电影感短片提示词：Mx-Shell 结构）
 - **一句话**：用《Zombie Scavenger》验证过的五段式结构生成可直接粘进视频模型的电影感提示词（Seedance/Sora/Kling/即梦/Veo 通吃）：核心主题→人物场景→氛围质感→镜头规则→逐秒分镜——适合做变身、战斗、亲情催泪类 AI 短片的人。
@@ -3314,7 +3386,7 @@
   5. 模型差异写死在流程里：Sora 偏简洁、Kling 对 IP 名宽容、Seedance 拦 IP 名，换模型只改尾巴不改结构
 - **安装**：`npx skills add jnMetaCode/ai-shortfilm-prompts`
 - **怎么用它搞钱**：接 AI 短片提示词/分镜单：五段式结构稳定出片率，客户拿提示词直接生成；或自己批量做变身/催泪短片账号，模板换题材复用
-- **来源**：[jnMetaCode/ai-shortfilm-prompts](https://github.com/jnMetaCode/ai-shortfilm-prompts) · ⭐605（SKILL.md 411 行已核验；MIT；2026-12-07 推送；GitHub `short video skill` 关键词命中）
+- **来源**：[jnMetaCode/ai-shortfilm-prompts](https://github.com/jnMetaCode/ai-shortfilm-prompts) · ⭐608（SKILL.md 411 行已核验；MIT；2026-12-07 推送；GitHub `short video skill` 关键词命中）
 
 ### prompt-master
 - **一句话**：专职"提示词工程师"角色，把一句话需求变成可直接粘贴的生产级提示词，适合天天要调 AI 工具的人
@@ -3325,7 +3397,7 @@
   4. 输出格式固定：单个可复制提示词块 + 🎯目标行（一句话说明优化了什么）+ 必要时 1-2 行粘贴前准备说明，不加废话
 - **安装**：`git clone https://github.com/nidhinjs/prompt-master.git ~/.claude/skills/prompt-master`
 - **怎么用它搞钱**：接"提示词代写 / 优化"单；或把它嵌进自己的 AI 工作流产品里当标配模块
-- **来源**：[nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) · ⭐16888
+- **来源**：[nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) · ⭐16912
 
 ### skill-creator
 - **一句话**：Anthropic 官方 skill，教你从零创建、测试、迭代一个 skill，适合想把自己的工作流变成资产的人
@@ -3336,7 +3408,7 @@
   4. 根据测试结果改一版再测，循环到满意；最后跑 description 优化器提升触发准确率
 - **安装**：`npx skills add anthropics/skills`
 - **怎么用它搞钱**：把验证过的 skill 打包卖（kk 的 13 视频库就是这么攒出来的）；或给企业做定制 skill 咨询，一个 skill 一份报价
-- **来源**：[anthropics/skills](https://github.com/anthropics/skills) · ⭐207799
+- **来源**：[anthropics/skills](https://github.com/anthropics/skills) · ⭐208133
 
 ### cangjie-skill（书/播客蒸馏成 skills）
 
@@ -3348,7 +3420,7 @@
   4. 首次先蒸馏 1 份试点验证流程再批量；确定性脚本需 Python 3.10+ 和 PyYAML
 - **安装**：下载 [v2.5.0 Release 包](https://github.com/kangarooking/cangjie-skill/releases) 解压安装完整目录（或 `git clone https://github.com/kangarooking/cangjie-skill`）
 - **怎么用它搞钱**：把行业经典书/课程蒸馏成专属 skills，打包卖"知识工具箱"；或给企业做知识资产 skill 化咨询
-- **来源**：[kangarooking/cangjie-skill](https://github.com/kangarooking/cangjie-skill) · ⭐13750
+- **来源**：[kangarooking/cangjie-skill](https://github.com/kangarooking/cangjie-skill) · ⭐13769
 
 ### alchaincyf/nuwa-skill（蒸馏任何人的思维方式：心智模型+决策启发式+表达 DNA）
 - **一句话**：蒸馏任何人的思维方式：输入一个名字，自动调研、提炼、验证，产出带心智模型、决策启发式和表达 DNA 的 skill，让乔布斯、芒格、费曼都给你打工
@@ -3359,7 +3431,7 @@
   4. 适用：向名人/专家学决策和表达，或把某个人的工作方式固化成可复用的 skill 资产
 - **安装**：`npx skills add alchaincyf/nuwa-skill`
 - **怎么用它搞钱**：接“专家思维蒸馏”咨询：给企业/创作者把创始人或专家的决策方式做成 agent skill，按人收费；或把蒸馏出的名人思维包做成课程/模板卖
-- **来源**：[alchaincyf/nuwa-skill](https://github.com/alchaincyf/nuwa-skill) · ⭐40388
+- **来源**：[alchaincyf/nuwa-skill](https://github.com/alchaincyf/nuwa-skill) · ⭐40459
 
 ### showheyohtaki/motion-prompt（运镜/动效名词库：192 个名字，先翻词典再提需求）
 - **一句话**：192 个运镜/动效/转场/UI/落地页/照片风格的名词库，每个名字配一段动图、一句含义和一句"怎么向 AI 提"——不知道某个运镜叫什么时，先翻词典再提需求，适合跟 AI 讲画面、写分镜、做动效的人
@@ -3371,7 +3443,7 @@
   5. 自建词典：make-your-own/ 里有现成提示词与渲染脚本，照着给自己的领域、自己的语言也做一本
 - **安装**：`npx skills add showheyohtaki/motion-prompt`（需 Node；图库在线看，中/英/日/西/繁五语）
 - **怎么用它搞钱**：接分镜/动效 brief 单：客户说不清要什么效果时，先让他看图勾选，需求一次对齐少返工；或把"运镜词典"做成自己的接单工具，报价时按编号列效果清单。
-- **来源**：[showheyohtaki/motion-prompt](https://github.com/showheyohtaki/motion-prompt) · ⭐2937 MIT（2026-11-11 推送；SKILL.md 14.7KB 已核验）
+- **来源**：[showheyohtaki/motion-prompt](https://github.com/showheyohtaki/motion-prompt) · ⭐2945 MIT（2026-11-11 推送；SKILL.md 14.7KB 已核验）
 ### zhouwei713/gpt-image-2-prompting-skill（GPT-Image-2 提示词：8 槽位视觉简报法）
 - **一句话**：把含糊的出图需求写成可直接用的 GPT-Image-2 提示词：先定图型，再按 8 个槽位填视觉简报——适合做海报、封面、信息图、概念图、品牌视觉的人。
 - **核心用法**：
@@ -3404,6 +3476,7 @@
 
 - 2026-11-25（20:43 档）：v6.0 追加 6 条（视频生产 6：lixiaoxiao9888-create/manju-laoli-skill 3136★ 短剧/漫剧工业化全流程（1 总控 + 10 子技能 + 48 份规则库 + 机检脚本，SKILL.md 137KB；MIT；2026-11-19 推送；X @Chenfacai0 推荐，同事 20 多部短剧、红果一部破 5,000 万播放为作者说法）；masonmosen/muse-video-prompt-skill 290★ Muse 内置视频六段式提示词→拼长片→抽帧验证闭环（SKILL.md 3.3KB + 6 份 references + 案例库；MIT；2026-11-05 推送）；sonlovinbot-team/Muse-animated-short-film 160★ 2D 动画短片端到端管线（SKILL.md 7.9KB + 「The Last Lantern」8 场真实项目；MIT；2026-10-31 推送；SKILL.md 为越南语，流程与语言无关已注明）；LuoJiangYong/muse-video-skill 200★ 六角色虚拟剧组前期策划引擎（SKILL.md 6.0KB + CONSTITUTION + 两套完整示例；MIT；2026-09-30 推送）；harry0703/MoneyPrinterTurbo 145733★ 一键出片（SKILL.md 9.6KB；MIT；2026-11-25 推送；需配 LLM 等 API key）；Remocn/remocn 1912★ 935 个 Remotion 现成组件（5 个 SKILL.md，主 skill 16.1KB；MIT；2026-11-25 推送；原帖「AI 规划分镜」为转述口径，仓库本身是组件库已注明）），共 208 个 skills；星数刷新 130 项（157 处来源行，相对今晨 v5.9 的涨幅）：mvanhorn/last30days-skill 74294→75169（+875，仍是全库最陡）、heygen-com/hyperframes 89630→90215（+585，破 9 万）、anthropics/skills 200032→200576（+544）、Nutlope/hallmark 60622→61154（+532）、heydamir/unslop 21317→21768（+451）、lemomo-ai/lemo-opuscar 20723→21165（+442）、kajisho5/ffmpeg-skill 10732→11146（+414）、blader/humanizer 73237→73625（+388）、hugohe3/ppt-master 79912→80234（+322，破 8 万）、Jakeschincariol/instagram-agent-skill 9021→9334（+313）、OpenMontageInc/OpenMontage 83092→83367（+275）、kaomei/stickman-video-director 8093→8357（+264）、AgriciDaniel/claude-seo 32215→32442（+227）、coreyhaines31/marketingskills 62482→62672（+190）、wheresryan22/anatomy 29056→29229（+173）、Vincentwei1021/video-shotcraft 22457→22616（+159）、Jakeschincariol/youtube-agent-skill 7325→7476（+151）、mromidev/claude-animated-shorts 4826→4954（+128）、openfilm/openfilm 9304→9422（+118）、ScrapeCreators/social-media-research-skills 7851→7966（+115）、Jakeschincariol/founder-skill 4879→4975（+96）、zenstory-ai/drama-skills 4953→5026（+73，破 5 千）；其余 107 项小幅上涨；1 回落（oil-oil/oil-cover 309→308，−1）；去重/淘汰/记信号：GitHub `claude skills` 前 30 全已入库或淘汰（前 15：ComposioHQ/alirezarezvani/prompt-master/unslop/marketing-skills/qiaomu/instagram-agent-skill/youtube-agent-skill 库内已有仅刷新；travisvn/BehiSecc 纯目录先例、Jeffallan/dev-browser 开发向、SnailSploit 安全向、replica-skill 开发向、day-trader-skill 日内交易决策类不收淘汰先例延续；sergebulaev/linkedin-skills 6217★ LinkedIn 场景淘汰先例延续；第 16–30 位：founder-skill/mromidev 库内已有仅刷新；其余不收：linkedin-agent-skill 3998★ LinkedIn 场景、aldegad/sprite-gen 4272★ 游戏精灵图向、davepoon/buildwithclaude 3798★ 纯目录、aiwithremy/claude-skills-llm-council 3283★ 决策咨询向、elementalsouls/Claude-OSINT 3149★ 安全向、jherrodthomas/automotive-skills-suite 2879★ 汽车向、Motionsites-AI/claude-skill 2580★ 落地页设计向、mrgoonie/claudekit-skills 2245★ 无 LICENSE 且 2026-04-03 后未更新、Jakeschincariol/trader-skill 2100★ 交易决策类、Gabberflast/academic-pptx-skill 1703★ 学术 PPT 场景不合、mohitagw15856/pm-claude-skills 1603★ 产品管理开发向、huangserva/skill-prompt-generator 1534★ 无 LICENSE 且 2026-05-10 后未更新记观察）；X 侧新核验不收/暂缓：useapi/muse-api 63★ 第三方付费 API 中转（需 USEAPI_TOKEN + Muse 账号接入 useapi.net），星低且偏 CLI 接入、暂缓记观察；google/stitch-skills 约 1.1 万星（X 称连续四天上榜）网页设计向淘汰先例；Emil Kowalski 17–19 个 UI skills 设计向；reverse-skill 逆向/安全向；JimLiu/open-artifact 标注 coming soon 未验证；mango 25 条清单获客类 = 库内 marketingskills 已有；Marvin/Uber「别囤 500 个 Skill」方法论帖无新仓；shuohao-skills/canvas-design/social-media-research-skills/chinese-novelist-skill 库内已有；@yucheng 求 UI 设计 skills 帖（1.7 万查看）记设计需求信号；另记观察：pbakaus/impeccable 116943★ 设计词汇 skill（2026-11-26 推送，skills.sh All Time 435.9K installs，设计向不收但热度惊人）、autonnel/autonnel-skills 9★ 未达线；skills.sh All Time 仍老面孔（find-skills/hyperframes 簇/grill-me 库内已有；flowkit reddit-automation 1.5M 对 31★、runcomfy video-edit 453.0K 对 61★、gencraft ai-music 726.5K 对 3★、uizze ios-design 420.7K 对 85★，防刷量均不收；Trending 本周无库外新面孔，dev/设计向为主）；skillhub.cn 飙升榜为政务/编程/搜索向，ppt-generator-skill 为站内原生、无 GitHub 源码可验证，0 收录；11-22 暂缓 5 候选仍待 kk 确认、未发布（nexu-io/openmotion 16044→16371 +327；Ootto-AI/claude-content-skills 565→581；whaleyxbt/claude-motion 1052→1059；Nyxera0x/cutaway 471→500；iart-ai/motion-skills 2142→2183）；X 侧：@Hjn8899 登录态只读浏览器任务，7 组关键词 × Latest + 账号抽查，登录态正常、未遇拦截/真人验证；21 条命中（17 主帖 + @yucheng 求推荐帖下 4 条有效回复），其中 6 条经三维核验新收（见上），其余均为库内已有或淘汰先例；热度洞察一句话：中文搞钱人群此刻最想要的不是「500 个 Skill 合集」，而是能直接交付一个赚钱环节的单一用途 Skill——本轮 6 条新收全是视频生产：短剧工业化量产（漫剧老李 3,136★）、Muse 视频闭环（一键出片 MoneyPrinterTurbo 145,733★ 与三条 Muse 视频 skill）、Remotion 现成组件（Remocn 935 个），头部仍在加速——last30days 半日 +875、hyperframes +585 破 9 万、ppt-master +322 破 8 万；11-22 暂缓的 5 个候选仍在等 kk 确认。
 ## 更新日志
+- 2026-12-14（20:43 档）：v7.9 追加 6 条（视频生产 2：chengyi-ai/native-subtitle-quote-image 3,044★ 视频字幕长图（原生字幕裁切画面像素不 OCR 重绘、脚本字幕标明后期绘制、yt-dlp 包装带 403/429 退避、逐张质检；SKILL.md 312 行已核验；MIT；2026-12-09 推送）；doorlessai/explainer-video 792★ 100+ 爆款频道风格纯代码复刻（132 个 Three.js/Canvas 模板、0–3.5 秒钩子、双画幅、-14 LUFS、零生成费；SKILL.md 77 行已核验；MIT；2026-12-14 推送）；文案钩子 1：yaxeen/storytelling-skills 52★ 六杠杆讲故事（好奇缺口/情绪镜像/冲突引擎等一套引擎套短视频/标题封面/轮播/邮件+留存诊断；9 个 SKILL.md 已核验；MIT；2026-07-16 推送）；营销增长 3：ReScienceLab/opc-skills 1,961★ 一人公司全套（域名/SEO-GEO/Product Hunt/Reddit/X/视觉 13 件，被 AI 引用就是新第一名；13 个 SKILL.md 已核验；Apache-2.0；2026-12-14 推送）；everyinfra/seo-skills 1,534★ 全球 SEO/GEO 工作台（18 语言市场、先 intake 再路由、开局 6 环逐环确认、56 脚本+672 测试；SKILL.md 123 行已核验；Apache-2.0；2026-12-14 推送）；AJbeckliy/detail-flow-V2-Ajie 330★ 电商详情页整套交付（先确认方案再整套生成、问题页原画布返修留痕、API 下载失败不重生成防重复扣费；SKILL.md 256 行已核验；MIT；2026-12-14 推送）），共 292 个 skills；星数刷新 190 项（261 个来源仓库）：hyperframes 102132→104524（+2392，连续两日 +2400 级）、blader/humanizer 80384→80776（+392）、unslop 29905→30254（+349）、anthropics/skills 207799→208133（+334）、OpenMontage 87425→87751（+326）、lemo-opuscar 29450→29773（+323）、last30days 84168→84488（+320）；其余 183 项小幅变动；4 回落（各 −1）；去重/淘汰/记观察：geeklee/srt-whiteboard-animation 6,160★ 与库内 codex-whiteboard/iart whiteboard 重叠且 7 月后未推送、charlie947/social-media-skills 4,943★ LinkedIn 为主先例淘汰、Auriti-Labs/geo-optimizer 1,493★ 与今日 opc/everyinfra GEO 重叠记观察、wzj177/ecommerce-image-suite 518★ 与 buluslan/gpt-image2-ecommerce 473★ 与库内电商视觉条目重叠、scenario-labs/OpenCreator/remove-ai-watermarks/awesome 纯目录/linkedin/iart-ai 待 kk 确认等先例延续；skills.sh 首页榜单仍 superpowers/mattpocock/feishu/azure/runcomfy 千万级 install 失真、skillhub.cn 飙升榜工作总结/编程专家/定制歌曲百万级 install 无 GitHub 交叉验证，按防刷量铁律 0 收录；X 侧：@Hjn8899 登录态只读正常未遇真人验证，浏览器任务报 34 帖但 fxtwitter API 逐条核验仅 1 帖（@dking_ai awesome-ai-media-skills 清单帖）链接真实，其余 33 条 status id 查无此帖、不予采用，本档 X 热度只认核验过的清单帖信号；热度洞察一句话：星数真相里 hyperframes 连续两日 +2400 级领跑、humanizer/unslop 去 AI 味双双 +350 级，清单收藏与去 AI 味仍是真热度，GEO（被 AI 搜索引用）成营销新收费项；本档为两日周期第 2 天，两日汇总（12-13 v7.8 + 12-14 v7.9）见汇报。
 - 2026-12-13（20:43 档）：v7.8 追加 7 条（视频生产 2：Agents365-ai/video-podcast-maker 1,751★ 中文口播讲解片（分节脚本审稿门、Azure TTS 发音层数字转口语、音频当主时钟、video-director 镜头表替代幻灯；2 个 SKILL.md 已核验；MIT；2026-12-13 推送）；0xsline/OpenChatCut 3,609★ 本地可编辑时间线（Agent 编辑落真轨道、会话制 manual 审批、文字驱动剪辑、字幕避人脸；31 个 SKILL.md 已核验；⚠️ AGPL-3.0；2026-12-13 推送）；营销增长 3：ParthJadhav/app-store-screenshots 8,271★ App 商店截图编辑器（连通画布跨屏、真设备框、工程落盘、一键导出全尺寸包；SKILL.md 922 行已核验；MIT；2026-12-13 推送）；CosmoBlk/email-marketing-bible 397★ 邮件营销操作手册（SmartrMail 创始人、厂商中立、群发硬发送门；SKILL.md 157 行已核验；MIT；2026-11-12 推送）；JuneYaooo/self-media-compliance-review 146★ 发布前合规审核（五级风险报告、商品三一致、千川低质素材专项、证据定位；SKILL.md 196 行已核验；MIT；2026-10-12 推送；X @xiaosangawa 12-13 推荐引入）；去 AI 味 1：harshaneel/humanize 671★ 研究-grounded 去 AI 味（九杠杆改写+ai-check 法证打分 9 类信号附证据；2 个 SKILL.md 已核验；MIT；2026-09-22 推送）；提示词 1：smixs/visual-skills 909★ 戏剧先行提示词（一情绪三镜头三细节一终帧、12 条通用规则、Seedance/Kling/Veo 精确语法、过检才交付；2 个 SKILL.md 已核验；⚠️ CC-BY-4.0 需署名；2026-12-14 推送）），共 286 个 skills；星数刷新 181 项（255 个来源仓库）：hyperframes 99707→102132（+2425，破 10 万）、lemo-opuscar 28992→29450（+458）、blader/humanizer 79981→80384（+403）、unslop 29555→29905（+350）、anthropics/skills 207463→207799（+336）；其余 176 项小幅变动；5 回落（各 −1）；openfilm/openfilm 本轮不可达，星数暂冻旧值；去重/淘汰/记信号：先例延续——iart-ai/motion-skills 3,053★ 为 11-22 待 kk 确认 5 候选之一不擅自发、Ryze marketing-engineering 与库内 irinabuht12-oss 49 skill 逐名一致+无 LICENSE 不收、linkedin-agent LinkedIn 场景、awesome-seedance 纯目录、white0dew/blotato 自动发布与托管服务、nexscope/affiliate/yanhua/Clipwing 观察；新面孔观察：wondelai/skills 3,423★ 书籍框架包过宽、bangtutorial/bang-motion 3,753★ 与库内动效条目重叠、OpenClaudia 772★ 与 marketingskills 重叠、BB-Video 287★ 风格包、liyue seedance 导演 952★ 与库内 Seedance 条目重叠；skills.sh/skillhub.cn 榜单仍开发办公老面孔与千万级安装量失真（find-skills 479 万、dev-god 1,271 万、software-expert 15 天 958 万均无 GitHub 交叉验证），按防刷量铁律 0 收录；X 侧：@Hjn8899 登录态只读正常，未遇真人验证，10 组关键词 12 帖命中；核心信号：①收藏流向合集与一人公司——@xiping_ai 150 位 AI 赚钱博主合集 90,081 浏览/1,285 收藏（fxtwitter API 核验）、@ModengSir 一人公司 FDE 指南约 580 收藏；②钱流向可直接接单的垂直场景——AI 婚纱照 50–99 元单店 1000+ 付款两帖同日互证（帖子自述，未独立核实）；③爆款复刻/拆钩子成视频高频主题，marketingskills 与 Remotion Skills 被反复提及（库内已有仅刷新）；④卖 Skill 新渠道实录——挂支付宝 SkillPay 六步复盘；⑤痛点从装什么转向安全合规——许可证/凭据/安装钩子避坑与发布前合规审核（今日新收 compliance-review 即此信号）；热度洞察一句话：收藏给合集与一人公司叙事、钱给能直接接单的垂直场景，合规与安全成为新痛点，头部 hyperframes 一日 +2425 破 10 万星；本档为两日周期第 1 天，非汇报日（12-13 v7.8 + 12-14 两日汇总待明日档）。
 - 2026-12-12（20:43 档）：v7.7 追加 7 条（视频生产 2：haidrrrry/claude-remotion-skill 1,782★ 治 Remotion 的 AI 味（动效十条铁律：不用线性缓动、错峰入场、五层堆叠、抽帧验片；SKILL.md 136 行已核验；MIT；2026-12-08 推送）；JamesDimachkie/make-the-film 803★ 一句话短片工作法（57 行管方法不管创意：最小测试验最大疑问、workprint 先行、交付量测+眼测双验；SKILL.md 57 行已核验；Apache-2.0；2026-12-06 推送）；营销增长 3：AgriciDaniel/claude-blog 3,079★ 博客全科（调研分级来源、answer-first、独立评审 90 分门槛、五道交付门；32 个 SKILL.md 已核验；MIT；2026-12-12 推送）；appeeky/aso-skills 2,409★ App 增长全科（ASO 审计打分、关键词量×难度、元数据三版、竞品缺口；40 个 SKILL.md 已核验；MIT；2026-12-01 推送；注：真实商店数据走 Appeeky API）；elvisun/newsjack 1,752★ Agent 变 PR 团队（热点监控分诊、角度钩子、最毒编辑审稿、GEO/AI 可见度审计；71 个 SKILL.md 已核验计数；MIT；2026-12-12 推送）；去 AI 味 1：AIScientists-Dev/academic-humanizer 7,524★ 学术去 AI 味（数字/引用守恒、论断挣数字、过度宣称压回证据；SKILL.md 261 行已核验；MIT；2026-12-10 推送）；提示词 1：jnMetaCode/ai-shortfilm-prompts 606★ 五段式电影感短片提示词（主题→人物场景→氛围→镜头→逐秒分镜，Seedance/Sora/Kling 通吃；SKILL.md 411 行已核验；MIT；2026-12-07 推送）），共 279 个 skills；星数刷新 179 项（248 个来源仓库，约一日涨幅）：hyperframes 98782→99707（+925）、lemo-opuscar 28506→28992（+486）、blader/humanizer 79617→79981（+364）、anthropics/skills 207127→207463（+336）、unslop 29236→29555（+319）、last30days 83583→83895（+312）、hallmark 69544→69794（+250）、ffmpeg-skill 16020→16244（+224）；其余 171 项小幅变动；2 回落（hypit −60、Viral_Writer_Skill −2）；openfilm/openfilm 本轮不可达，星数暂冻旧值；去重/淘汰/记信号：GitHub `claude skills` 前 15 无新收（ECC/karpathy-skills/ui-ux-pro-max/dify/cc-switch/graphify/caveman 开发与基础设施向章节不合，其余库内已有仅刷新）；补充关键词新面孔未收：scenario-labs/skills 5,053★ 托管 MCP 商业平台与库内 hypit 重叠记观察；UnderleveledBuilder/awesome-short-drama-skills 3,330★ 为精选清单+finder，与库内短剧条目重叠记观察；white0dew/XiaohongshuSkills 3,668★ 自动发布/评论带明确封号风险且与库内小红书运营重叠，不收；Illyism/seo-skills 2,383★、Jesseovo/last30days-skill-cn 2,386★、TubeLabHQ/youtube-research-skills 567★、fahniazz/claude-shorts-skills 681★ 分别与 claude-blog/last30days/社媒研究/卡通短片重叠记观察；skills.sh 榜单仍开发办公老面孔（find-skills 479 万安装、agent-browser 202 万），skillhub.cn 安装量继续失真（dev-god 1,271 万、software-expert 15 天 958 万、视频号拆解类 149 万、去AI感知 172 万均无 GitHub 源码交叉验证），按防刷量铁律 0 收录，仅记中文需求信号（视频拆解+去 AI 味）；X 侧：@Hjn8899 登录态只读正常，未遇真人验证，12 组关键词约 36 帖；核心信号：①代码做视频工作台包揽最高热度——@kanvis Kanvis Studio 51,815 浏览/1,289 收藏、求推荐剪映 Skill 帖 15,762 浏览、muse-video-skill 15,549 浏览（库内已有仅刷新）、视频类 Skills 清单 12,963 浏览/171 收藏；②卖 Skill 出现真实交易闭环与争议——开源封面 Skill 被挂闲鱼转卖、@Gelen_Chen 卖 500 份后转网站并称闲鱼收入 11,709 元、Skillry 日入约 $1,700 但被质疑先交 $124.50 Founding Lifetime 门票、418 人付费月订 MRR 超 $6,000（均为帖子自述，未独立核实）；③去 AI 味变现叙事最强——单号月入 1.6 万自述，与今日新收 academic-humanizer 同向；X 新仓库 aicodedecode/awesome-muse-skills 384★、zhenbai123/GPT-code-video-skills 137★、openai/skills 29,497★、vercel-labs/skills 43,401★ 均为目录/安装工具形态，章节不合记信号；热度洞察一句话：人群的钱与收藏正从“技能清单”移向“能直接出片的工作台”，卖 Skill 则从晒收入进入转卖、门票与分成之争的真实市场阶段，头部继续加速——hyperframes 一日 +925 逼近 10 万星、lemo-opuscar +486；本档为两日汇报日（12-11 v7.6 + 12-12 v7.7 两日汇总见 final message）。
 - 2026-12-11（20:43 档）：v7.6 追加 7 条（视频生产 4：talsiach/take-one 549★ 一句话出片十二工种代码渲染（先报价后花钱、审片室逐帧留意见；SKILL.md 260 行已核验；MIT；2026-12-08 推送）；Alisa0808/vox-director 3,545★ Vox 纸拼贴讲解片（拼贴感生在生图步、beats.json 一拍一海报；SKILL.md 331 行已核验；MIT；2026-10-05 推送；注：生成走 Atlas Cloud API 需自备 key）；cclank/lanshu-create-ai-presenter-video 3,126★ 数字人/十二种风格讲解片（配音是主时钟、换风格不重录配音；SKILL.md 215 行已核验；MIT；2026-11-26 推送）；threerocks/article2media 688★ 一稿多发（文章/视频→小红书卡片+长图+公众号+口播，10 能力组装；主 SKILL.md 99 行已核验；MIT；2026-11-23 推送；X @haoge6699 2026-12-12 引入）；营销增长 1：AgriciDaniel/claude-ads 11,719★ 付费广告全科（12 平台审计、平台优化分按厂商利益看待、确定性评分；34 个 SKILL.md 已核验；MIT；2026-12-02 推送）；文案钩子 1：liuhaisi2026212-maker/taishang-laojun 790★ 把别人的爆款炼成你自己的视频（先判断再提问、示范版直接能念、私人定制不出泛货；总控 SKILL.md 139 行已核验；LICENSE 自定义条款，商用前先读；2026-11-26 推送）；去 AI 味 1：Raymondhou0917/speak-human-tw 1,264★ 繁体中文说人话（38 种 AI 痕迹+中国用语/半形标点校正；SKILL.md 233 行已核验；MIT；2026-12-11 推送）），共 272 个 skills；星数刷新 175 项（241 个来源仓库，约一日涨幅）：lemo-opuscar 27991→28506（+515）、unslop 28794→29236（+442）、blader/humanizer 79249→79617（+368）、hyperframes 98419→98782（+363）、anthropics/skills 206805→207127（+322）、last30days 83273→83583（+310）、demolab 7065→7348（+283）、hallmark 69285→69544（+259）、khazix-skills 23233→23490（+257）、ffmpeg-skill 15790→16020（+230）；其余 165 项小幅上涨；7 回落（各 −1~−2）；去重/淘汰/记信号：GitHub `claude skills` 前 15 无新收（affaan-m/ECC、multica-ai/andrej-karpathy-skills、langgenius/dify、farion1231/cc-switch 开发/基础设施向章节不合，其余库内已有仅刷新）；补充关键词新面孔未收：blotato/contentskills 676★ 与 monid-ai/skills 21★（刚过 20★ 线）均为托管商业服务/CLI 包装，按 Ryze/Narrator 先例不收；webadderallorg/Recordly 38,341★ 录屏应用非 skill 形态、Devin-AXIS/iPolloWork 企业协作平台、GetStream/Agents 与 SharpAI/DeepCamera 开发/监控向、wiltodelta/remove-ai-watermarks 去水印工具章节不合；Affitor/affiliate-skills 839★、nexscope-ai/eCommerce-Skills 1,684★ 与库内 sealeap 跨境电商/marketingskills 重叠记观察；yanhua1010/self-media-content-workflow 771★、social-media-skills/skills 563★、vyralcontent/content-skills 377★ 与库内 instagram/youtube-skills 及太上老君重叠记观察；Clipwing/skills 301★ 无 LICENSE 记观察；jasonlee-breadcrumb/silent-ugc 135★、charlesdove977/UGC-Factory 108★ 与库内 muse-ugc/scrollclaw 重叠记观察；skills.sh 榜单仍老面孔与刷量簇（mattpocock/superpowers 分叉/feishu/azure/lark 办公开发向，prime-skills/runcomfy 73★ 对百万级安装、flowkit 57★，防刷量均不收）；skillhub.cn 飙升榜首仍编程专家Pro.Skill 10,598,566，视频号拆解/文案去AI味等条目无 GitHub 源码链接无法交叉验证，0 收录，记中文需求信号；X 侧：@Hjn8899 登录态只读正常，未遇真人验证，12 组关键词×Latest；核心信号：①卖 Skill 变现再升级——@yihui_indie Skillry 日入 1,700 美元创历史新高（46,879 浏览/273 收藏），创作者收益计划定价 $4.90–$12.90、单次净收入 60% 分成、会员下载每次 $0.50（56,182 浏览）；@EricBlock2100 雅思 skill 39 元 3,640 单约 14.2 万元、marketingskills 免费 skill 卖货架位 $500/$1,500 已签 7 家；②清单/工作台仍是最高收藏形态——@Lonely 爆款选题工作台 88,777 浏览/1,241 收藏、@HadiATG666 8 个搞钱 Skills 22,098 浏览/322 收藏，求推荐帖反而稀疏，人群靠收藏清单自助；③代码做视频清单密集出现（Muse 做视频 29 项、代码做视频 8 仓库、10 个视频工具接 SaaS 宣传片单），与今日新收 take-one/vox-director 同向；X 命中其余均库内已有（anything2explainer/chinese-novelist/last30days/humanizer 仅刷新）或无 SKILL.md（XiaomingX/ai-money-maker-handbook 12,181★ 纯手册目录不收、Frio99/claude-ugc-skills 404 无法核验、MAXCUK/renwei 33★ 小说向与 chinese-novelist 重叠记观察）；5 个 2026-11-22 起待 kk 确认候选仍未发布，仅刷新星数（nexu-io/openmotion 19,650★ 2026-12-12 仍在推送；Ootto-AI/claude-content-skills 683★；iart-ai/motion-skills 2,952★；whaleyxbt/claude-motion 1,142★；Nyxera0x/cutaway 630★）；观察候选刷新：jianshuo/claude-skills 150★、oil-oil/oil-subtitle 139★、frankShan001/CutVoke 66★、pihu26112005/claude-editing-skills 34★、Viprasol-Tech/claude-video-editing-skills 58★；Dodaios/ste80-humanizer 已恢复可达 1,373★；热度洞察一句话：卖 Skill 从生意变成平台生意——Skillry 日入 1,700 美元并开放创作者分成、免费库开始卖货架位，而买方人群最热的仍是能直接收藏开工的清单与工作台（单帖 1,241 收藏），供给端代码出片与一稿多发同日进库，头部继续加速——lemo-opuscar 一日 +515、unslop +442、humanizer +368；本档为两日周期第 1 天，非汇报日（12-11 + 12-12 两日汇总待 12-12 档）。
